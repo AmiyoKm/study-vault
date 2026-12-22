@@ -4,7 +4,7 @@ Read this file first in a new session. Then read `AGENTS.md` (rules) and `docs/p
 
 ## Goal
 
-A private online library for one user at `learn.amiyokumar.xyz`. It holds HTML chapters and MP4 videos, with labels, search and Ask AI.
+The app is a private online library for one user at `learn.amiyokumar.xyz`. It holds HTML chapters and MP4 videos, with labels, search and Ask AI.
 
 ## Decisions that must not change without the owner
 
@@ -16,7 +16,7 @@ A private online library for one user at `learn.amiyokumar.xyz`. It holds HTML c
 - Items have no study day.
 - Cloudflare Access protects every route. The Worker also verifies the Access token.
 - Page copy is minimal.
-- The app stays on the Workers Free plan. Do not enable billing.
+- The app stays on the Workers Free plan. Do not select a paid plan. R2 and Zero Trust ask for a payment method, and only the owner can add it.
 
 ## External setup
 
@@ -44,6 +44,7 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [x] Code review and local QA, round 1
 - [x] Fixes from review and QA, rounds 1 to 3
 - [x] Second opinion on the fixes from a different model
+- [x] Design check, with its fixes
 - [ ] Production deploy
 - [ ] 11 chapters and 39 videos in production
 - [ ] Production checks: login, range requests, CPU time, Ask AI
@@ -55,9 +56,13 @@ The owner does two steps in the dashboard first: activate R2 (`/r2/overview`) an
 1. Create the R2 bucket: `bunx wrangler r2 bucket create study-vault --location apac`.
 2. In the dashboard, open Access controls. Create one service token. Store it in a file with mode 600.
 3. Create a self-hosted application for `learn.amiyokumar.xyz`. Add an Allow policy for the email of the owner and a separate Service Auth policy for the token. Allow only the Google login method. Set the cookie to HTTP Only and SameSite Lax.
-4. Copy the AUD tag of the application to `ACCESS_AUD` in `apps/api/wrangler.jsonc`.
+4. Copy the AUD tag (the audience ID in each Access token) of the application to `ACCESS_AUD` in `apps/api/wrangler.jsonc`.
 5. Run `bun run deploy`.
 6. Set the Tavily secret from `apps/api/.dev.vars` with `wrangler secret put`.
-7. Request each route with no login. Each request must fail.
+7. Request each route with no login. Access must refuse each request.
 8. Upload the 11 chapters and 39 videos with the service token.
-9. Check video seek, a range past the end of the file (status 416), the CPU time of the largest chapter, and Ask AI.
+9. Do these checks:
+   - A video seeks to a later time.
+   - A range past the end of a video gets status 416.
+   - The upload of the largest chapter stays below 10 ms of CPU time.
+   - Ask AI answers and cites a source.

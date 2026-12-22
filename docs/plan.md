@@ -4,12 +4,12 @@ Study vault is a private web app at `learn.amiyokumar.xyz`. It stores HTML study
 
 ## Scope
 
-Version 1 has one user. It does not include offline use, labs, exams or automatic sync from disk. Ask AI does not use a vector index. An item has no study day.
+Version 1 has one user. It does not include offline use, labs, exams or automatic sync from disk. Ask AI does not use a vector index. An item is one HTML chapter with its videos. It has no study day.
 
 ## Stack
 
 - One Cloudflare Worker runs an ElysiaJS API and serves a React app. Bun bundles the web app.
-- The web app gets its API types through Eden, so there is no separate contracts package.
+- The web app gets its API types through Eden, the typed client of Elysia, so there is no separate contracts package.
 - D1 stores items, videos, labels, topics, progress and the FTS5 search index. Drizzle writes the queries and the migrations.
 - R2 stores HTML, video and subtitle files.
 - One Durable Object for each item stores its chat history. It uses `AIChatAgent` from `@cloudflare/ai-chat`.
@@ -34,7 +34,7 @@ The Worker also verifies the Access token on each request, before Elysia starts.
 
 The `search` table has one row for each `h2` or `h3` section and one row for each subtitle group of 10 to 30 seconds. A result thus opens a section or a video at the correct time.
 
-R2 keys come from the server: `items/<slug>.html` and `media/<file name>`. The slug comes from the HTML file name.
+R2 keys come from the server: `items/<slug>.html` and `media/<file name>`. The slug is the HTML file name without `.html`.
 
 ## API
 
@@ -57,11 +57,18 @@ R2 keys come from the server: `items/<slug>.html` and `media/<file name>`. The s
 
 Each video uploads in its own request. Cloudflare limits a request body to 100 MB on the Free plan, and the videos of one chapter can total 106 MB.
 
-The API changes the chapter HTML one time, at upload. It adds missing heading ids, changes links between chapters to app links, opens external links in a new tab, and reserves the space of each video. The read path thus does no HTML work.
+The API changes the chapter HTML one time, at upload:
+
+- It adds missing heading ids.
+- It changes links between chapters to app links.
+- It opens external links in a new tab.
+- It reserves the space of each video.
+
+The read path thus does no HTML work.
 
 ## Transcripts
 
-Days 4 to 10 and ClickHouse basics have timed narration in `career-os`. The load script makes one VTT file for each of these videos. Days 2 and 3 have no timed text, so search does not cover their speech.
+The chapters come from the `career-os` repository. The chapters for days 4 to 10 and ClickHouse basics have timed narration there. The load script makes one VTT file for each of these videos. The chapters for days 2 and 3 have no timed text, so search does not cover their speech.
 
 ## Ask AI
 
@@ -71,9 +78,14 @@ Days 4 to 10 and ClickHouse basics have timed narration in `career-os`. The load
 - `web_fetch` opens only a URL that `web_search` returned or that the owner wrote. A web page thus cannot make the model send chat text to a different site.
 - One answer uses five steps at most. The last step has no tools, so the model must write an answer.
 - The panel shows a link only if it points to a chapter or if a tool returned its URL. It shows other links as plain text. It shows no images, because an image address can carry chat text to a different site.
-- The app stays on the Workers Free plan, so Workers AI stops at 10,000 neurons each day. The panel then shows "Daily AI limit reached. Resets at 00:00 UTC."
+- The app stays on the Workers Free plan, so Workers AI stops at 10,000 neurons (its usage unit) each day. The panel then shows "Daily AI limit reached. Resets at 00:00 UTC."
 
-The system prompt makes the model a tutor. It explains directly, gives a hint before the answer of an exercise, cites sources, and writes about 80% of its sentences in Simplified Technical English.
+The system prompt makes the model a tutor:
+
+- It explains directly.
+- It gives a hint before the answer of an exercise.
+- It cites sources.
+- It writes about 80% of its sentences in Simplified Technical English.
 
 ## Design
 
