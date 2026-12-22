@@ -29,7 +29,8 @@ A private online library for one user at `learn.amiyokumar.xyz`. It holds HTML c
 | Google login method in Cloudflare  | Done, tested                                                                 |
 | Tavily key in `apps/api/.dev.vars` | Done                                                                         |
 | Access application, policy, token  | Not started                                                                  |
-| D1, R2, secrets, domain            | Not started                                                                  |
+| R2                                 | Blocked. The owner must activate R2 in the Cloudflare dashboard (code 10042) |
+| D1, secrets, domain                | Not started                                                                  |
 | GitHub repository                  | Not created. The owner must confirm a private repository                     |
 
 Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
@@ -39,7 +40,8 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [x] Workspace, lint rules and Git hooks
 - [x] Upload, library, search, videos, dashboard, topics and Ask AI
 - [x] Code review and local QA, round 1
-- [ ] Fixes from round 1, second review and QA of the fixes
+- [x] Fixes from review and QA, rounds 1 and 2
+- [ ] Final QA of the fixes and third review
 - [ ] Production deploy
 - [ ] 11 chapters and 39 videos in production
 - [ ] Production checks: login, range requests, CPU time, Ask AI
