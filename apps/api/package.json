@@ -19,10 +19,15 @@
     "db:migrate:local": "wrangler d1 migrations apply DB --local"
   },
   "dependencies": {
+    "@ai-sdk/provider": "4.0.43",
+    "@cloudflare/ai-chat": "0.13.0",
     "@sinclair/typebox": "0.34.52",
+    "agents": "0.37.1",
+    "ai": "7.1.16",
     "drizzle-orm": "0.45.4",
     "elysia": "catalog:",
-    "jose": "6.3.1"
+    "jose": "6.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@elysia/eden": "catalog:",

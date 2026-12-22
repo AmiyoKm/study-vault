@@ -32,6 +32,7 @@ ls:
     .interfaces.ts: regex:${0}
     .constants.ts: regex:${0}
     .preload.ts: regex:setup
+    .mock.ts: regex:${0}
 
   apps/api/src:
     .ts: regex:worker|app
@@ -65,6 +66,7 @@ ls:
     .ts: regex:not-allowed-here
     .*.ts: regex:not-allowed-here
     .use-case.ts: kebab-case
+    .interfaces.ts: kebab-case
 
   apps/api/src/modules/*/infrastructure:
     .dir: regex:infrastructure
@@ -75,6 +77,8 @@ ls:
     .storage.ts: kebab-case
     .parser.ts: kebab-case
     .table.ts: kebab-case
+    .client.ts: kebab-case
+    .tools.ts: kebab-case
 
   apps/api/src/modules/*/http:
     .dir: regex:http
@@ -184,6 +188,8 @@ ignore:
   - node_modules
   - "**/node_modules"
   - "**/.wrangler"
+  - apps/api/tests/model/.wrangler
+  - apps/api/tests/chat-client/.wrangler
   - apps/web/.tanstack
   - apps/web/dist
   - apps/web/src/components/ui

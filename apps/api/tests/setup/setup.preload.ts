@@ -1,7 +1,7 @@
 import { afterAll } from "bun:test";
 
-import { accessServer, workerServer } from "#api-tests/setup/setup.fixtures";
+import { accessServer, modelServer, workerServer } from "#api-tests/setup/setup.fixtures";
 
 afterAll(async () => {
-  await Promise.all([workerServer.close(), accessServer.stop()]);
+  await Promise.all([workerServer.close(), accessServer.stop(), modelServer.stop()]);
 });

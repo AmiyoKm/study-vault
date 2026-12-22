@@ -1,6 +1,9 @@
-export interface IChapterSection {
+export interface ISectionHeading {
   anchor: string;
   heading: string;
+}
+
+export interface IChapterSection extends ISectionHeading {
   body: string;
 }
 

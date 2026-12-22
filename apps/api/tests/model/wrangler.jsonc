@@ -1,0 +1,6 @@
+{
+  "name": "model-mock",
+  "main": "./model.mock.ts",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["enable_abortsignal_rpc"]
+}

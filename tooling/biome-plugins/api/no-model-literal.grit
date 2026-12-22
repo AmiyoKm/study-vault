@@ -1,0 +1,7 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+`$value` as $model where {
+  $model <: r"[\"']@cf/.*",
+  register_diagnostic(span=$model, message="Use EChatModels. Only free Workers AI models are in that enum.")
+}

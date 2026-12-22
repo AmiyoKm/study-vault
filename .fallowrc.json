@@ -6,6 +6,7 @@
     "apps/web/scripts/*.ts",
     "apps/web/src/components/ui/*.tsx",
     "apps/api/drizzle.config.ts",
+    "apps/api/tests/*/*.mock.ts",
     "commitlint.config.ts"
   ],
   "ignorePatterns": ["apps/web/src/routeTree.gen.ts"],
@@ -126,6 +127,22 @@
         "patterns": ["apps/api/src/modules/library/http/**"]
       },
       {
+        "name": "chat-module",
+        "patterns": ["apps/api/src/modules/chat/chat.module.ts"]
+      },
+      {
+        "name": "chat-domain",
+        "patterns": ["apps/api/src/modules/chat/domain/**"]
+      },
+      {
+        "name": "chat-application",
+        "patterns": ["apps/api/src/modules/chat/application/**"]
+      },
+      {
+        "name": "chat-infrastructure",
+        "patterns": ["apps/api/src/modules/chat/infrastructure/**"]
+      },
+      {
         "name": "api-shared",
         "patterns": ["apps/api/src/shared/**"]
       },
@@ -173,7 +190,7 @@
     "rules": [
       {
         "from": "api-entry",
-        "allow": ["library-module", "api-shared"]
+        "allow": ["library-module", "chat-module", "api-shared"]
       },
       {
         "from": "library-module",
@@ -202,6 +219,22 @@
         "allow": ["library-application", "library-domain", "api-shared"]
       },
       {
+        "from": "chat-module",
+        "allow": ["chat-domain", "chat-application", "chat-infrastructure", "api-shared"]
+      },
+      {
+        "from": "chat-domain",
+        "allow": []
+      },
+      {
+        "from": "chat-application",
+        "allow": ["chat-domain"]
+      },
+      {
+        "from": "chat-infrastructure",
+        "allow": ["chat-domain", "library-module", "api-shared"]
+      },
+      {
         "from": "api-shared",
         "allow": []
       },
@@ -209,6 +242,7 @@
         "from": "api-tests",
         "allow": [
           "api-entry",
+          "chat-domain",
           "library-module",
           "library-infrastructure",
           "library-domain",

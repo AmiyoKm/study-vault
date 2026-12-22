@@ -626,6 +626,10 @@
       "includes": ["**/apps/api/src/**/*.ts", "!**/*.d.ts"]
     },
     {
+      "path": "./tooling/biome-plugins/api/no-model-literal.grit",
+      "includes": ["**/apps/*/src/**/*.ts", "!**/*.d.ts", "!**/chat.enums.ts"]
+    },
+    {
       "path": "./tooling/biome-plugins/api/no-route-literal.grit",
       "includes": ["**/apps/api/src/**/*.ts", "!**/*.d.ts", "!**/shared/routes/routes.constants.ts"]
     },
@@ -970,7 +974,11 @@
     {
       "includes": ["**/apps/*/tests/**"],
       "linter": {
-        "rules": { "complexity": { "noExcessiveLinesPerFunction": "off" } }
+        "rules": {
+          "complexity": {
+            "noExcessiveLinesPerFunction": "off"
+          }
+        }
       }
     },
     {
@@ -1031,6 +1039,10 @@
                   {
                     "group": ["hono/**", "@hono/**", "vite/**", "vitest/**", "zod/**"],
                     "message": "This stack is Bun, Elysia, Eden and bun:test. See CLAUDE.md."
+                  },
+                  {
+                    "group": ["agents/websearch", "agents/websearch/**"],
+                    "message": "The Cloudflare web search is billed. Use the Tavily client."
                   }
                 ]
               }
@@ -1076,6 +1088,10 @@
                   {
                     "group": ["hono/**", "@hono/**", "vite/**", "vitest/**", "zod/**"],
                     "message": "This stack is Bun, Elysia, Eden and bun:test. See CLAUDE.md."
+                  },
+                  {
+                    "group": ["agents/websearch", "agents/websearch/**"],
+                    "message": "The Cloudflare web search is billed. Use the Tavily client."
                   }
                 ]
               }
@@ -1118,6 +1134,10 @@
                   {
                     "group": ["*", "@*/**", "!#api/**"],
                     "message": "The domain layer has no packages. It holds plain types and rules. Put framework and storage code in http or infrastructure."
+                  },
+                  {
+                    "group": ["agents/websearch", "agents/websearch/**"],
+                    "message": "The Cloudflare web search is billed. Use the Tavily client."
                   }
                 ]
               }
@@ -1170,6 +1190,10 @@
                   {
                     "group": ["#api/modules/*/infrastructure/**", "#api/modules/*/http/**"],
                     "message": "Use cases import only the domain layer. library.module.ts passes the repository in."
+                  },
+                  {
+                    "group": ["agents/websearch", "agents/websearch/**"],
+                    "message": "The Cloudflare web search is billed. Use the Tavily client."
                   }
                 ]
               }
@@ -1225,6 +1249,10 @@
                   {
                     "group": ["#api/modules/*/infrastructure/**"],
                     "message": "Controllers call a use case. library.module.ts passes the repository in."
+                  },
+                  {
+                    "group": ["agents/websearch", "agents/websearch/**"],
+                    "message": "The Cloudflare web search is billed. Use the Tavily client."
                   }
                 ]
               }
@@ -1267,6 +1295,10 @@
                   {
                     "group": ["hono/**", "@hono/**", "vite/**", "vitest/**", "zod/**"],
                     "message": "This stack is Bun, Elysia, Eden and bun:test. See CLAUDE.md."
+                  },
+                  {
+                    "group": ["agents/websearch", "agents/websearch/**"],
+                    "message": "The Cloudflare web search is billed. Use the Tavily client."
                   }
                 ]
               }
@@ -1327,6 +1359,10 @@
                   {
                     "group": ["@/api/client/**"],
                     "message": "Call the API only from src/api/<domain>. Import its hook."
+                  },
+                  {
+                    "group": ["agents/websearch", "agents/websearch/**"],
+                    "message": "The Cloudflare web search is billed. Use the Tavily client."
                   }
                 ]
               }
@@ -1391,6 +1427,10 @@
                   {
                     "group": ["@/api/client/**"],
                     "message": "Call the API only from src/api/<domain>. Import its hook."
+                  },
+                  {
+                    "group": ["agents/websearch", "agents/websearch/**"],
+                    "message": "The Cloudflare web search is billed. Use the Tavily client."
                   }
                 ]
               }
@@ -1400,11 +1440,14 @@
       }
     },
     {
-      "includes": ["**/*.config.ts", "**/apps/api/src/worker.ts"],
+      "includes": ["**/*.config.ts", "**/apps/api/src/worker.ts", "**/tests/**/*.mock.ts"],
       "linter": {
         "rules": {
           "style": {
             "noDefaultExport": "off"
+          },
+          "performance": {
+            "noBarrelFile": "off"
           }
         }
       }
@@ -1435,6 +1478,72 @@
         "rules": {
           "correctness": {
             "noNodejsModules": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/apps/api/src/modules/*/infrastructure/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useNamingConvention": {
+              "level": "error",
+              "options": {
+                "strictCase": false,
+                "requireAscii": true,
+                "conventions": [
+                  {
+                    "selector": {
+                      "kind": "enumMember"
+                    },
+                    "formats": ["CONSTANT_CASE"]
+                  },
+                  {
+                    "selector": {
+                      "kind": "objectLiteralProperty"
+                    },
+                    "formats": ["camelCase", "CONSTANT_CASE", "PascalCase", "snake_case"]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/apps/api/tests/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useNamingConvention": {
+              "level": "error",
+              "options": {
+                "strictCase": false,
+                "requireAscii": true,
+                "conventions": [
+                  {
+                    "selector": {
+                      "kind": "enumMember"
+                    },
+                    "formats": ["CONSTANT_CASE"]
+                  },
+                  {
+                    "selector": {
+                      "kind": "objectLiteralProperty"
+                    },
+                    "formats": ["camelCase", "CONSTANT_CASE", "PascalCase", "snake_case"]
+                  },
+                  {
+                    "selector": {
+                      "kind": "typeProperty"
+                    },
+                    "formats": ["camelCase", "CONSTANT_CASE"]
+                  }
+                ]
+              }
+            }
           }
         }
       }

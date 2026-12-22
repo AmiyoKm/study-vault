@@ -1,7 +1,8 @@
 import { Elysia } from "elysia";
 
+import { createReader } from "#api/modules/library/application/create-reader.use-case";
 import { LibraryError } from "#api/modules/library/domain/library.errors";
-import type { ILibrary } from "#api/modules/library/domain/library.interfaces";
+import type { ILibrary, ILibraryReader } from "#api/modules/library/domain/library.interfaces";
 import { createFileController } from "#api/modules/library/http/file.controller";
 import { createItemController } from "#api/modules/library/http/item.controller";
 import { LIBRARY_ERROR_STATUS } from "#api/modules/library/http/library.constants";
@@ -34,3 +35,5 @@ export const libraryErrors = new Elysia({ name: "library.errors" })
 export const libraryModule = new Elysia({ name: "library" })
   .use(createItemController(library))
   .use(createFileController(library));
+
+export const libraryReader: ILibraryReader = createReader(library);

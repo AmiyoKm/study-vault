@@ -3,7 +3,7 @@
   "name": "study-vault",
   "main": "src/worker.ts",
   "compatibility_date": "2026-12-17",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": ["nodejs_compat", "enable_abortsignal_rpc"],
   "workers_dev": false,
   "preview_urls": false,
   "upload_source_maps": true,
@@ -28,5 +28,8 @@
       "migrations_dir": "migrations"
     }
   ],
-  "r2_buckets": [{ "binding": "FILES", "bucket_name": "study-vault" }]
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "study-vault" }],
+  "ai": { "binding": "AI", "remote": true },
+  "durable_objects": { "bindings": [{ "name": "ChatAgent", "class_name": "ChatAgent" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatAgent"] }]
 }

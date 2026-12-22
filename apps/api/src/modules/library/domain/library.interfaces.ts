@@ -1,10 +1,15 @@
-import type { IChapter, IChapterSection } from "#api/modules/library/domain/chapter.interfaces";
+import type {
+  IChapter,
+  IChapterSection,
+  ISectionHeading,
+} from "#api/modules/library/domain/chapter.interfaces";
 import type { IStoredVideo } from "#api/modules/library/domain/file.interfaces";
 import type {
   IItem,
   IItemChanges,
   IItemFacets,
   IItemPageRequest,
+  IItemResult,
   IItemSelection,
 } from "#api/modules/library/domain/item.interfaces";
 import type { ISearchMatch } from "#api/modules/library/domain/search.interfaces";
@@ -38,6 +43,8 @@ export interface IVideoRepository {
 
 export interface ISearchRepository {
   findMatches: (expression: string, itemIds: number[]) => Promise<Map<number, ISearchMatch[]>>;
+  findSections: (itemId: number) => Promise<ISectionHeading[]>;
+  findSection: (slug: string, anchor: string) => Promise<IChapterSection | undefined>;
 }
 
 export interface IFileStorage {
@@ -59,4 +66,14 @@ export interface ILibrary {
   search: ISearchRepository;
   files: IFileStorage;
   parser: IChapterParser;
+}
+
+export interface IItemOutline extends IItem {
+  sections: ISectionHeading[];
+}
+
+export interface ILibraryReader {
+  readOutline: (slug: string) => Promise<IItemOutline>;
+  readSection: (slug: string, anchor: string) => Promise<IChapterSection | undefined>;
+  searchItems: (query: string, limit: number) => Promise<IItemResult[]>;
 }

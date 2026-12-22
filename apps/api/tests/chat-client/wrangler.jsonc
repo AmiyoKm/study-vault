@@ -1,0 +1,6 @@
+{
+  "name": "chat-client",
+  "main": "./chat-client.mock.ts",
+  "compatibility_date": "2026-12-17",
+  "services": [{ "binding": "VAULT", "service": "study-vault" }]
+}

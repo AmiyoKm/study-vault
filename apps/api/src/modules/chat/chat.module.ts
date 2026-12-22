@@ -1,0 +1,33 @@
+import { AIChatAgent, type OnChatMessageOptions } from "@cloudflare/ai-chat";
+import { Value } from "@sinclair/typebox/value";
+import { createAI } from "agents/models/ai-sdk";
+
+import { answerQuestion } from "#api/modules/chat/application/answer-question.use-case";
+import { STORED_MESSAGES_MAX } from "#api/modules/chat/domain/chat.constants";
+import { EChatErrors } from "#api/modules/chat/domain/chat.enums";
+import { ChatError } from "#api/modules/chat/domain/chat.errors";
+import { chatRequest } from "#api/modules/chat/infrastructure/chat.schema";
+import { createChatTools } from "#api/modules/chat/infrastructure/chat.tools";
+import { chatLibrary } from "#api/modules/chat/infrastructure/library.client";
+import { tavilySearch } from "#api/modules/chat/infrastructure/tavily.client";
+
+const tools = createChatTools(chatLibrary, tavilySearch);
+
+export class ChatAgent extends AIChatAgent<Cloudflare.Env> {
+  override maxPersistedMessages = STORED_MESSAGES_MAX;
+
+  override async onChatMessage(
+    _onFinish: unknown,
+    { body, abortSignal }: Partial<OnChatMessageOptions> = {},
+  ): Promise<Response> {
+    if (!Value.Check(chatRequest, body)) {
+      throw new ChatError(EChatErrors.INVALID_REQUEST);
+    }
+    const { model, anchor, selection } = body;
+    const createModel = createAI({ binding: this.env.AI });
+    return await answerQuestion(
+      { library: chatLibrary, model: createModel(model, { sessionAffinity: this.name }), tools },
+      { slug: this.name, anchor, selection, messages: this.messages, abortSignal },
+    );
+  }
+}

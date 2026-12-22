@@ -10,4 +10,6 @@ export const ROUTES = {
   CHAPTER: "/c/:slug",
   VIDEO: "/media/:name",
   ITEM_PAGE: "/items",
+  AGENTS: "/agents",
+  TAVILY_SEARCH: "https://api.tavily.com/search",
 } as const;
