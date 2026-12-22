@@ -1,0 +1,30 @@
+import type { IVideo } from "#api/modules/library/domain/video/video.interfaces";
+
+export interface IDashboardItem {
+  slug: string;
+  title: string;
+  topic: string;
+  createdAt: number;
+  lastOpenedAt: number | null;
+}
+
+export interface ITopicProgress {
+  topic: string;
+  itemCount: number;
+  openedItemCount: number;
+}
+
+export interface IDashboard {
+  recentItems: IDashboardItem[];
+  nextItems: IDashboardItem[];
+  reviewItems: IDashboardItem[];
+  newItems: IDashboardItem[];
+  startedVideos: IVideo[];
+  topics: ITopicProgress[];
+  videoCount: number;
+  watchedVideoCount: number;
+}
+
+export interface IDashboardRepository {
+  find: () => Promise<IDashboard>;
+}

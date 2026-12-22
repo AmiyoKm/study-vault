@@ -4,6 +4,7 @@ import { deleteItem } from "#api/modules/library/application/item/delete-item.us
 import { getItem } from "#api/modules/library/application/item/get-item.use-case";
 import { listItems } from "#api/modules/library/application/item/list-items.use-case";
 import { saveItem } from "#api/modules/library/application/item/save-item.use-case";
+import { saveVisit } from "#api/modules/library/application/item/save-visit.use-case";
 import { updateItem } from "#api/modules/library/application/item/update-item.use-case";
 import type { ILibrary } from "#api/modules/library/domain/library/library.interfaces";
 import {
@@ -42,6 +43,17 @@ export function createItemController(library: ILibrary) {
       ROUTES.ITEM,
       async ({ params }) => {
         await deleteItem(library, params.slug);
+        return noContent();
+      },
+      {
+        params: itemParams,
+        response: { 404: errorBody, 422: errorBody, 500: errorBody },
+      },
+    )
+    .put(
+      ROUTES.ITEM_VISIT,
+      async ({ params }) => {
+        await saveVisit(library, params.slug);
         return noContent();
       },
       {

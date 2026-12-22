@@ -1,6 +1,9 @@
 import { and, asc, desc, eq, inArray, isNull, notInArray, type SQL, sql } from "drizzle-orm";
 
-import type { IChapterSection } from "#api/modules/library/domain/chapter/chapter.interfaces";
+import type {
+  IChapterSection,
+  IChapterVideo,
+} from "#api/modules/library/domain/chapter/chapter.interfaces";
 import type {
   IItemRepository,
   IItemSelection,
@@ -15,6 +18,7 @@ const itemColumns = {
   slug: items.slug,
   title: items.title,
   topic: items.topic,
+  isSaved: items.isSaved,
 };
 
 function itemIdOf(slug: string): SQL {
@@ -37,7 +41,7 @@ function itemIdsWithLabel(label: string) {
     .where(eq(labels.name, label));
 }
 
-function whereSelected({ expression, label, topic }: IItemSelection): SQL | undefined {
+function whereSelected({ expression, label, topic, isSaved }: IItemSelection): SQL | undefined {
   const conditions: SQL[] = [];
   if (expression) {
     conditions.push(sql`${items.id} in ${itemIdsMatching(expression)}`);
@@ -47,6 +51,9 @@ function whereSelected({ expression, label, topic }: IItemSelection): SQL | unde
   }
   if (topic !== undefined) {
     conditions.push(eq(items.topic, topic));
+  }
+  if (isSaved !== undefined) {
+    conditions.push(eq(items.isSaved, isSaved));
   }
   return and(...conditions);
 }
@@ -127,12 +134,12 @@ function replaceTitle(slug: string, title: string | undefined) {
   ];
 }
 
-function replaceVideos(slug: string, names: string[]) {
+function replaceVideos(slug: string, chapterVideos: IChapterVideo[]) {
   const itemId = itemIdOf(slug);
-  const nameList = valuesOf(names);
+  const videoList = valuesOf(chapterVideos);
   const isUnused = and(
     eq(videos.itemId, itemId),
-    notInArray(videos.fileName, sql`(select value from ${nameList})`),
+    notInArray(videos.fileName, sql`(select value ->> 'fileName' from ${videoList})`),
   );
   return [
     db
@@ -141,8 +148,13 @@ function replaceVideos(slug: string, names: string[]) {
     db.delete(videos).where(isUnused),
     db
       .insert(videos)
-      .select(sql`select null, ${itemId}, value, key + 1 from ${nameList} where true`)
-      .onConflictDoUpdate({ target: videos.fileName, set: { position: sql`excluded.position` } }),
+      .select(sql`
+        select null, ${itemId}, value ->> 'fileName', key + 1, value ->> 'title', 0, 0, false, null
+        from ${videoList} where true`)
+      .onConflictDoUpdate({
+        target: videos.fileName,
+        set: { position: sql`excluded.position`, title: sql`excluded.title` },
+      }),
   ];
 }
 
@@ -185,7 +197,7 @@ export const itemRepository: IItemRepository = {
       topics: topicRows.map((row) => row.topic),
     };
   },
-  save: async ({ slug, title, topic, labels: labelNames, sections, videoNames }) => {
+  save: async ({ slug, title, topic, labels: labelNames, sections, videos: chapterVideos }) => {
     await db.batch([
       db
         .insert(items)
@@ -194,21 +206,24 @@ export const itemRepository: IItemRepository = {
           target: items.slug,
           set: { title, topic, updatedAt: sql`(unixepoch())` },
         }),
-      ...replaceVideos(slug, videoNames),
+      ...replaceVideos(slug, chapterVideos),
       ...replaceSections(slug, sections),
       ...replaceTitle(slug, title),
       ...replaceLabels(slug, labelNames),
     ]);
   },
-  update: async (slug, { title, topic, labels: labelNames }) => {
+  update: async (slug, { title, topic, isSaved, labels: labelNames }) => {
     await db.batch([
       db
         .update(items)
-        .set({ title, topic, updatedAt: sql`(unixepoch())` })
+        .set({ title, topic, isSaved, updatedAt: sql`(unixepoch())` })
         .where(eq(items.slug, slug)),
       ...replaceTitle(slug, title),
       ...replaceLabels(slug, labelNames),
     ]);
+  },
+  saveVisit: async (slug) => {
+    await db.update(items).set({ lastOpenedAt: sql`(unixepoch())` }).where(eq(items.slug, slug));
   },
   remove: async (slug) => {
     await db.batch([

@@ -37,6 +37,7 @@ const workerServer = createTestHarness({
 await workerServer.listen();
 const handle = workerServer.getWorker<Cloudflare.Env>();
 await handle.applyD1Migrations("DB");
+const { DB: testDatabase } = await handle.getEnv();
 const fetchWorker = await createFetcher();
 const fetchChatClient = await createFetcher("chat-client");
 
@@ -49,7 +50,15 @@ async function createFetcher(name?: string) {
   );
 }
 
-export { accessServer, accessTeamDomain, fetchChatClient, fetchWorker, modelServer, workerServer };
+export {
+  accessServer,
+  accessTeamDomain,
+  fetchChatClient,
+  fetchWorker,
+  modelServer,
+  testDatabase,
+  workerServer,
+};
 
 export function createToken(claims: Partial<ITokenClaims> = {}): Promise<string> {
   const { issuer, audience, expiresAt } = {

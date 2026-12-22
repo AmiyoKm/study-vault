@@ -34,6 +34,7 @@ describe("GET /api/items", () => {
       slug: "chapter-1",
       title: "Chapter 1",
       topic: "SQL",
+      isSaved: false,
       labels: [],
       matches: [],
     });

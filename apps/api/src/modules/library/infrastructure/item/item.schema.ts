@@ -9,11 +9,14 @@ export const items = sqliteTable(
     slug: text("slug").notNull().unique(),
     title: text("title").notNull(),
     topic: text("topic").notNull(),
+    isSaved: integer("is_saved", { mode: "boolean" }).notNull().default(false),
+    lastOpenedAt: integer("last_opened_at"),
     createdAt: integer("created_at").notNull().default(sql`(unixepoch())`),
     updatedAt: integer("updated_at").notNull().default(sql`(unixepoch())`),
   },
   (table) => [
     index("items_created_at_id_idx").on(table.createdAt, table.id),
+    index("items_last_opened_at_idx").on(table.lastOpenedAt),
     index("items_topic_idx").on(table.topic),
   ],
 );

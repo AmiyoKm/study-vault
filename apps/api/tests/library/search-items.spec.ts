@@ -51,7 +51,7 @@ describe("GET /api/items with a search", () => {
 
     expect(data?.items[0]?.matches).toEqual([
       {
-        heading: "",
+        heading: "Retries",
         snippet: "The worker sends a receipt.",
         anchor: "",
         video: { fileName: "queues-ch2.mp4", position: 2, startSeconds: 75.25 },

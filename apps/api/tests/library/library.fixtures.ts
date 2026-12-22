@@ -4,7 +4,7 @@ import type { TApp } from "#api/app.types";
 import { CHAPTER_BODY } from "#api-tests/library/library.constants";
 import type { IChapterInput } from "#api-tests/library/library.interfaces";
 import { TEST_ORIGIN } from "#api-tests/setup/setup.constants";
-import { createToken, fetchWorker } from "#api-tests/setup/setup.fixtures";
+import { createToken, fetchWorker, testDatabase } from "#api-tests/setup/setup.fixtures";
 
 const token = await createToken();
 
@@ -56,4 +56,12 @@ export function uploadFile(slug: string, name: string, content: string | Uint8Ar
       headers: { "content-length": body.size },
       fetch: { body },
     });
+}
+
+export async function setDaysSinceVisit(slug: string, days: number): Promise<void> {
+  await client.api.items({ slug }).visit.put();
+  await testDatabase
+    .prepare("update items set last_opened_at = last_opened_at - ? * 86400 where slug = ?")
+    .bind(days, slug)
+    .run();
 }

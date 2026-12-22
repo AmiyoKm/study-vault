@@ -7,10 +7,15 @@ export interface IChapterSection extends ISectionHeading {
   body: string;
 }
 
+export interface IChapterVideo {
+  fileName: string;
+  title: string;
+}
+
 export interface IChapter {
   html: string;
   sections: IChapterSection[];
-  videoNames: string[];
+  videos: IChapterVideo[];
 }
 
 export interface IChapterParser {

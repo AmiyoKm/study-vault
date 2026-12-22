@@ -25,6 +25,7 @@ describe("POST /api/items", () => {
       slug: "day-05-post-commit",
       title: "Post commit",
       topic: "Queues",
+      isSaved: false,
       labels: ["queues", "redis"],
     });
   });

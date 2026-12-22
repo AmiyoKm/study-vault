@@ -30,6 +30,25 @@ describe("/api/items/:slug", () => {
     expect(cleared.data).toMatchObject({ title: "Job queues", labels: [] });
   });
 
+  test("saves a chapter for later, and finds only the saved chapters", async () => {
+    await uploadChapter();
+    await uploadChapter({ name: "other.html", body: "" });
+
+    const saved = await api.items({ slug: "queues" }).patch({ isSaved: true });
+    const { data } = await api.items.get({ query: { page: 1, pageSize: 10, isSaved: true } });
+
+    expect(saved.data).toMatchObject({ title: "Queues", isSaved: true });
+    expect(data?.items.map((item) => item.slug)).toEqual(["queues"]);
+    expect(data?.total).toBe(1);
+  });
+
+  test("keeps the saved mark when the chapter is replaced", async () => {
+    await uploadChapter();
+    await api.items({ slug: "queues" }).patch({ isSaved: true });
+
+    expect((await uploadChapter()).data?.isSaved).toBe(true);
+  });
+
   test("refuses an empty change", async () => {
     await uploadChapter();
 
@@ -55,6 +74,7 @@ describe("/api/items/:slug", () => {
     expect((await item.get()).status).toBe(404);
     expect((await item.patch({ title: "New" })).status).toBe(404);
     expect((await item.delete()).status).toBe(404);
+    expect((await item.visit.put()).status).toBe(404);
   });
 });
 

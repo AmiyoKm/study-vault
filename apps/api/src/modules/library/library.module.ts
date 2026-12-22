@@ -4,10 +4,13 @@ import { createReader } from "#api/modules/library/application/reader/create-rea
 import { LibraryError } from "#api/modules/library/domain/library/library.errors";
 import type { ILibrary } from "#api/modules/library/domain/library/library.interfaces";
 import type { ILibraryReader } from "#api/modules/library/domain/reader/reader.interfaces";
+import { createDashboardController } from "#api/modules/library/http/dashboard/dashboard.controller";
 import { createFileController } from "#api/modules/library/http/file/file.controller";
 import { createItemController } from "#api/modules/library/http/item/item.controller";
 import { LIBRARY_ERROR_STATUS } from "#api/modules/library/http/library/library.constants";
+import { createVideoController } from "#api/modules/library/http/video/video.controller";
 import { chapterParser } from "#api/modules/library/infrastructure/chapter/chapter.parser";
+import { dashboardRepository } from "#api/modules/library/infrastructure/dashboard/dashboard.repository";
 import { fileStorage } from "#api/modules/library/infrastructure/file/file.storage";
 import { itemRepository } from "#api/modules/library/infrastructure/item/item.repository";
 import { searchRepository } from "#api/modules/library/infrastructure/search/search.repository";
@@ -19,6 +22,7 @@ const library: ILibrary = {
   videos: videoRepository,
   search: searchRepository,
   files: fileStorage,
+  dashboard: dashboardRepository,
   parser: chapterParser,
 };
 
@@ -35,6 +39,8 @@ export const libraryErrors = new Elysia({ name: "library.errors" })
 
 export const libraryModule = new Elysia({ name: "library" })
   .use(createItemController(library))
-  .use(createFileController(library));
+  .use(createFileController(library))
+  .use(createVideoController(library))
+  .use(createDashboardController(library));
 
 export const libraryReader: ILibraryReader = createReader(library);

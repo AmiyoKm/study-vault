@@ -48,7 +48,8 @@ export const searchRepository: ISearchRepository = {
         select *, row_number() over (partition by item_id order by score, id) as place
         from hits where item_id in (select value from json_each(${JSON.stringify(itemIds)}))
       )
-      select ranked.item_id as itemId, ranked.anchor, ranked.heading, ranked.snippet,
+      select ranked.item_id as itemId, ranked.anchor, ranked.snippet,
+        coalesce(videos.title, ranked.heading) as heading,
         ranked.start_seconds as startSeconds, videos.file_name as videoName,
         videos.position as videoPosition
       from ranked left join videos on videos.id = ranked.video_id

@@ -18,7 +18,8 @@ export async function saveItem(
     throw new LibraryError(ELibraryErrors.INVALID_FILE_NAME);
   }
   const chapter = await parser.parse(html);
-  if (await videos.isUsedElsewhere(slug, chapter.videoNames)) {
+  const videoNames = chapter.videos.map((video) => video.fileName);
+  if (await videos.isUsedElsewhere(slug, videoNames)) {
     throw new LibraryError(ELibraryErrors.VIDEO_IN_OTHER_ITEM);
   }
   const previousNames = await videos.findNames(slug);
@@ -29,8 +30,8 @@ export async function saveItem(
     topic: topic.trim(),
     labels: labels && normalizeLabels(labels),
     sections: chapter.sections,
-    videoNames: chapter.videoNames,
+    videos: chapter.videos,
   });
-  await files.removeVideos(previousNames.filter((name) => !chapter.videoNames.includes(name)));
+  await files.removeVideos(previousNames.filter((name) => !videoNames.includes(name)));
   return getItem({ items }, slug);
 }

@@ -1,0 +1,107 @@
+import { and, asc, count, desc, eq, gt, isNotNull, isNull, sql } from "drizzle-orm";
+
+import {
+  NEW_ITEMS_MAX,
+  NEXT_ITEMS_MAX,
+  RECENT_ITEMS_MAX,
+  REVIEW_AFTER_SECONDS,
+  REVIEW_ITEMS_MAX,
+  STARTED_VIDEOS_MAX,
+} from "#api/modules/library/domain/dashboard/dashboard.constants";
+import type { IDashboardRepository } from "#api/modules/library/domain/dashboard/dashboard.interfaces";
+import { items } from "#api/modules/library/infrastructure/item/item.schema";
+import { videoColumns } from "#api/modules/library/infrastructure/video/video.repository";
+import { videos } from "#api/modules/library/infrastructure/video/video.schema";
+import { db } from "#api/shared/db/db.client";
+
+const dashboardItemColumns = {
+  slug: items.slug,
+  title: items.title,
+  topic: items.topic,
+  createdAt: items.createdAt,
+  lastOpenedAt: items.lastOpenedAt,
+};
+
+const lastOpenedSlug = sql`(
+  select slug from items
+  where last_opened_at is not null
+  order by last_opened_at desc, id desc
+  limit 1
+)`;
+
+function selectItemGroups() {
+  const columns = dashboardItemColumns;
+  return [
+    db
+      .select(columns)
+      .from(items)
+      .where(isNotNull(items.lastOpenedAt))
+      .orderBy(desc(items.lastOpenedAt), desc(items.id))
+      .limit(RECENT_ITEMS_MAX),
+    db
+      .select(columns)
+      .from(items)
+      .where(isNull(items.lastOpenedAt))
+      .orderBy(sql`${items.slug} < coalesce(${lastOpenedSlug}, '')`, asc(items.slug))
+      .limit(NEXT_ITEMS_MAX),
+    db
+      .select(columns)
+      .from(items)
+      .where(sql`${items.lastOpenedAt} < unixepoch() - ${REVIEW_AFTER_SECONDS}`)
+      .orderBy(asc(items.lastOpenedAt), asc(items.id))
+      .limit(REVIEW_ITEMS_MAX),
+    db
+      .select(columns)
+      .from(items)
+      .orderBy(desc(items.createdAt), desc(items.id))
+      .limit(NEW_ITEMS_MAX),
+  ] as const;
+}
+
+function selectStartedVideos() {
+  return db
+    .select(videoColumns)
+    .from(videos)
+    .innerJoin(items, eq(items.id, videos.itemId))
+    .where(and(eq(videos.isWatched, false), gt(videos.resumeSeconds, 0)))
+    .orderBy(desc(videos.playedAt), desc(videos.id))
+    .limit(STARTED_VIDEOS_MAX);
+}
+
+function countTopics() {
+  return db
+    .select({
+      topic: items.topic,
+      itemCount: count(),
+      openedItemCount: count(items.lastOpenedAt),
+    })
+    .from(items)
+    .groupBy(items.topic)
+    .orderBy(asc(items.topic));
+}
+
+function countVideos() {
+  return db
+    .select({
+      videoCount: count(),
+      watchedVideoCount: sql<number>`count(*) filter (where ${videos.isWatched})`,
+    })
+    .from(videos);
+}
+
+export const dashboardRepository: IDashboardRepository = {
+  find: async () => {
+    const [recentItems, nextItems, reviewItems, newItems, startedVideos, topics, [totals]] =
+      await db.batch([...selectItemGroups(), selectStartedVideos(), countTopics(), countVideos()]);
+    return {
+      recentItems,
+      nextItems,
+      reviewItems,
+      newItems,
+      startedVideos,
+      topics,
+      videoCount: totals?.videoCount ?? 0,
+      watchedVideoCount: totals?.watchedVideoCount ?? 0,
+    };
+  },
+};

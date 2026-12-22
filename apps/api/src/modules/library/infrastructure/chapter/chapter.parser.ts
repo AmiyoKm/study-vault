@@ -29,7 +29,7 @@ export const chapterParser: IChapterParser = {
     let section: IChapterSection = { anchor: "", heading: "", body: "" };
     let skippedDepth = 0;
     const sections = [section];
-    const videoNames = new Set<string>();
+    const videoSections = new Map<string, IChapterSection>();
 
     const rewriter = new HTMLRewriter()
       .on("head", {
@@ -79,8 +79,8 @@ export const chapterParser: IChapterParser = {
       .on("video[src], video source[src]", {
         element: (video) => {
           const [, name] = VIDEO_SOURCE_PATTERN.exec(video.getAttribute("src") ?? "") ?? [];
-          if (name) {
-            videoNames.add(name);
+          if (name && !videoSections.has(name)) {
+            videoSections.set(name, section);
           }
         },
       });
@@ -93,7 +93,10 @@ export const chapterParser: IChapterParser = {
         heading: toPlainText(heading),
         body: toPlainText(body),
       })),
-      videoNames: [...videoNames],
+      videos: [...videoSections].map(([fileName, { heading }]) => ({
+        fileName,
+        title: toPlainText(heading),
+      })),
     };
   },
 };

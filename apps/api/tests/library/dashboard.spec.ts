@@ -1,0 +1,116 @@
+import { beforeEach, describe, expect, test } from "bun:test";
+
+import {
+  client,
+  insertItems,
+  resetLibrary,
+  setDaysSinceVisit,
+  uploadChapter,
+} from "#api-tests/library/library.fixtures";
+
+const { api } = client;
+
+async function getDashboard() {
+  const { data } = await api.dashboard.get();
+  if (!data) {
+    throw new Error("No dashboard");
+  }
+  return data;
+}
+
+function slugsOf(items: { slug: string }[]) {
+  return items.map((item) => item.slug);
+}
+
+describe("GET /api/dashboard", () => {
+  beforeEach(resetLibrary);
+
+  test("is empty when the library is empty", async () => {
+    expect(await getDashboard()).toEqual({
+      recentItems: [],
+      nextItems: [],
+      reviewItems: [],
+      newItems: [],
+      startedVideos: [],
+      topics: [],
+      videoCount: 0,
+      watchedVideoCount: 0,
+    });
+  });
+
+  test("lists the opened chapters, last opened first", async () => {
+    await insertItems(3);
+    await setDaysSinceVisit("chapter-1", 1);
+    await setDaysSinceVisit("chapter-3", 2);
+
+    const { recentItems } = await getDashboard();
+
+    expect(slugsOf(recentItems)).toEqual(["chapter-1", "chapter-3"]);
+  });
+
+  test("suggests the chapters that follow the last opened chapter, then the earlier ones", async () => {
+    await insertItems(4);
+    await setDaysSinceVisit("chapter-2", 1);
+
+    const { nextItems } = await getDashboard();
+
+    expect(slugsOf(nextItems)).toEqual(["chapter-3", "chapter-4", "chapter-1"]);
+  });
+
+  test("suggests a review of the chapters not opened for a week, oldest first", async () => {
+    await insertItems(3);
+    await setDaysSinceVisit("chapter-1", 8);
+    await setDaysSinceVisit("chapter-2", 6);
+    await setDaysSinceVisit("chapter-3", 30);
+
+    const { reviewItems } = await getDashboard();
+
+    expect(slugsOf(reviewItems)).toEqual(["chapter-3", "chapter-1"]);
+  });
+
+  test("lists the newest chapters", async () => {
+    await insertItems(5);
+
+    const { newItems } = await getDashboard();
+
+    expect(slugsOf(newItems)).toEqual(["chapter-5", "chapter-4", "chapter-3", "chapter-2"]);
+  });
+
+  test("lists the started videos and counts the watched videos", async () => {
+    await uploadChapter();
+    await api
+      .videos({ name: "queues-ch1.mp4" })
+      .progress.put({ resumeSeconds: 95, durationSeconds: 100 });
+    await api
+      .videos({ name: "queues-ch2.mp4" })
+      .progress.put({ resumeSeconds: 30, durationSeconds: 100 });
+
+    const { startedVideos, videoCount, watchedVideoCount } = await getDashboard();
+
+    expect(startedVideos).toEqual([
+      {
+        fileName: "queues-ch2.mp4",
+        title: "Retries",
+        itemSlug: "queues",
+        itemTitle: "Queues",
+        resumeSeconds: 30,
+        durationSeconds: 100,
+        isWatched: false,
+      },
+    ]);
+    expect({ videoCount, watchedVideoCount }).toEqual({ videoCount: 2, watchedVideoCount: 1 });
+  });
+
+  test("counts the opened chapters of each topic", async () => {
+    await insertItems(2);
+    await uploadChapter();
+    await setDaysSinceVisit("chapter-1", 0);
+
+    const { topics } = await getDashboard();
+
+    expect(topics).toEqual([
+      { topic: "Queues", itemCount: 1, openedItemCount: 0 },
+      { topic: "SQL", itemCount: 2, openedItemCount: 1 },
+    ]);
+  });
+});

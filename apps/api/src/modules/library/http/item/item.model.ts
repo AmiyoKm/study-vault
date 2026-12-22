@@ -43,6 +43,7 @@ export const itemListQuery = t.Object({
   q: t.Optional(t.String({ maxLength: ITEM_TEXT_MAX_LENGTH })),
   label: t.Optional(itemLabel),
   topic: t.Optional(itemText),
+  isSaved: t.Optional(t.Boolean()),
 });
 
 export const itemUploadBody = t.Object({
@@ -56,6 +57,7 @@ export const itemChangesBody = t.Object(
   {
     title: t.Optional(itemText),
     topic: t.Optional(itemText),
+    isSaved: t.Optional(t.Boolean()),
     labels: t.Optional(t.Array(itemLabel, { maxItems: ITEM_LABELS_MAX })),
   },
   { minProperties: 1 },
@@ -66,6 +68,7 @@ export const itemResponse = t.Object({
   slug: t.String({ maxLength: ITEM_TEXT_MAX_LENGTH }),
   title: t.String({ maxLength: ITEM_TEXT_MAX_LENGTH }),
   topic: t.String({ maxLength: ITEM_TEXT_MAX_LENGTH }),
+  isSaved: t.Boolean(),
   labels: t.Array(t.String({ maxLength: LABEL_MAX_LENGTH })),
 });
 

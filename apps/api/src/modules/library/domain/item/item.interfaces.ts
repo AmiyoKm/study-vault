@@ -1,4 +1,7 @@
-import type { IChapterSection } from "#api/modules/library/domain/chapter/chapter.interfaces";
+import type {
+  IChapterSection,
+  IChapterVideo,
+} from "#api/modules/library/domain/chapter/chapter.interfaces";
 import type { ISearchMatch } from "#api/modules/library/domain/search/search.interfaces";
 
 export interface IItem {
@@ -6,6 +9,7 @@ export interface IItem {
   slug: string;
   title: string;
   topic: string;
+  isSaved: boolean;
   labels: string[];
 }
 
@@ -16,6 +20,7 @@ export interface IItemResult extends IItem {
 export interface IItemFilters {
   label?: string | undefined;
   topic?: string | undefined;
+  isSaved?: boolean | undefined;
 }
 
 export interface IItemListRequest extends IItemFilters {
@@ -48,6 +53,7 @@ export interface IItemFacets {
 export interface IItemChanges {
   title?: string | undefined;
   topic?: string | undefined;
+  isSaved?: boolean | undefined;
   labels?: string[] | undefined;
 }
 
@@ -64,7 +70,7 @@ export interface IItemRecord {
   topic: string;
   labels: string[] | undefined;
   sections: IChapterSection[];
-  videoNames: string[];
+  videos: IChapterVideo[];
 }
 
 export interface IItemRepository {
@@ -74,5 +80,6 @@ export interface IItemRepository {
   findFacets: () => Promise<IItemFacets>;
   save: (record: IItemRecord) => Promise<void>;
   update: (slug: string, changes: IItemChanges) => Promise<void>;
+  saveVisit: (slug: string) => Promise<void>;
   remove: (slug: string) => Promise<void>;
 }

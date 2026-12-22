@@ -29,6 +29,13 @@
       "when": 1797941488607,
       "tag": "0003_drop-item-day",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797942765841,
+      "tag": "0004_add-progress",
+      "breakpoints": true
     }
   ]
 }
