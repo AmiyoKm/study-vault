@@ -69,6 +69,15 @@ describe("GET /api/items with a search", () => {
     expect(data?.items[0]?.matches).toHaveLength(1);
   });
 
+  test("leaves the code of a diagram out", async () => {
+    await uploadChapter({
+      body: '<h2 id="flow">Flow</h2><p>The relay.</p><pre class="mermaid">A -->|1. SEND| B</pre><p>The end.</p>',
+    });
+
+    expect((await search({ q: "send" })).data?.items).toHaveLength(0);
+    expect((await search({ q: "end" })).data?.items[0]?.matches[0]?.snippet).not.toContain("-->");
+  });
+
   test("ranks a heading match before a body match", async () => {
     await uploadChapter({ name: "receipts.html", title: "Receipt", body: "<h1>x</h1><p>Text</p>" });
 

@@ -6,7 +6,7 @@ export const ELEMENT_ID_PATTERN =
 
 export const BLOCK_SELECTOR =
   "p, li, tr, td, th, pre, div, br, h4, h5, h6, dt, dd, summary, figcaption, blockquote";
-export const SKIPPED_SELECTOR = "h1, h2, h3, script, style, svg, nav, button";
+export const SKIPPED_SELECTOR = "h1, h2, h3, script, style, svg, nav, button, .mermaid";
 
 export const VIDEO_SPACE_STYLE = "<style>video { aspect-ratio: auto 16 / 9; }</style>";
 

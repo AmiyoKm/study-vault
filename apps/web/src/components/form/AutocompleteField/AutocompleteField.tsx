@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useRef } from "react";
 
 import { AutocompleteAdd } from "@/components/form/AutocompleteAdd/index.ts";
 import { useAutocomplete } from "@/components/form/AutocompleteField/AutocompleteField.helpers.ts";
@@ -13,6 +13,7 @@ export function AutocompleteField(props: TAutocompleteFieldProps) {
   const { label, placeholder, searchPlaceholder, addPlaceholder, maxLength, renderIcon } = props;
   const id = useId();
   const labelId = useId();
+  const anchor = useRef<HTMLDivElement>(null);
   const field = useAutocomplete(props);
 
   return (
@@ -24,26 +25,29 @@ export function AutocompleteField(props: TAutocompleteFieldProps) {
         open={field.isOpen}
         onOpenChange={(isOpen, { reason }) => field.handleOpenChange(isOpen, reason)}
       >
-        {props.multiple && (
-          <AutocompleteTags
-            id={id}
-            labelId={labelId}
-            values={props.value}
-            placeholder={placeholder}
-            renderIcon={renderIcon}
-            onRemove={field.handleSelect}
-          />
-        )}
-        {!props.multiple && (
-          <AutocompleteTrigger
-            id={id}
-            labelId={labelId}
-            value={props.value}
-            placeholder={placeholder}
-            icon={props.value && renderIcon?.(props.value)}
-          />
-        )}
+        <div ref={anchor}>
+          {props.multiple && (
+            <AutocompleteTags
+              id={id}
+              labelId={labelId}
+              values={props.value}
+              placeholder={placeholder}
+              renderIcon={renderIcon}
+              onRemove={field.handleSelect}
+            />
+          )}
+          {!props.multiple && (
+            <AutocompleteTrigger
+              id={id}
+              labelId={labelId}
+              value={props.value}
+              placeholder={placeholder}
+              icon={props.value && renderIcon?.(props.value)}
+            />
+          )}
+        </div>
         <PopoverContent
+          anchor={anchor}
           align="start"
           aria-label={label}
           className="w-(--anchor-width) min-w-60 gap-0 p-0"
