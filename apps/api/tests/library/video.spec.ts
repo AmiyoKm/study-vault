@@ -46,6 +46,14 @@ describe("GET /api/videos", () => {
     });
   });
 
+  test("puts a space after the number of a heading", async () => {
+    await uploadChapter({
+      body: '<h2><span>1</span>Rows</h2> <video src="/media/queues-ch1.mp4"></video>',
+    });
+
+    expect((await listVideos())?.videos[0]?.title).toBe("1 Rows");
+  });
+
   test("splits the videos into pages", async () => {
     await uploadChapter();
 

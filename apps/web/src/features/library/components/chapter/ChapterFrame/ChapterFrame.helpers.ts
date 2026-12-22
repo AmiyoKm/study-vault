@@ -1,4 +1,8 @@
-import { PROGRESS_STEP_SECONDS } from "@/features/library/components/chapter/ChapterFrame/ChapterFrame.constants.ts";
+import {
+  DARK_SCHEME_QUERY,
+  DIAGRAM_SELECTOR,
+  PROGRESS_STEP_SECONDS,
+} from "@/features/library/components/chapter/ChapterFrame/ChapterFrame.constants.ts";
 import type { IVideoProgress, IVideoTarget } from "@/shared/video/video.interfaces.ts";
 
 function toFileName({ currentSrc }: HTMLVideoElement): string {
@@ -53,4 +57,14 @@ export function trackVideos(
   for (const video of chapter?.querySelectorAll("video") ?? []) {
     trackVideo(video, onProgress);
   }
+}
+
+export function followTheme(chapter: Document | null): void {
+  const view = chapter?.defaultView;
+  if (!(view && chapter.querySelector(DIAGRAM_SELECTOR))) {
+    return;
+  }
+  view
+    .matchMedia(DARK_SCHEME_QUERY)
+    .addEventListener("change", () => view.location.reload(), { once: true });
 }

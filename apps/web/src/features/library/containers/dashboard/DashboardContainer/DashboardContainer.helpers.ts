@@ -10,5 +10,8 @@ export function toAddedNote({ createdAt }: TDashboardItem): string {
 }
 
 export function findNewItems({ newItems, nextItems }: TDashboard): TDashboardItem[] {
-  return newItems.filter(({ slug }) => nextItems.every((item) => item.slug !== slug));
+  return newItems.filter(
+    ({ slug, lastOpenedAt }) =>
+      lastOpenedAt === null && nextItems.every((item) => item.slug !== slug),
+  );
 }

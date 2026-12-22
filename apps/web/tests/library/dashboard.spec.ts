@@ -7,12 +7,12 @@ function toItem(slug: string): TDashboardItem {
   return { slug, title: slug, topic: "Kafka", createdAt: 1, lastOpenedAt: null };
 }
 
-test("a chapter in the next list is not in the new list", () => {
+test("the new list has only chapters that are not opened and not in the next list", () => {
   const dashboard = {
     recentItems: [],
     nextItems: [toItem("day-05")],
     reviewItems: [],
-    newItems: [toItem("day-05"), toItem("day-06")],
+    newItems: [toItem("day-05"), toItem("day-06"), { ...toItem("day-07"), lastOpenedAt: 5 }],
     startedVideos: [],
     topics: [],
     videoCount: 0,

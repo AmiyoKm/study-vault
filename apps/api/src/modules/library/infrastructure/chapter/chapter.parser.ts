@@ -2,6 +2,7 @@ import {
   BLOCK_SELECTOR,
   CHAPTER_LINK_PATTERN,
   EXTERNAL_LINK_PATTERN,
+  HEADING_NUMBER_SELECTOR,
   SKIPPED_SELECTOR,
   VIDEO_SOURCE_PATTERN,
   VIDEO_SPACE_STYLE,
@@ -22,6 +23,10 @@ function linkAttributes(href: string): Record<string, string> {
     return { target: "_blank", rel: "noopener" };
   }
   return {};
+}
+
+function toPlainSection({ anchor, heading, body }: IChapterSection): IChapterSection {
+  return { anchor, heading: toPlainText(heading), body: toPlainText(body) };
 }
 
 export const chapterParser: IChapterParser = {
@@ -68,6 +73,13 @@ export const chapterParser: IChapterParser = {
           section.heading += text;
         },
       })
+      .on(HEADING_NUMBER_SELECTOR, {
+        element: (number) => {
+          number.onEndTag(() => {
+            section.heading += " ";
+          });
+        },
+      })
       .on("a[href]", {
         element: (link) => {
           const attributes = Object.entries(linkAttributes(link.getAttribute("href") ?? ""));
@@ -88,11 +100,7 @@ export const chapterParser: IChapterParser = {
     const rewritten = await rewriter.transform(new Response(html.stream())).text();
     return {
       html: rewritten,
-      sections: sections.map(({ anchor, heading, body }) => ({
-        anchor,
-        heading: toPlainText(heading),
-        body: toPlainText(body),
-      })),
+      sections: sections.map(toPlainSection),
       videos: [...videoSections].map(([fileName, { heading }]) => ({
         fileName,
         title: toPlainText(heading),

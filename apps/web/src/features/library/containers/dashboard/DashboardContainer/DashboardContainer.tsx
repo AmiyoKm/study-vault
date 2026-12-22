@@ -27,7 +27,7 @@ export function DashboardContainer() {
               <ContinueSection lastItem={lastItem} startedVideos={dashboard.startedVideos} />
               <NextSection nextItems={dashboard.nextItems} reviewItems={dashboard.reviewItems} />
               <TopicSection {...dashboard} />
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <div className="grid auto-cols-fr grid-cols-1 gap-6 sm:grid-flow-col">
                 <ItemSection title="Recently opened" items={recentItems} toNote={toOpenedNote} />
                 <ItemSection
                   title="Recently added"

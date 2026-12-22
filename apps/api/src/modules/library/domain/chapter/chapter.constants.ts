@@ -7,3 +7,5 @@ export const BLOCK_SELECTOR =
 export const SKIPPED_SELECTOR = "h1, h2, h3, script, style, svg, nav, button";
 
 export const VIDEO_SPACE_STYLE = "<style>video { aspect-ratio: auto 16 / 9; }</style>";
+
+export const HEADING_NUMBER_SELECTOR = "h2 > span:first-child, h3 > span:first-child";

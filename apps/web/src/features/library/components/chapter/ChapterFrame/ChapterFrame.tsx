@@ -1,5 +1,6 @@
 import {
   chapterUrl,
+  followTheme,
   showVideo,
   trackVideos,
 } from "@/features/library/components/chapter/ChapterFrame/ChapterFrame.helpers.ts";
@@ -27,6 +28,7 @@ export function ChapterFrame({
       onLoad={({ currentTarget: { contentDocument } }) => {
         showVideo(contentDocument, { video, time });
         trackVideos(contentDocument, onVideoProgress);
+        followTheme(contentDocument);
         onLoad(contentDocument);
       }}
     />
