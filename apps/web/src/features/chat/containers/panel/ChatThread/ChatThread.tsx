@@ -1,9 +1,6 @@
 import { CircleAlertIcon } from "lucide-react";
-import { useState } from "react";
 
-import { CHAT_MODELS } from "@/api/chat/chat.constants.ts";
 import { useChatSession } from "@/api/chat/chat.helpers.ts";
-import type { TChatModel } from "@/api/chat/chat.types.ts";
 import { Alert, AlertDescription } from "@/components/ui/alert.tsx";
 import { ChatComposer } from "@/features/chat/components/composer/ChatComposer/index.ts";
 import { SelectionChip } from "@/features/chat/components/composer/SelectionChip/index.ts";
@@ -12,8 +9,15 @@ import { ChatMessages } from "@/features/chat/components/message/ChatMessages/in
 import { findSectionInView } from "@/features/chat/containers/panel/ChatThread/ChatThread.helpers.ts";
 import type { IChatThreadProps } from "@/features/chat/containers/panel/ChatThread/ChatThread.interfaces.ts";
 
-export function ChatThread({ slug, initialMessages, chapter }: IChatThreadProps) {
-  const [model, setModel] = useState<TChatModel>(CHAT_MODELS[0].value);
+export function ChatThread({
+  slug,
+  initialMessages,
+  chapter,
+  draft,
+  model,
+  onDraftChange,
+  onModelChange,
+}: IChatThreadProps) {
   const { messages, error, isBusy, isDisconnected, ask, stop } = useChatSession({
     slug,
     initialMessages,
@@ -39,10 +43,12 @@ export function ChatThread({ slug, initialMessages, chapter }: IChatThreadProps)
         )}
         {chapter && <SelectionChip chapter={chapter} />}
         <ChatComposer
+          draft={draft}
           model={model}
           isBusy={isBusy}
           isDisabled={isDisconnected}
-          onModelChange={setModel}
+          onDraftChange={onDraftChange}
+          onModelChange={onModelChange}
           onSend={ask}
           onStop={stop}
         />

@@ -15,6 +15,7 @@ const { outputs } = await build({
   publicPath: "/",
   minify: true,
   sourcemap: "linked",
+  reactCompiler: true,
   env: "disable",
   define: { "process.env.NODE_ENV": JSON.stringify("production") },
   plugins: [tailwind],

@@ -1,4 +1,5 @@
-import { type SubmitEvent, useState } from "react";
+import { useRouter } from "@tanstack/react-router";
+import { type SubmitEvent, useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button.tsx";
 import {
@@ -23,7 +24,25 @@ export function FormDialog({
   onClose,
   children,
 }: IFormDialogProps) {
+  const router = useRouter();
   const [isConfirming, setIsConfirming] = useState(false);
+  const [resolveNavigation, setResolveNavigation] = useState<
+    ((shouldBlock: boolean) => void) | null
+  >(null);
+  const shouldBlock = isDirty || isBusy;
+
+  useEffect(() => {
+    if (!shouldBlock) {
+      return undefined;
+    }
+    return router.history.block({
+      enableBeforeUnload: true,
+      blockerFn: () =>
+        new Promise<boolean>((resolve) => {
+          setResolveNavigation(() => resolve);
+        }),
+    });
+  }, [router.history, shouldBlock]);
 
   function handleClose() {
     if (isBusy) {
@@ -36,8 +55,28 @@ export function FormDialog({
     setIsConfirming(true);
   }
 
+  function handleConfirmChange(isOpen: boolean) {
+    setIsConfirming(isOpen);
+    if (!isOpen && resolveNavigation) {
+      resolveNavigation(true);
+      setResolveNavigation(null);
+    }
+  }
+
+  function handleDiscard() {
+    if (!resolveNavigation) {
+      onClose();
+      return;
+    }
+    resolveNavigation(false);
+    setResolveNavigation(null);
+  }
+
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
+    if (isBusy) {
+      return;
+    }
     onSubmit();
   }
 
@@ -60,7 +99,11 @@ export function FormDialog({
             </Button>
           </DialogFooter>
         </form>
-        <DiscardDialog isOpen={isConfirming} onOpenChange={setIsConfirming} onDiscard={onClose} />
+        <DiscardDialog
+          isOpen={isConfirming || resolveNavigation !== null}
+          onOpenChange={handleConfirmChange}
+          onDiscard={handleDiscard}
+        />
       </DialogContent>
     </Dialog>
   );

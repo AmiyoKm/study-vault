@@ -25,6 +25,7 @@ export function useUpdateItem() {
 export function useSaveItem() {
   const queryClient = useQueryClient();
   return useMutation({
+    scope: { id: "save-item" },
     mutationFn: ({ slug, isSaved }: IItemSave) =>
       ensureDone(api.items({ slug }).patch({ isSaved })),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: itemKeys.all }),

@@ -9,4 +9,5 @@ export enum EHttpStatus {
 
 export enum EHttpMessages {
   REQUEST_FAILED = "Request failed",
+  SESSION_EXPIRED = "Session expired. Sign in again to save your changes.",
 }
