@@ -9,6 +9,9 @@ const ITEM = {
   title: "Queues",
   topic: "Queues",
   isSaved: false,
+  lastAnchor: "",
+  readPercent: 0,
+  isCompleted: false,
   labels: [],
 };
 

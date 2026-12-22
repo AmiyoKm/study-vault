@@ -35,6 +35,9 @@ describe("GET /api/items", () => {
       title: "Chapter 1",
       topic: "SQL",
       isSaved: false,
+      lastAnchor: "",
+      readPercent: 0,
+      isCompleted: false,
       labels: [],
       matches: [],
     });

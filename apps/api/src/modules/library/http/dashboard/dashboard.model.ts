@@ -9,6 +9,9 @@ const dashboardItem = t.Object({
   topic: t.String({ maxLength: Number.MAX_SAFE_INTEGER }),
   createdAt: t.Integer(),
   lastOpenedAt: t.Nullable(t.Integer()),
+  lastAnchor: t.String({ maxLength: Number.MAX_SAFE_INTEGER }),
+  readPercent: t.Integer(),
+  isCompleted: t.Boolean(),
 });
 
 const topicProgress = t.Object({
@@ -16,6 +19,7 @@ const topicProgress = t.Object({
   icon: topicResponse.properties.icon,
   itemCount: t.Integer(),
   openedItemCount: t.Integer(),
+  completedItemCount: t.Integer(),
 });
 
 export const dashboardResponse = t.Object({

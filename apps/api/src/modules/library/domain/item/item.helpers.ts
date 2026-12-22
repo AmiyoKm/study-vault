@@ -1,5 +1,6 @@
 import {
   HTML_EXTENSION_PATTERN,
+  ITEM_COMPLETE_PERCENT,
   ITEM_LABEL_MAX,
   SLUG_SEPARATOR_PATTERN,
   SLUG_TRIM_PATTERN,
@@ -25,4 +26,7 @@ export function normalizeLabels(labels: string[]): string[] {
     throw new LibraryError(ELibraryErrors.INVALID_LABEL);
   }
   return normalized;
+}
+export function isChapterNearEnd(readPercent: number): boolean {
+  return readPercent >= ITEM_COMPLETE_PERCENT;
 }

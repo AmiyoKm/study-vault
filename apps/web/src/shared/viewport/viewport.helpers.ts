@@ -1,17 +1,20 @@
-import { useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 import { DESKTOP_QUERY } from "@/shared/viewport/viewport.constants.ts";
 
-function subscribe(onChange: () => void): () => void {
-  const media = globalThis.matchMedia(DESKTOP_QUERY);
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
-}
-
-function readIsDesktop(): boolean {
-  return globalThis.matchMedia(DESKTOP_QUERY).matches;
+export function useMediaQuery(query: string): boolean {
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      const media = globalThis.matchMedia(query);
+      media.addEventListener("change", onChange);
+      return () => media.removeEventListener("change", onChange);
+    },
+    [query],
+  );
+  const read = useCallback(() => globalThis.matchMedia(query).matches, [query]);
+  return useSyncExternalStore(subscribe, read);
 }
 
 export function useIsDesktop(): boolean {
-  return useSyncExternalStore(subscribe, readIsDesktop);
+  return useMediaQuery(DESKTOP_QUERY);
 }

@@ -1,48 +1,25 @@
-import { useLocation, useParams, useSearch } from "@tanstack/react-router";
-import { useCallback, useState } from "react";
+import { useId } from "react";
 
-import { useItem } from "@/api/items/items.queries.ts";
-import { useSaveVideoProgress } from "@/api/videos/videos.mutations.ts";
 import { NotFound } from "@/components/feedback/NotFound/index.ts";
 import { PageBar } from "@/components/layout/PageBar/index.ts";
 import { ChatLayout } from "@/features/chat/components/panel/ChatLayout/index.ts";
 import { ChatContainer } from "@/features/chat/containers/panel/ChatContainer/index.ts";
 import { ChapterBody } from "@/features/library/components/chapter/ChapterBody/index.ts";
 import { ChapterFrame } from "@/features/library/components/chapter/ChapterFrame/index.ts";
+import { ChapterStage } from "@/features/library/components/chapter/ChapterStage/index.ts";
 import { ActionsContainer } from "@/features/library/containers/chapter/ActionsContainer/index.ts";
-import {
-  useChapterFrame,
-  useNavigationCount,
-} from "@/features/library/containers/chapter/ChapterContainer/ChapterContainer.helpers.ts";
-import { ApiError, isNotFound } from "@/shared/http/http.helpers.ts";
+import { useChapterView } from "@/features/library/containers/chapter/ChapterContainer/ChapterContainer.helpers.ts";
+import { isNotFound } from "@/shared/http/http.helpers.ts";
 
 export function ChapterContainer() {
-  const [isChatOpen, setIsChatOpen] = useState(false);
-  const closeChat = useCallback(() => setIsChatOpen(false), []);
-  const { slug } = useParams({ from: "/items/$slug" });
-  const target = useSearch({ from: "/items/$slug" });
-  const hash = useLocation({ select: (location) => location.hash });
-  const navigationCount = useNavigationCount();
-  const { data: item, error, isFetching, refetch } = useItem(slug);
-  const { chapter, attempt, hasFailed, handleLoad, retry } = useChapterFrame(slug);
-  const { mutate: saveProgress } = useSaveVideoProgress();
-
+  const outlineId = useId();
+  const view = useChapterView();
+  const { data: item, error, isFetching } = view.query;
+  const { frame, reading, slug } = view;
   if (isNotFound(error)) {
     return <NotFound />;
   }
-
   const title = item?.title ?? "";
-  const frameError = hasFailed && new ApiError({ status: null, value: null });
-  const bodyError = error ?? (frameError || null);
-
-  function handleRetry() {
-    if (!hasFailed) {
-      void refetch();
-      return;
-    }
-    retry();
-  }
-
   return (
     <div className="flex h-dvh flex-col">
       <title>{title || "Library"}</title>
@@ -51,35 +28,46 @@ export function ChapterContainer() {
         action={
           item && (
             <ActionsContainer
+              key={slug}
               item={item}
-              isChatOpen={isChatOpen}
-              onChatToggle={() => setIsChatOpen(!isChatOpen)}
+              hasHeadings={reading.headings.length > 0}
+              isOutlineOpen={reading.isOutlineOpen}
+              outlineId={outlineId}
+              isChatOpen={view.isChatOpen}
+              onOutlineToggle={reading.toggleOutline}
+              onChatToggle={view.toggleChat}
             />
           )
         }
       />
-      <div className="min-h-0 flex-1">
-        <ChapterBody error={bodyError} isFetching={isFetching} onRetry={handleRetry}>
-          {item && !hasFailed && (
+      <ChapterStage
+        outlineId={outlineId}
+        readPercent={view.displayReadPercent}
+        showProgressBar={item !== undefined && view.displayReadPercent > 0}
+        headings={reading.headings}
+        activeAnchor={reading.activeAnchor}
+        isOutlineOpen={reading.isOutlineOpen}
+        onSelectHeading={reading.handleSelectHeading}
+        onCloseOutline={reading.closeOutline}
+      >
+        <ChapterBody error={view.bodyError} isFetching={isFetching} onRetry={view.handleRetry}>
+          {item && !frame.hasFailed && (
             <ChatLayout
-              chat={<ChatContainer key={slug} slug={slug} chapter={chapter} />}
-              isOpen={isChatOpen}
-              onClose={closeChat}
+              chat={<ChatContainer key={slug} slug={slug} chapter={frame.chapter} />}
+              isOpen={view.isChatOpen}
+              onClose={view.closeChat}
             >
               <ChapterFrame
-                key={`${slug}:${attempt}`}
+                key={`${slug}:${frame.attempt}`}
+                frameRef={view.frameRef}
                 slug={slug}
                 title={title}
-                hash={hash}
-                navigationCount={navigationCount}
-                {...target}
-                onLoad={handleLoad}
-                onVideoProgress={saveProgress}
+                onLoad={view.handleFrameLoad}
               />
             </ChatLayout>
           )}
         </ChapterBody>
-      </div>
+      </ChapterStage>
     </div>
   );
 }

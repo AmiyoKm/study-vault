@@ -26,6 +26,9 @@ describe("POST /api/items", () => {
       title: "Post commit",
       topic: "Queues",
       isSaved: false,
+      lastAnchor: "",
+      readPercent: 0,
+      isCompleted: false,
       labels: ["queues", "redis"],
     });
   });

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import { isSendKey } from "@/features/chat/components/composer/ChatComposer/ChatComposer.helpers.ts";
-import { findSectionInView } from "@/features/chat/containers/panel/ChatThread/ChatThread.helpers.ts";
+import { findSectionInView } from "@/shared/chapter-reading/chapter-reading.helpers.ts";
 
 describe("isSendKey", () => {
   test("returns true only for a plain Enter key", () => {

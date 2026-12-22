@@ -7,6 +7,9 @@ export const ITEM_TITLE_MAX = 200;
 export const ITEM_TOPIC_MAX = 200;
 export const ITEM_LABELS_MAX = 10;
 export const ITEM_LABEL_MAX = 40;
+export const ITEM_ANCHOR_MAX = 200;
+export const ITEM_READ_PERCENT_MAX = 100;
+export const ITEM_COMPLETE_PERCENT = 90;
 
 export const CHAPTER_SIZE_MAX = 1_048_576;
 export const VTT_SIZE_MAX = 1_000_000;

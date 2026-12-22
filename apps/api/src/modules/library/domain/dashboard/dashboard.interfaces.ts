@@ -7,6 +7,9 @@ export interface IDashboardItem {
   topic: string;
   createdAt: number;
   lastOpenedAt: number | null;
+  lastAnchor: string;
+  readPercent: number;
+  isCompleted: boolean;
 }
 
 export interface ITopicProgress {
@@ -14,6 +17,7 @@ export interface ITopicProgress {
   icon: TTopicIcon | null;
   itemCount: number;
   openedItemCount: number;
+  completedItemCount: number;
 }
 
 export interface IDashboard {

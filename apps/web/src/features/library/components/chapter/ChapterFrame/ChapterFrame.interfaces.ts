@@ -1,12 +1,10 @@
-import type { IVideoProgress, IVideoTarget } from "@/shared/video/video.interfaces.ts";
+import type { RefObject } from "react";
 
-export interface IChapterFrameProps extends IVideoTarget {
+export interface IChapterFrameProps {
+  frameRef: RefObject<HTMLIFrameElement | null>;
   slug: string;
   title: string;
-  hash: string;
-  navigationCount: number;
   onLoad: (chapter: Document | null) => void;
-  onVideoProgress: (progress: IVideoProgress) => void;
 }
 
 export interface IChapterDocumentLike {

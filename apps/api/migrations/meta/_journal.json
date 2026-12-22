@@ -43,6 +43,13 @@
       "when": 1797944798391,
       "tag": "0005_add-topics",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797976125867,
+      "tag": "0006_add-chapter-progress",
+      "breakpoints": true
     }
   ]
 }

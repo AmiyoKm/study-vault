@@ -11,7 +11,15 @@ export interface IItem {
   title: string;
   topic: string;
   isSaved: boolean;
+  lastAnchor: string;
+  readPercent: number;
+  isCompleted: boolean;
   labels: string[];
+}
+
+export interface IItemProgress {
+  lastAnchor: string;
+  readPercent: number;
 }
 
 export interface IItemResult extends IItem {
@@ -55,6 +63,7 @@ export interface IItemChanges {
   title?: string | undefined;
   topic?: string | undefined;
   isSaved?: boolean | undefined;
+  isCompleted?: boolean | undefined;
   labels?: string[] | undefined;
 }
 
@@ -82,5 +91,6 @@ export interface IItemRepository {
   save: (record: IItemRecord) => Promise<void>;
   update: (slug: string, changes: IItemChanges) => Promise<void>;
   saveVisit: (slug: string) => Promise<void>;
+  saveProgress: (slug: string, progress: IItemProgress, isNearEnd: boolean) => Promise<boolean>;
   remove: (slug: string) => Promise<void>;
 }

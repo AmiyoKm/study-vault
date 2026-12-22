@@ -21,6 +21,9 @@ const dashboardItemColumns = {
   topic: items.topic,
   createdAt: items.createdAt,
   lastOpenedAt: items.lastOpenedAt,
+  lastAnchor: items.lastAnchor,
+  readPercent: items.readPercent,
+  isCompleted: items.isCompleted,
 };
 
 const lastOpenedSlug = sql`(
@@ -75,7 +78,8 @@ function countTopics() {
       topic: items.topic,
       icon: topics.icon,
       itemCount: count(),
-      openedItemCount: count(items.lastOpenedAt),
+      openedItemCount: sql<number>`count(*) filter (where ${items.lastOpenedAt} is not null or ${items.isCompleted})`,
+      completedItemCount: sql<number>`count(*) filter (where ${items.isCompleted})`,
     })
     .from(items)
     .leftJoin(topics, eq(topics.name, items.topic))

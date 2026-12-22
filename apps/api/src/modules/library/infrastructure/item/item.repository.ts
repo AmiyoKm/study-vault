@@ -4,6 +4,7 @@ import type {
   IChapterSection,
   IChapterVideo,
 } from "#api/modules/library/domain/chapter/chapter.interfaces";
+import { ITEM_COMPLETE_PERCENT } from "#api/modules/library/domain/item/item.constants";
 import type {
   IItemRepository,
   IItemSelection,
@@ -20,6 +21,9 @@ const itemColumns = {
   title: items.title,
   topic: items.topic,
   isSaved: items.isSaved,
+  lastAnchor: items.lastAnchor,
+  readPercent: items.readPercent,
+  isCompleted: items.isCompleted,
 };
 
 function itemIdOf(slug: string): SQL {
@@ -217,11 +221,11 @@ export const itemRepository: IItemRepository = {
       ...replaceLabels(slug, labelNames),
     ]);
   },
-  update: async (slug, { title, topic, isSaved, labels: labelNames }) => {
+  update: async (slug, { title, topic, isSaved, isCompleted, labels: labelNames }) => {
     await db.batch([
       db
         .update(items)
-        .set({ title, topic, isSaved, updatedAt: sql`(unixepoch())` })
+        .set({ title, topic, isSaved, isCompleted, updatedAt: sql`(unixepoch())` })
         .where(eq(items.slug, slug)),
       ...replaceTitle(slug, title),
       ...replaceLabels(slug, labelNames),
@@ -229,6 +233,19 @@ export const itemRepository: IItemRepository = {
   },
   saveVisit: async (slug) => {
     await db.update(items).set({ lastOpenedAt: sql`(unixepoch())` }).where(eq(items.slug, slug));
+  },
+  saveProgress: async (slug, { lastAnchor, readPercent }, isNearEnd) => {
+    const rows = await db
+      .update(items)
+      .set({
+        lastAnchor,
+        readPercent: sql`max(${items.readPercent}, ${readPercent})`,
+        isCompleted: sql`${items.isCompleted} or (${items.readPercent} < ${ITEM_COMPLETE_PERCENT} and ${isNearEnd})`,
+        lastOpenedAt: sql`(unixepoch())`,
+      })
+      .where(eq(items.slug, slug))
+      .returning({ id: items.id });
+    return rows.length > 0;
   },
   remove: async (slug) => {
     await db.batch([

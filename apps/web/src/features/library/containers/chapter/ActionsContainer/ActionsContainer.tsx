@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { useSaveItem } from "@/api/items/items.mutations.ts";
+import { useCompleteItem, useSaveItem } from "@/api/items/items.mutations.ts";
 import { ChapterActions } from "@/features/library/components/chapter/ChapterActions/index.ts";
 import { EChapterDialog } from "@/features/library/containers/chapter/ActionsContainer/ActionsContainer.enums.ts";
 import type { IActionsContainerProps } from "@/features/library/containers/chapter/ActionsContainer/ActionsContainer.interfaces.ts";
@@ -8,11 +8,29 @@ import { DeleteContainer } from "@/features/library/containers/chapter/DeleteCon
 import { EditContainer } from "@/features/library/containers/item-form/EditContainer/index.ts";
 import { apiErrorMessage } from "@/shared/http/http.helpers.ts";
 
-export function ActionsContainer({ item, isChatOpen, onChatToggle }: IActionsContainerProps) {
+export function ActionsContainer({
+  item,
+  hasHeadings,
+  isOutlineOpen,
+  outlineId,
+  isChatOpen,
+  onOutlineToggle,
+  onChatToggle,
+}: IActionsContainerProps) {
   const [dialog, setDialog] = useState<EChapterDialog | null>(null);
-  const { mutate: save, isPending, variables, error } = useSaveItem();
+  const saveMutation = useSaveItem();
+  const completeMutation = useCompleteItem();
   const { slug, title } = item;
-  const isSaved = (isPending && variables.isSaved) || (!isPending && item.isSaved);
+  const saveForSlug = saveMutation.variables?.slug === slug;
+  const completeForSlug = completeMutation.variables?.slug === slug;
+  const isSaved =
+    (saveMutation.isPending && saveForSlug && saveMutation.variables.isSaved) ||
+    (!(saveMutation.isPending && saveForSlug) && item.isSaved);
+  const isCompleted =
+    (completeMutation.isPending && completeForSlug && completeMutation.variables.isCompleted) ||
+    (!(completeMutation.isPending && completeForSlug) && item.isCompleted);
+  const error =
+    (saveForSlug && saveMutation.error) || (completeForSlug && completeMutation.error) || null;
 
   function closeDialog() {
     setDialog(null);
@@ -27,8 +45,14 @@ export function ActionsContainer({ item, isChatOpen, onChatToggle }: IActionsCon
       )}
       <ChapterActions
         isSaved={isSaved}
+        isCompleted={isCompleted}
+        hasHeadings={hasHeadings}
+        isOutlineOpen={isOutlineOpen}
+        outlineId={outlineId}
         isChatOpen={isChatOpen}
-        onSaveToggle={() => save({ slug, isSaved: !isSaved })}
+        onSaveToggle={() => saveMutation.mutate({ slug, isSaved: !isSaved })}
+        onCompleteToggle={() => completeMutation.mutate({ slug, isCompleted: !isCompleted })}
+        onOutlineToggle={onOutlineToggle}
         onChatToggle={onChatToggle}
         onEdit={() => setDialog(EChapterDialog.EDIT)}
         onDelete={() => setDialog(EChapterDialog.DELETE)}

@@ -1,8 +1,8 @@
 import {
   READING_LINE,
   SECTION_SELECTOR,
-} from "@/features/chat/containers/panel/ChatThread/ChatThread.constants.ts";
-import type { ISectionDocument } from "@/features/chat/containers/panel/ChatThread/ChatThread.interfaces.ts";
+} from "@/shared/chapter-reading/chapter-reading.constants.ts";
+import type { ISectionDocument } from "@/shared/chapter-reading/chapter-reading.interfaces.ts";
 
 export function findSectionInView(chapter: ISectionDocument | null): string {
   const height = chapter?.defaultView?.innerHeight;

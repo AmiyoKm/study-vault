@@ -4,6 +4,7 @@ import { deleteItem } from "#api/modules/library/application/item/delete-item.us
 import { getItem } from "#api/modules/library/application/item/get-item.use-case";
 import { listItems } from "#api/modules/library/application/item/list-items.use-case";
 import { saveItem } from "#api/modules/library/application/item/save-item.use-case";
+import { saveItemProgress } from "#api/modules/library/application/item/save-item-progress.use-case";
 import { saveVisit } from "#api/modules/library/application/item/save-visit.use-case";
 import { updateItem } from "#api/modules/library/application/item/update-item.use-case";
 import type { ILibrary } from "#api/modules/library/domain/library/library.interfaces";
@@ -13,6 +14,7 @@ import {
   itemListQuery,
   itemListResponse,
   itemParams,
+  itemProgressBody,
   itemResponse,
   itemUploadBody,
 } from "#api/modules/library/http/item/item.model";
@@ -58,6 +60,18 @@ export function createItemController(library: ILibrary) {
       },
       {
         params: itemParams,
+        response: { 404: errorBody, 422: errorBody, 500: errorBody },
+      },
+    )
+    .put(
+      ROUTES.ITEM_PROGRESS,
+      async ({ params, body }) => {
+        await saveItemProgress(library, params.slug, body);
+        return noContent();
+      },
+      {
+        params: itemParams,
+        body: itemProgressBody,
         response: { 404: errorBody, 422: errorBody, 500: errorBody },
       },
     )

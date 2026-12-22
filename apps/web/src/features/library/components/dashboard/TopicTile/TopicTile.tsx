@@ -14,7 +14,7 @@ import type { ITopicTileProps } from "@/features/library/components/dashboard/To
 import { toTopicStyle } from "@/shared/topic/topic.helpers.ts";
 
 export function TopicTile({ progress }: ITopicTileProps) {
-  const { topic, icon, itemCount, openedItemCount } = progress;
+  const { topic, icon, itemCount, completedItemCount } = progress;
   return (
     <li data-tone={toTopicStyle(topic).tone}>
       <Item
@@ -29,14 +29,14 @@ export function TopicTile({ progress }: ITopicTileProps) {
           <ItemTitle>{topic}</ItemTitle>
         </ItemContent>
         <ItemActions className="text-muted-foreground tabular-nums">
-          {openedItemCount} of {itemCount}
+          {completedItemCount} of {itemCount} done
         </ItemActions>
         <ItemFooter aria-hidden="true" className="gap-1">
-          {toSteps(progress).map(({ number, isOpened }) => (
+          {toSteps(progress).map(({ number, status }) => (
             <span
               key={number}
-              data-opened={isOpened}
-              className="bg-tone-field data-[opened=true]:bg-tone h-2 flex-1 rounded-sm"
+              data-status={status}
+              className="bg-tone-field data-[status=completed]:bg-tone data-[status=opened]:border-tone data-[status=opened]:bg-tone/50 h-2 flex-1 rounded-sm data-[status=opened]:border"
             />
           ))}
         </ItemFooter>

@@ -51,6 +51,101 @@ describe("/api/items/:slug", () => {
     expect((await uploadChapter()).data?.isSaved).toBe(true);
   });
 
+  test("records reading progress, keeps the max percent, and auto-completes at 90%", async () => {
+    await uploadChapter();
+
+    const first = await api
+      .items({ slug: "queues" })
+      .progress.put({ lastAnchor: "retries", readPercent: 45 });
+    const afterScrollUp = await api
+      .items({ slug: "queues" })
+      .progress.put({ lastAnchor: "intro", readPercent: 20 });
+    const beforeDone = await api
+      .items({ slug: "queues" })
+      .progress.put({ lastAnchor: "details", readPercent: 89 });
+    const mid = (await api.items({ slug: "queues" }).get()).data;
+
+    expect(first.status).toBe(204);
+    expect(afterScrollUp.status).toBe(204);
+    expect(beforeDone.status).toBe(204);
+    expect(mid).toMatchObject({ lastAnchor: "details", readPercent: 89, isCompleted: false });
+
+    const done = await api
+      .items({ slug: "queues" })
+      .progress.put({ lastAnchor: "summary", readPercent: 90 });
+    const finalItem = (await api.items({ slug: "queues" }).get()).data;
+
+    expect(done.status).toBe(204);
+    expect(finalItem).toMatchObject({ lastAnchor: "summary", readPercent: 90, isCompleted: true });
+  });
+
+  test("does not re-complete a chapter on progress writes after manual unmark", async () => {
+    await uploadChapter();
+    await api.items({ slug: "queues" }).progress.put({ lastAnchor: "summary", readPercent: 95 });
+    await api.items({ slug: "queues" }).patch({ isCompleted: false });
+
+    await api.items({ slug: "queues" }).progress.put({ lastAnchor: "metrics", readPercent: 95 });
+
+    expect((await api.items({ slug: "queues" }).get()).data).toMatchObject({
+      lastAnchor: "metrics",
+      readPercent: 95,
+      isCompleted: false,
+    });
+  });
+
+  test("toggles isCompleted via PATCH and preserves progress when replaced", async () => {
+    await uploadChapter();
+    await api.items({ slug: "queues" }).progress.put({ lastAnchor: "retries", readPercent: 60 });
+
+    const marked = await api.items({ slug: "queues" }).patch({ isCompleted: true });
+    const replaced = await uploadChapter();
+    const unmarked = await api.items({ slug: "queues" }).patch({ isCompleted: false });
+
+    expect(marked.data).toMatchObject({ isCompleted: true, readPercent: 60 });
+    expect(replaced.data).toMatchObject({
+      lastAnchor: "retries",
+      readPercent: 60,
+      isCompleted: true,
+    });
+    expect(unmarked.data).toMatchObject({ isCompleted: false, readPercent: 60 });
+  });
+
+  test("rejects invalid reading progress values", async () => {
+    await uploadChapter();
+
+    expect(
+      (await api.items({ slug: "queues" }).progress.put({ lastAnchor: "a", readPercent: -1 }))
+        .status,
+    ).toBe(422);
+    expect(
+      (await api.items({ slug: "queues" }).progress.put({ lastAnchor: "a", readPercent: 101 }))
+        .status,
+    ).toBe(422);
+    expect(
+      (await api.items({ slug: "queues" }).progress.put({ lastAnchor: "a", readPercent: 50.5 }))
+        .status,
+    ).toBe(422);
+    expect(
+      (
+        await api
+          .items({ slug: "queues" })
+          .progress.put({ lastAnchor: "a".repeat(201), readPercent: 10 })
+      ).status,
+    ).toBe(422);
+    expect(
+      (await api.items({ slug: "queues" }).progress.put({ lastAnchor: "a\0b", readPercent: 10 }))
+        .status,
+    ).toBe(422);
+    expect(
+      (await api.items({ slug: "queues" }).progress.put({ lastAnchor: "a\nb", readPercent: 10 }))
+        .status,
+    ).toBe(422);
+    expect(
+      (await api.items({ slug: "queues" }).progress.put({ lastAnchor: "   ", readPercent: 10 }))
+        .status,
+    ).toBe(422);
+  });
+
   test("refuses an empty change", async () => {
     await uploadChapter();
 
@@ -122,6 +217,7 @@ describe("/api/items/:slug", () => {
     expect((await item.patch({ title: "New" })).status).toBe(404);
     expect((await item.delete()).status).toBe(404);
     expect((await item.visit.put()).status).toBe(404);
+    expect((await item.progress.put({ lastAnchor: "", readPercent: 10 })).status).toBe(404);
   });
 });
 

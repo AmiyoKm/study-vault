@@ -6,6 +6,7 @@ export const ROUTES = {
   ITEMS: "/api/items",
   ITEM: "/api/items/:slug",
   ITEM_VISIT: "/api/items/:slug/visit",
+  ITEM_PROGRESS: "/api/items/:slug/progress",
   ITEM_FILE: "/api/items/:slug/files/:name",
   FACETS: "/api/facets",
   TOPICS: "/api/topics",

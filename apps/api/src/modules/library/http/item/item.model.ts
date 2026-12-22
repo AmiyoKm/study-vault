@@ -2,8 +2,10 @@ import { t } from "elysia";
 
 import {
   CHAPTER_SIZE_MAX,
+  ITEM_ANCHOR_MAX,
   ITEM_LABEL_MAX,
   ITEM_LABELS_MAX,
+  ITEM_READ_PERCENT_MAX,
   ITEM_SLUG_MAX,
   ITEM_TITLE_MAX,
   ITEM_TOPIC_MAX,
@@ -65,10 +67,19 @@ export const itemChangesBody = t.Object(
     title: t.Optional(itemTitle),
     topic: t.Optional(itemTopic),
     isSaved: t.Optional(t.Boolean()),
+    isCompleted: t.Optional(t.Boolean()),
     labels: t.Optional(t.Array(itemLabel, { maxItems: ITEM_LABELS_MAX })),
   },
   { minProperties: 1 },
 );
+
+export const itemProgressBody = t.Object({
+  lastAnchor: t.Union([
+    t.Literal(""),
+    t.String({ maxLength: ITEM_ANCHOR_MAX, pattern: TEXT_PATTERN }),
+  ]),
+  readPercent: t.Integer({ minimum: 0, maximum: ITEM_READ_PERCENT_MAX }),
+});
 
 export const itemResponse = t.Object({
   id: t.Integer(),
@@ -76,6 +87,9 @@ export const itemResponse = t.Object({
   title: t.String({ maxLength: ITEM_TITLE_MAX }),
   topic: t.String({ maxLength: ITEM_TOPIC_MAX }),
   isSaved: t.Boolean(),
+  lastAnchor: t.String({ maxLength: ITEM_ANCHOR_MAX }),
+  readPercent: t.Integer(),
+  isCompleted: t.Boolean(),
   labels: t.Array(t.String({ maxLength: ITEM_LABEL_MAX })),
 });
 

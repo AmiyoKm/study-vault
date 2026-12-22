@@ -6,8 +6,8 @@ import { ChatComposer } from "@/features/chat/components/composer/ChatComposer/i
 import { SelectionChip } from "@/features/chat/components/composer/SelectionChip/index.ts";
 import { readSelection } from "@/features/chat/components/composer/SelectionChip/SelectionChip.helpers.ts";
 import { ChatMessages } from "@/features/chat/components/message/ChatMessages/index.ts";
-import { findSectionInView } from "@/features/chat/containers/panel/ChatThread/ChatThread.helpers.ts";
 import type { IChatThreadProps } from "@/features/chat/containers/panel/ChatThread/ChatThread.interfaces.ts";
+import { findSectionInView } from "@/shared/chapter-reading/chapter-reading.helpers.ts";
 
 export function ChatThread({
   slug,

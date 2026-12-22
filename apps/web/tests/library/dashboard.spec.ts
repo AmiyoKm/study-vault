@@ -4,7 +4,16 @@ import type { TDashboardItem } from "@/api/dashboard/dashboard.types.ts";
 import { findNewItems } from "@/features/library/containers/dashboard/DashboardContainer/DashboardContainer.helpers.ts";
 
 function toItem(slug: string): TDashboardItem {
-  return { slug, title: slug, topic: "Kafka", createdAt: 1, lastOpenedAt: null };
+  return {
+    slug,
+    title: slug,
+    topic: "Kafka",
+    createdAt: 1,
+    lastOpenedAt: null,
+    lastAnchor: "",
+    readPercent: 0,
+    isCompleted: false,
+  };
 }
 
 test("the new list has only chapters that are not opened and not in the next list", () => {

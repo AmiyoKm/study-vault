@@ -102,17 +102,26 @@ describe("GET /api/dashboard", () => {
     expect({ videoCount, watchedVideoCount }).toEqual({ videoCount: 2, watchedVideoCount: 1 });
   });
 
-  test("lists each topic with its icon and its opened chapters", async () => {
-    await insertItems(2);
+  test("lists each topic with its icon, opened chapters, and completed chapters", async () => {
+    await insertItems(3);
     await uploadChapter();
-    await setDaysSinceVisit("chapter-1", 0);
+    await api.items({ slug: "chapter-1" }).progress.put({ lastAnchor: "sec-1", readPercent: 95 });
+    await setDaysSinceVisit("chapter-2", 0);
+    await api.items({ slug: "chapter-2" }).progress.put({ lastAnchor: "sec-2", readPercent: 50 });
+    await api.items({ slug: "queues" }).patch({ isCompleted: true });
     await api.topics.patch({ name: "SQL", icon: "database" });
 
-    const { topics } = await getDashboard();
+    const { topics, recentItems } = await getDashboard();
 
     expect(topics).toEqual([
-      { topic: "Queues", icon: null, itemCount: 1, openedItemCount: 0 },
-      { topic: "SQL", icon: "database", itemCount: 2, openedItemCount: 1 },
+      { topic: "Queues", icon: null, itemCount: 1, openedItemCount: 1, completedItemCount: 1 },
+      { topic: "SQL", icon: "database", itemCount: 3, openedItemCount: 2, completedItemCount: 1 },
     ]);
+    expect(recentItems.map((entry) => entry.slug)).toContain("chapter-1");
+    expect(recentItems.find((entry) => entry.slug === "chapter-1")).toMatchObject({
+      lastAnchor: "sec-1",
+      readPercent: 95,
+      isCompleted: true,
+    });
   });
 });
