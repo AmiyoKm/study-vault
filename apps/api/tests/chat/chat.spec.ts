@@ -65,10 +65,11 @@ test("clears the chat history when an item is deleted", async () => {
   const calls = scriptModel(textReply("First."), textReply("Second."));
 
   await ask({ slug: "queues", text: "Question one" });
-  await client.api.items({ slug: "queues" }).delete();
+  const { status } = await client.api.items({ slug: "queues" }).delete();
   await uploadChapter();
   await ask({ slug: "queues", text: "Question two" });
 
+  expect(status).toBe(204);
   expect(modelText(calls, 1)).not.toContain("Question one");
 });
 

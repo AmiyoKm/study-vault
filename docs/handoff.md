@@ -46,7 +46,7 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [x] Second opinion on the fixes from a different model
 - [x] Design check, with its fixes
 - [x] Production deploy
-- [x] 11 chapters and 39 videos in production
+- [x] 12 chapters and 44 videos in production
 - [x] Production checks: login, range requests, CPU time, Ask AI
 
 ## Deploy steps

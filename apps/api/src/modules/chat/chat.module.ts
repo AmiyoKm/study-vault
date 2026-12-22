@@ -7,6 +7,7 @@ import { answerQuestion } from "#api/modules/chat/application/answer/answer-ques
 import { STORED_MESSAGES_MAX } from "#api/modules/chat/domain/chat/chat.constants";
 import { EChatErrors } from "#api/modules/chat/domain/chat/chat.enums";
 import { ChatError } from "#api/modules/chat/domain/chat/chat.errors";
+import { waitForDestroy } from "#api/modules/chat/domain/chat/chat.helpers";
 import { chatRequest } from "#api/modules/chat/infrastructure/chat/chat.schema";
 import { chatLibrary } from "#api/modules/chat/infrastructure/library/library.client";
 import { createChatTools } from "#api/modules/chat/infrastructure/tool/tool.factory";
@@ -16,7 +17,7 @@ import { readIsoTime } from "#api/shared/date/date.helpers";
 
 export async function clearChat(slug: string): Promise<void> {
   const agent = await getAgentByName(bindings.ChatAgent, slug);
-  await agent.destroy();
+  await waitForDestroy(agent.destroy());
 }
 
 export class ChatAgent extends AIChatAgent<Cloudflare.Env> {
