@@ -6,6 +6,8 @@ import {
   uploadChapter,
   uploadFile,
 } from "#api-tests/library/library.fixtures";
+import { TEST_ORIGIN } from "#api-tests/setup/setup.constants";
+import { createToken, fetchWorker, testDatabase } from "#api-tests/setup/setup.fixtures";
 
 const { api, c, media } = client;
 
@@ -55,16 +57,61 @@ describe("/api/items/:slug", () => {
     expect((await api.items({ slug: "queues" }).patch({})).status).toBe(422);
   });
 
+  test("refuses a label that exceeds the max length after lowercasing", async () => {
+    await uploadChapter();
+
+    const { status } = await api.items({ slug: "queues" }).patch({ labels: ["İ".repeat(40)] });
+
+    expect(status).toBe(422);
+  });
+
+  test("returns 400 for malformed JSON", async () => {
+    await uploadChapter();
+
+    const response = await fetchWorker(new URL("/api/items/queues", TEST_ORIGIN), {
+      method: "PATCH",
+      headers: {
+        "Cf-Access-Jwt-Assertion": await createToken(),
+        "Content-Type": "application/json",
+      },
+      body: "{bad json",
+    });
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ message: "Invalid request" });
+  });
+
+  test("returns 500 when a response fails schema validation", async () => {
+    const badSlug = "x".repeat(201);
+    await testDatabase
+      .prepare("insert into items (slug, title, topic) values (?, ?, ?)")
+      .bind(badSlug, "Bad", "Queues")
+      .run();
+    try {
+      const { status, error } = await api.items.get({ query: { page: 1, pageSize: 10 } });
+
+      expect(status).toBe(500);
+      expect(error?.value).toEqual({ message: "Internal error" });
+    } finally {
+      await testDatabase.prepare("delete from items where slug = ?").bind(badSlug).run();
+    }
+  });
+
   test("deletes the item with its files, search rows and unused labels", async () => {
-    await uploadChapter({ labels: ["redis"] });
+    const { data: created } = await uploadChapter({ labels: ["redis"] });
     await uploadFile("queues", "queues-ch1.mp4", "video");
 
     const { status } = await api.items({ slug: "queues" }).delete();
+    const searchRow = await testDatabase
+      .prepare("select count(*) as count from search where item_id = ?")
+      .bind(created?.id ?? 0)
+      .first<{ count: number }>();
 
     expect(status).toBe(204);
     expect((await api.items({ slug: "queues" }).get()).status).toBe(404);
     expect((await c({ slug: "queues" }).get()).status).toBe(404);
     expect((await media({ name: "queues-ch1.mp4" }).get()).status).toBe(404);
+    expect(searchRow?.count).toBe(0);
     expect((await api.facets.get()).data).toEqual({ labels: [], topics: [] });
   });
 

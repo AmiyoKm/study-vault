@@ -13,11 +13,12 @@ import { createVideoController } from "#api/modules/library/http/video/video.con
 import { chapterParser } from "#api/modules/library/infrastructure/chapter/chapter.parser";
 import { chapterRepository } from "#api/modules/library/infrastructure/chapter/chapter.repository";
 import { dashboardRepository } from "#api/modules/library/infrastructure/dashboard/dashboard.repository";
-import { fileStorage } from "#api/modules/library/infrastructure/file/file.storage";
+import { createFileStorage } from "#api/modules/library/infrastructure/file/file.storage";
 import { itemRepository } from "#api/modules/library/infrastructure/item/item.repository";
 import { searchRepository } from "#api/modules/library/infrastructure/search/search.repository";
 import { topicRepository } from "#api/modules/library/infrastructure/topic/topic.repository";
 import { videoRepository } from "#api/modules/library/infrastructure/video/video.repository";
+import { bindings } from "#api/shared/bindings/bindings.client";
 import type { TErrorBody } from "#api/shared/http/http.types";
 
 const library: ILibrary = {
@@ -25,7 +26,7 @@ const library: ILibrary = {
   videos: videoRepository,
   topics: topicRepository,
   search: searchRepository,
-  files: fileStorage,
+  files: createFileStorage(bindings.FILES),
   chapters: chapterRepository,
   dashboard: dashboardRepository,
   parser: chapterParser,
@@ -42,11 +43,14 @@ export const libraryErrors = new Elysia({ name: "library.errors" })
     } satisfies TErrorBody);
   });
 
-export const libraryModule = new Elysia({ name: "library" })
-  .use(createItemController(library))
-  .use(createFileController(library))
-  .use(createVideoController(library))
-  .use(createTopicController(library))
-  .use(createDashboardController(library));
+export function createLibraryModule(onItemDeleted: (slug: string) => Promise<void>) {
+  const wiredLibrary: ILibrary = { ...library, onItemDeleted };
+  return new Elysia({ name: "library" })
+    .use(createItemController(wiredLibrary))
+    .use(createFileController(wiredLibrary))
+    .use(createVideoController(wiredLibrary))
+    .use(createTopicController(wiredLibrary))
+    .use(createDashboardController(wiredLibrary));
+}
 
 export const libraryReader: ILibraryReader = createReader(library);

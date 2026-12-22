@@ -2,7 +2,12 @@ import { afterEach, beforeEach, expect, mock, test } from "bun:test";
 
 import { answerWebSearch, ask, lastToolResult, modelText } from "#api-tests/chat/chat.fixtures";
 import { SUBTITLES } from "#api-tests/library/library.constants";
-import { resetLibrary, uploadChapter, uploadFile } from "#api-tests/library/library.fixtures";
+import {
+  client,
+  resetLibrary,
+  uploadChapter,
+  uploadFile,
+} from "#api-tests/library/library.fixtures";
 import { scriptModel, textReply, toolReply } from "#api-tests/model/model.fixtures";
 import { TEST_ORIGIN, TEST_SEARCH_KEY } from "#api-tests/setup/setup.constants";
 import { fetchChatClient } from "#api-tests/setup/setup.fixtures";
@@ -58,6 +63,17 @@ test("keeps the history of a chapter apart from other chapters", async () => {
   expect(modelText(calls, 2)).not.toContain("Question one");
 });
 
+test("clears the chat history when an item is deleted", async () => {
+  const calls = scriptModel(textReply("First."), textReply("Second."));
+
+  await ask({ slug: "queues", text: "Question one" });
+  await client.api.items({ slug: "queues" }).delete();
+  await uploadChapter();
+  await ask({ slug: "queues", text: "Question two" });
+
+  expect(modelText(calls, 1)).not.toContain("Question one");
+});
+
 test("finds a section of a different chapter and links to it", async () => {
   await uploadChapter({
     name: "storage.html",
@@ -108,7 +124,12 @@ test("searches the web", async () => {
   await ask({ slug: "queues" });
 
   expect(lastToolResult(calls)).toContain("https://a.example");
-  expect(requests.map(({ authorization }) => authorization)).toEqual([`Bearer ${TEST_SEARCH_KEY}`]);
+  expect(requests).toEqual([
+    {
+      authorization: `Bearer ${TEST_SEARCH_KEY}`,
+      body: expect.objectContaining({ query: "bullmq" }),
+    },
+  ]);
 });
 
 test.each([
@@ -125,6 +146,20 @@ test.each([
   expect(lastToolResult(calls)).toContain(message);
   expect(stream).toContain("Ok.");
   expect(stream).not.toContain("private detail");
+});
+
+test.each([
+  ["a 502 HTML page", new Response("<html>Bad Gateway</html>", { status: 502 })],
+  ["invalid JSON", new Response("not json", { status: 200 })],
+  ["a network error", new Error("network timeout")],
+])("maps %s from web search to SEARCH_FAILED", async (_, outcome) => {
+  answerWebSearch(outcome);
+  const calls = scriptModel(toolReply("web_search", { query: "bullmq" }), textReply("Ok."));
+
+  const { stream } = await ask({ slug: "queues" });
+
+  expect(lastToolResult(calls)).toContain("The web search failed.");
+  expect(stream).toContain("Ok.");
 });
 
 test("asks for text and no tool in the fifth step", async () => {

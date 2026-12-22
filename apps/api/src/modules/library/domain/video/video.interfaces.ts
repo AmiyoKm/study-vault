@@ -5,8 +5,14 @@ export interface IVideoRange {
   length: number;
 }
 
+export interface IVideoReadOptions {
+  range: Headers | null;
+  ifRange: string | null;
+  ifNoneMatch: string | null;
+}
+
 export interface IStoredVideo {
-  body: ReadableStream;
+  body: ReadableStream | null;
   size: number;
   etag: string;
   range: IVideoRange | null;

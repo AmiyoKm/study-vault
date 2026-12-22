@@ -6,6 +6,7 @@ export interface IUiMessage {
 
 export interface IWebRequest {
   authorization: string | null;
+  body: unknown;
 }
 
 export interface IQuestionInput {

@@ -10,6 +10,7 @@ export const LIBRARY_ERROR_STATUS = {
   [ELibraryErrors.VIDEO_IN_OTHER_ITEM]: EHttpStatus.CONFLICT,
   [ELibraryErrors.EMPTY_FILE]: EHttpStatus.UNPROCESSABLE,
   [ELibraryErrors.INVALID_FILE_NAME]: EHttpStatus.UNPROCESSABLE,
+  [ELibraryErrors.INVALID_LABEL]: EHttpStatus.UNPROCESSABLE,
   [ELibraryErrors.INVALID_RANGE]: EHttpStatus.RANGE_NOT_SATISFIABLE,
   [ELibraryErrors.INVALID_SUBTITLES]: EHttpStatus.UNPROCESSABLE,
 } as const;

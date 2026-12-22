@@ -3,7 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { createRemoteJWKSet } from "jose";
 
 import { hasValidAccessToken } from "#api/shared/access/access.helpers";
-import { TEST_ORIGIN } from "#api-tests/setup/setup.constants";
+import { TEST_AUDIENCE, TEST_ORIGIN } from "#api-tests/setup/setup.constants";
 import { accessTeamDomain, createToken, fetchWorker } from "#api-tests/setup/setup.fixtures";
 
 async function getStatus(token: string): Promise<number> {
@@ -39,6 +39,16 @@ describe("Cloudflare Access token", () => {
     });
     const getKey = createRemoteJWKSet(new URL("/cdn-cgi/access/certs", accessTeamDomain));
     const config = { teamDomain: accessTeamDomain, audience: "", getKey };
+
+    expect(await hasValidAccessToken(request, config)).toBe(false);
+  });
+
+  test("refuses a valid token when the team domain setting is empty", async () => {
+    const request = new Request(TEST_ORIGIN, {
+      headers: { "Cf-Access-Jwt-Assertion": await createToken() },
+    });
+    const getKey = createRemoteJWKSet(new URL("/cdn-cgi/access/certs", accessTeamDomain));
+    const config = { teamDomain: "", audience: TEST_AUDIENCE, getKey };
 
     expect(await hasValidAccessToken(request, config)).toBe(false);
   });
