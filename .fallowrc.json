@@ -180,7 +180,7 @@
       },
       {
         "name": "web-layout",
-        "patterns": ["apps/web/src/components/layout/**"]
+        "patterns": ["apps/web/src/components/layout/**", "apps/web/src/components/feedback/**"]
       },
       {
         "name": "web-tests",

@@ -1,8 +1,3 @@
-import type {
-  IChapterSection,
-  ISectionHeading,
-} from "#api/modules/library/domain/chapter/chapter.interfaces";
-
 export interface ISearchMatchVideo {
   fileName: string;
   position: number;
@@ -28,6 +23,4 @@ export interface ISearchRow {
 
 export interface ISearchRepository {
   findMatches: (expression: string, itemIds: number[]) => Promise<Map<number, ISearchMatch[]>>;
-  findSections: (itemId: number) => Promise<ISectionHeading[]>;
-  findSection: (slug: string, anchor: string) => Promise<IChapterSection | undefined>;
 }

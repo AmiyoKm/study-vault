@@ -1,4 +1,4 @@
-import type { INumberRange } from "@/shared/search/search.interfaces.ts";
+import type { INumberRange } from "@/shared/url-params/url-params.interfaces.ts";
 
 export function readText(value: unknown, maxLength: number): string | undefined {
   if (typeof value === "object" || value === undefined) {

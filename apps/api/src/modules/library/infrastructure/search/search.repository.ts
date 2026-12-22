@@ -1,4 +1,4 @@
-import { and, asc, eq, isNull, sql } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 
 import {
   SEARCH_MATCHES_PER_ITEM,
@@ -9,14 +9,7 @@ import type {
   ISearchRepository,
   ISearchRow,
 } from "#api/modules/library/domain/search/search.interfaces";
-import { items } from "#api/modules/library/infrastructure/item/item.schema";
-import { search } from "#api/modules/library/infrastructure/search/search.table";
 import { db } from "#api/shared/db/db.client";
-
-const headingColumns = {
-  anchor: sql<string>`${search.anchor}`,
-  heading: search.heading,
-};
 
 function toVideo({ videoName, videoPosition, startSeconds }: ISearchRow): ISearchMatch["video"] {
   if (videoName === null || videoPosition === null || startSeconds === null) {
@@ -57,20 +50,5 @@ export const searchRepository: ISearchRepository = {
       order by ranked.item_id, place`);
     const grouped = Map.groupBy(rows, (row) => row.itemId);
     return new Map([...grouped].map(([itemId, group]) => [itemId, group.map(toMatch)]));
-  },
-  findSections: (itemId) =>
-    db
-      .select(headingColumns)
-      .from(search)
-      .where(and(eq(search.itemId, itemId), isNull(search.videoId)))
-      .orderBy(asc(sql`search.rowid`)),
-  findSection: async (slug, anchor) => {
-    const [section] = await db
-      .select({ ...headingColumns, body: search.body })
-      .from(search)
-      .innerJoin(items, eq(items.id, search.itemId))
-      .where(and(eq(items.slug, slug), isNull(search.videoId), eq(search.anchor, anchor)))
-      .limit(1);
-    return section;
   },
 };

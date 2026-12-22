@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-import { DESKTOP_QUERY } from "@/shared/media/media.constants.ts";
+import { DESKTOP_QUERY } from "@/shared/viewport/viewport.constants.ts";
 
 function subscribe(onChange: () => void): () => void {
   const media = globalThis.matchMedia(DESKTOP_QUERY);

@@ -4,7 +4,7 @@ import {
   LABEL_MAX_LENGTH,
 } from "@/api/items/items.constants.ts";
 import type { IItemFilters } from "@/api/items/items.interfaces.ts";
-import { readInteger, readText } from "@/shared/search/search.helpers.ts";
+import { readInteger, readText } from "@/shared/url-params/url-params.helpers.ts";
 
 export function toLibrarySearch(search: Record<string, unknown>): IItemFilters {
   return {

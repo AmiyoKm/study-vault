@@ -10,7 +10,7 @@ import {
 } from "@/features/chat/components/panel/ChatLayout/ChatLayout.constants.ts";
 import type { IChatLayoutProps } from "@/features/chat/components/panel/ChatLayout/ChatLayout.interfaces.ts";
 import { ChatSheet } from "@/features/chat/components/panel/ChatSheet/index.ts";
-import { useIsDesktop } from "@/shared/media/media.helpers.ts";
+import { useIsDesktop } from "@/shared/viewport/viewport.helpers.ts";
 
 export function ChatLayout({ chat, isOpen, onClose, children }: IChatLayoutProps) {
   const isDesktop = useIsDesktop();

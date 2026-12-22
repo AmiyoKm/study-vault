@@ -6,7 +6,7 @@ import {
   INLINE_SPACE_PATTERN,
   LINE_BREAK_PATTERN,
   NAMED_ENTITIES,
-} from "#api/modules/library/domain/chapter/chapter.constants";
+} from "#api/modules/library/domain/text/text.constants";
 
 function decodeCodePoint(digits: string, radix: number, entity: string): string {
   const codePoint = Number.parseInt(digits, radix);

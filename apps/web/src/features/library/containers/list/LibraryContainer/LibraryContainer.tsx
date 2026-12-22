@@ -4,8 +4,8 @@ import { useState } from "react";
 
 import type { IItemFilters } from "@/api/items/items.interfaces.ts";
 import { useFacets, useItems } from "@/api/items/items.queries.ts";
+import { LoadError } from "@/components/feedback/LoadError/index.ts";
 import { AppPage } from "@/components/layout/AppPage/index.ts";
-import { LoadError } from "@/components/layout/LoadError/index.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { LibraryResults } from "@/features/library/components/list/LibraryResults/index.ts";
 import { LibrarySkeleton } from "@/features/library/components/list/LibrarySkeleton/index.ts";

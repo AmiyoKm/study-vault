@@ -1,5 +1,6 @@
 import { ANCHOR_MAX_LENGTH, SELECTION_MAX_LENGTH } from "@study-vault/api/chat/constants";
-import { EChatModels, EChatTools } from "@study-vault/api/chat/enums";
+import { EChatModels } from "@study-vault/api/chat/enums";
+import { ETools } from "@study-vault/api/chat/tools";
 
 import type { IChatTool } from "@/api/chat/chat.interfaces.ts";
 
@@ -16,9 +17,9 @@ export const CHAT_MODELS = [
   { value: EChatModels.STRONG, label: "GPT-OSS 120B" },
 ] as const;
 
-export const CHAT_TOOLS: Record<EChatTools, IChatTool> = {
-  [EChatTools.SEARCH_LIBRARY]: { label: "Library", detailKey: "query" },
-  [EChatTools.READ_ITEM]: { label: "Chapter", detailKey: "slug" },
-  [EChatTools.WEB_SEARCH]: { label: "Web", detailKey: "query" },
-  [EChatTools.WEB_FETCH]: { label: "Web page", detailKey: "url" },
+export const CHAT_TOOLS: Record<ETools, IChatTool> = {
+  [ETools.SEARCH_LIBRARY]: { label: "Library", detailKey: "query" },
+  [ETools.READ_ITEM]: { label: "Chapter", detailKey: "slug" },
+  [ETools.WEB_SEARCH]: { label: "Web", detailKey: "query" },
+  [ETools.WEB_FETCH]: { label: "Web page", detailKey: "url" },
 };

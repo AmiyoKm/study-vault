@@ -10,6 +10,7 @@ import { createItemController } from "#api/modules/library/http/item/item.contro
 import { LIBRARY_ERROR_STATUS } from "#api/modules/library/http/library/library.constants";
 import { createVideoController } from "#api/modules/library/http/video/video.controller";
 import { chapterParser } from "#api/modules/library/infrastructure/chapter/chapter.parser";
+import { chapterRepository } from "#api/modules/library/infrastructure/chapter/chapter.repository";
 import { dashboardRepository } from "#api/modules/library/infrastructure/dashboard/dashboard.repository";
 import { fileStorage } from "#api/modules/library/infrastructure/file/file.storage";
 import { itemRepository } from "#api/modules/library/infrastructure/item/item.repository";
@@ -22,6 +23,7 @@ const library: ILibrary = {
   videos: videoRepository,
   search: searchRepository,
   files: fileStorage,
+  chapters: chapterRepository,
   dashboard: dashboardRepository,
   parser: chapterParser,
 };

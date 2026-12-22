@@ -1,6 +1,6 @@
 import { CircleAlertIcon } from "lucide-react";
 
-import type { ILoadErrorProps } from "@/components/layout/LoadError/LoadError.interfaces.ts";
+import type { ILoadErrorProps } from "@/components/feedback/LoadError/LoadError.interfaces.ts";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert.tsx";
 import { Button } from "@/components/ui/button.tsx";
 

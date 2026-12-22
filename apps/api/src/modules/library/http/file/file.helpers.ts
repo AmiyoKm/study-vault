@@ -1,4 +1,4 @@
-import type { IStoredVideo } from "#api/modules/library/domain/file/file.interfaces";
+import type { IStoredVideo } from "#api/modules/library/domain/video/video.interfaces";
 import { EHttpStatus } from "#api/shared/http/http.enums";
 
 export function toChapterResponse(body: ReadableStream): Response {

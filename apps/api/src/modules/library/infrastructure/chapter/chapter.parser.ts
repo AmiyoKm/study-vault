@@ -6,11 +6,11 @@ import {
   VIDEO_SOURCE_PATTERN,
   VIDEO_SPACE_STYLE,
 } from "#api/modules/library/domain/chapter/chapter.constants";
-import { toPlainText } from "#api/modules/library/domain/chapter/chapter.helpers";
 import type {
   IChapterParser,
   IChapterSection,
 } from "#api/modules/library/domain/chapter/chapter.interfaces";
+import { toPlainText } from "#api/modules/library/domain/text/text.helpers";
 import { itemPagePath } from "#api/shared/routes/routes.helpers";
 
 function linkAttributes(href: string): Record<string, string> {

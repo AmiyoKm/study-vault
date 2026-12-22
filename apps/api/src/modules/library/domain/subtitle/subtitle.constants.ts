@@ -1,3 +1,5 @@
+export const SUBTITLE_EXTENSION = ".vtt";
+export const SUBTITLE_SIZE_MAX = 1_000_000;
 export const SUBTITLE_BLOCK_PATTERN = /\n{2,}/u;
 export const SUBTITLE_TAG_PATTERN = /<[^>]+>/gu;
 export const SUBTITLE_TIME_PATTERN =

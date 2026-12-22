@@ -1,4 +1,4 @@
-import { readInteger, readText } from "@/shared/search/search.helpers.ts";
+import { readInteger, readText } from "@/shared/url-params/url-params.helpers.ts";
 import { FILE_NAME_MAX_LENGTH } from "@/shared/video/video.constants.ts";
 import type { IVideoTarget } from "@/shared/video/video.interfaces.ts";
 

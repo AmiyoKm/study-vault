@@ -93,7 +93,8 @@ ls:
     .parser.ts: regex:${0}
     .table.ts: regex:${0}
     .client.ts: regex:${0}
-    .tools.ts: regex:${0}
+    .factory.ts: regex:${0}
+    .constants.ts: regex:${0}
 
   apps/api/src/modules/*/http:
     .dir: regex:http
@@ -138,9 +139,17 @@ ls:
     .tsx: regex:not-allowed-here
     .css: regex:not-allowed-here
 
+  apps/web/src/api/client:
+    .ts: regex:index
+    .*.ts: regex:not-allowed-here
+    .tsx: regex:not-allowed-here
+    .constants.ts: regex:client
+    .interfaces.ts: regex:client
+    .helpers.ts: regex:client
+
   apps/web/src/api/*:
     .dir: kebab-case
-    .ts: regex:index
+    .ts: regex:not-allowed-here
     .*.ts: regex:not-allowed-here
     .tsx: regex:not-allowed-here
     .constants.ts: regex:${0}
@@ -165,7 +174,7 @@ ls:
     .d.ts: regex:router
 
   apps/web/src/components/*:
-    .dir: regex:ui|layout
+    .dir: regex:ui|layout|feedback
     .ts: regex:not-allowed-here
     .*.ts: regex:not-allowed-here
     .tsx: regex:not-allowed-here
@@ -175,7 +184,7 @@ ls:
     .ts: regex:use-mobile
     .tsx: regex:!native-select
 
-  apps/web/src/components/layout/*:
+  apps/web/src/components/{layout,feedback}/*:
     .dir: PascalCase
     .ts: regex:index
     .*.ts: regex:not-allowed-here

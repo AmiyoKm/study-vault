@@ -6,7 +6,7 @@ import type { ILibraryReader } from "#api/modules/library/domain/reader/reader.i
 export function createReader(library: ILibrary): ILibraryReader {
   return {
     readOutline: (slug) => getOutline(library, slug),
-    readSection: library.search.findSection,
+    readSection: library.chapters.findSection,
     searchItems: async (query, limit) => {
       const { items } = await listItems(library, { q: query, page: 1, pageSize: limit });
       return items;

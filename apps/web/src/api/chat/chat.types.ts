@@ -1,3 +1,3 @@
-import type { CHAT_MODELS } from "@/api/chat/chat.constants.ts";
+import type { EChatModels } from "@study-vault/api/chat/enums";
 
-export type TChatModel = (typeof CHAT_MODELS)[number]["value"];
+export type TChatModel = `${EChatModels}`;

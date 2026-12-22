@@ -1,4 +1,3 @@
-import { toPlainText } from "#api/modules/library/domain/chapter/chapter.helpers";
 import {
   SECONDS_PER_HOUR,
   SECONDS_PER_MINUTE,
@@ -10,6 +9,7 @@ import {
   SUBTITLE_TIME_PATTERN,
 } from "#api/modules/library/domain/subtitle/subtitle.constants";
 import type { ISubtitle } from "#api/modules/library/domain/subtitle/subtitle.interfaces";
+import { toPlainText } from "#api/modules/library/domain/text/text.helpers";
 
 function toSeconds(hours = "0", minutes = "0", seconds = "0"): number {
   return Number(hours) * SECONDS_PER_HOUR + Number(minutes) * SECONDS_PER_MINUTE + Number(seconds);

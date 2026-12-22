@@ -1,7 +1,8 @@
-import { R2_INVALID_RANGE_CODE } from "#api/modules/library/domain/file/file.constants";
-import type { IFileStorage, IVideoRange } from "#api/modules/library/domain/file/file.interfaces";
+import type { IFileStorage } from "#api/modules/library/domain/file/file.interfaces";
 import { ELibraryErrors } from "#api/modules/library/domain/library/library.enums";
 import { LibraryError } from "#api/modules/library/domain/library/library.errors";
+import type { IVideoRange } from "#api/modules/library/domain/video/video.interfaces";
+import { R2_INVALID_RANGE_CODE } from "#api/modules/library/infrastructure/file/file.constants";
 import { bindings } from "#api/shared/bindings/bindings.client";
 
 function chapterKey(slug: string): string {

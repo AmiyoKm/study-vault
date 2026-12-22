@@ -21,3 +21,8 @@ export interface IChapter {
 export interface IChapterParser {
   parse: (html: File) => Promise<IChapter>;
 }
+
+export interface IChapterRepository {
+  findSections: (itemId: number) => Promise<ISectionHeading[]>;
+  findSection: (slug: string, anchor: string) => Promise<IChapterSection | undefined>;
+}

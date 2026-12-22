@@ -1,5 +1,17 @@
 import type { ISubtitle } from "#api/modules/library/domain/subtitle/subtitle.interfaces";
 
+export interface IVideoRange {
+  offset: number;
+  length: number;
+}
+
+export interface IStoredVideo {
+  body: ReadableStream;
+  size: number;
+  etag: string;
+  range: IVideoRange | null;
+}
+
 export interface IVideoProgress {
   resumeSeconds: number;
   durationSeconds: number;

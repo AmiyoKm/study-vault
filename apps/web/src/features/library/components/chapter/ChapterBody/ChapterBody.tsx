@@ -1,5 +1,5 @@
+import { LoadError } from "@/components/feedback/LoadError/index.ts";
 import { Container } from "@/components/layout/Container/index.ts";
-import { LoadError } from "@/components/layout/LoadError/index.ts";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import type { IChapterBodyProps } from "@/features/library/components/chapter/ChapterBody/ChapterBody.interfaces.ts";
 import { apiErrorMessage } from "@/shared/http/http.helpers.ts";

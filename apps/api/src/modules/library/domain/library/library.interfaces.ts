@@ -1,4 +1,7 @@
-import type { IChapterParser } from "#api/modules/library/domain/chapter/chapter.interfaces";
+import type {
+  IChapterParser,
+  IChapterRepository,
+} from "#api/modules/library/domain/chapter/chapter.interfaces";
 import type { IDashboardRepository } from "#api/modules/library/domain/dashboard/dashboard.interfaces";
 import type { IFileStorage } from "#api/modules/library/domain/file/file.interfaces";
 import type { IItemRepository } from "#api/modules/library/domain/item/item.interfaces";
@@ -10,6 +13,7 @@ export interface ILibrary {
   videos: IVideoRepository;
   search: ISearchRepository;
   files: IFileStorage;
+  chapters: IChapterRepository;
   dashboard: IDashboardRepository;
   parser: IChapterParser;
 }

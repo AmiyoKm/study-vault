@@ -396,7 +396,8 @@
         "**/apps/web/src/features/*/containers/*/*.tsx",
         "**/apps/web/src/features/*.tsx",
         "**/apps/web/src/features/*/*.tsx",
-        "**/apps/web/src/components/layout/*.tsx"
+        "**/apps/web/src/components/layout/*.tsx",
+        "**/apps/web/src/components/feedback/*.tsx"
       ]
     },
     {

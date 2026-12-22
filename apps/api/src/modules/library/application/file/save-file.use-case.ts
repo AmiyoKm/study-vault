@@ -1,14 +1,14 @@
 import { getItem } from "#api/modules/library/application/item/get-item.use-case";
-import {
-  SUBTITLE_EXTENSION,
-  SUBTITLE_SIZE_MAX,
-  VIDEO_EXTENSION,
-} from "#api/modules/library/domain/file/file.constants";
 import type { IFileUpload } from "#api/modules/library/domain/file/file.interfaces";
 import { ELibraryErrors } from "#api/modules/library/domain/library/library.enums";
 import { LibraryError } from "#api/modules/library/domain/library/library.errors";
 import type { ILibrary } from "#api/modules/library/domain/library/library.interfaces";
+import {
+  SUBTITLE_EXTENSION,
+  SUBTITLE_SIZE_MAX,
+} from "#api/modules/library/domain/subtitle/subtitle.constants";
 import { parseSubtitleGroups } from "#api/modules/library/domain/subtitle/subtitle.helpers";
+import { VIDEO_EXTENSION } from "#api/modules/library/domain/video/video.constants";
 import type { IVideoRepository } from "#api/modules/library/domain/video/video.interfaces";
 
 async function saveSubtitles(
