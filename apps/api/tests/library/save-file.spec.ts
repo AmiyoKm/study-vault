@@ -1,5 +1,12 @@
-import { beforeEach, describe, expect, test } from "bun:test";
+import { beforeEach, describe, expect, mock, test } from "bun:test";
 
+import { saveFile } from "#api/modules/library/application/file/save-file.use-case";
+import type {
+  IFileBucket,
+  ISaveFileDependencies,
+} from "#api/modules/library/domain/file/file.interfaces";
+import { ELibraryErrors } from "#api/modules/library/domain/library/library.enums";
+import { createFileStorage } from "#api/modules/library/infrastructure/file/file.storage";
 import { SUBTITLES } from "#api-tests/library/library.constants";
 import {
   client,
@@ -26,6 +33,7 @@ describe("PUT /api/items/:slug/files/:name", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toBe("video/mp4");
     expect(response.headers.get("accept-ranges")).toBe("bytes");
+    expect(response.headers.get("cache-control")).toBe("private, no-cache");
     expect(response.headers.get("content-length")).toBe("10");
   });
 
@@ -76,8 +84,86 @@ describe("GET /media/:name", () => {
   });
 
   test("sends the full video when the reader checks an older version", async () => {
-    const { response } = await readVideo({ range: "bytes=2-5", "if-range": '"old"' });
+    const { response, data } = await readVideo({ range: "bytes=2-5", "if-range": '"old"' });
 
     expect(response.status).toBe(200);
+    expect(String(data)).toBe("abcdefghij");
+  });
+
+  test("keeps the range when If-Range matches the current ETag", async () => {
+    const { response: initial } = await readVideo();
+    const etag = initial.headers.get("etag") ?? "";
+    const { response, data } = await readVideo({ range: "bytes=2-5", "if-range": etag });
+
+    expect(response.status).toBe(206);
+    expect(response.headers.get("content-range")).toBe("bytes 2-5/10");
+    expect(String(data)).toBe("cdef");
+  });
+
+  test("returns 304 when If-None-Match matches the current ETag", async () => {
+    const { response: initial } = await readVideo();
+    const etag = initial.headers.get("etag") ?? "";
+    const { response } = await readVideo({ "if-none-match": etag });
+
+    expect(response.status).toBe(304);
+    expect(response.headers.get("etag")).toBe(etag);
+    expect(response.headers.get("cache-control")).toBe("private, no-cache");
+  });
+});
+
+describe("fileStorage and saveFile edge cases", () => {
+  test("maps R2 error 10039 to INVALID_RANGE", async () => {
+    const bucket: IFileBucket = {
+      put: mock(() => Promise.resolve(null)),
+      get: mock(() => Promise.reject(new Error("The requested range is not satisfiable (10039)"))),
+      head: mock(() => Promise.resolve(null)),
+      delete: mock(() => Promise.resolve()),
+    };
+    const storage = createFileStorage(bucket);
+
+    await expect(
+      storage.readVideo("queues-ch1.mp4", {
+        range: new Headers({ Range: "bytes=50-60" }),
+        ifRange: null,
+        ifNoneMatch: null,
+      }),
+    ).rejects.toThrow(ELibraryErrors.INVALID_RANGE);
+  });
+
+  test("deletes the uploaded video if the item stops owning it during upload", async () => {
+    const removeVideos = mock(() => Promise.resolve());
+    const findNames = mock().mockResolvedValueOnce(["queues-ch1.mp4"]).mockResolvedValueOnce([]);
+    const library: ISaveFileDependencies = {
+      items: {
+        findBySlug: mock(() =>
+          Promise.resolve({
+            id: 1,
+            slug: "queues",
+            title: "Queues",
+            topic: "Queues",
+            isSaved: false,
+            labels: [],
+          }),
+        ),
+      },
+      videos: {
+        findNames,
+        replaceSubtitles: mock(() => Promise.resolve()),
+      },
+      files: {
+        putVideo: mock(() => Promise.resolve()),
+        removeVideos,
+      },
+    };
+
+    await expect(
+      saveFile(library, {
+        slug: "queues",
+        name: "queues-ch1.mp4",
+        size: 5,
+        body: new Blob(["video"]).stream(),
+      }),
+    ).rejects.toThrow(ELibraryErrors.FILE_NOT_IN_CHAPTER);
+    expect(removeVideos).toHaveBeenCalledWith(["queues-ch1.mp4"]);
   });
 });

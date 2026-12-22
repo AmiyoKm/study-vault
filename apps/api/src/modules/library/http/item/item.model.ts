@@ -2,20 +2,26 @@ import { t } from "elysia";
 
 import {
   CHAPTER_SIZE_MAX,
+  ITEM_LABEL_MAX,
   ITEM_LABELS_MAX,
+  ITEM_SLUG_MAX,
+  ITEM_TITLE_MAX,
+  ITEM_TOPIC_MAX,
+} from "#api/modules/library/domain/item/item.constants";
+import {
   ITEM_PAGE_MAX,
   ITEM_PAGE_SIZE_DEFAULT,
   ITEM_PAGE_SIZE_MAX,
   ITEM_TEXT_MAX_LENGTH,
-  LABEL_MAX_LENGTH,
   LABEL_PATTERN,
   SLUG_PATTERN,
   TEXT_PATTERN,
 } from "#api/modules/library/http/item/item.constants";
 import { topicResponse } from "#api/modules/library/http/topic/topic.model";
 
-const itemText = t.String({ maxLength: ITEM_TEXT_MAX_LENGTH, pattern: TEXT_PATTERN });
-const itemLabel = t.String({ maxLength: LABEL_MAX_LENGTH, pattern: LABEL_PATTERN });
+const itemTitle = t.String({ maxLength: ITEM_TITLE_MAX, pattern: TEXT_PATTERN });
+const itemTopic = t.String({ maxLength: ITEM_TOPIC_MAX, pattern: TEXT_PATTERN });
+const itemLabel = t.String({ maxLength: ITEM_LABEL_MAX, pattern: LABEL_PATTERN });
 
 const searchMatch = t.Object({
   heading: t.String({ maxLength: Number.MAX_SAFE_INTEGER }),
@@ -31,7 +37,7 @@ const searchMatch = t.Object({
 });
 
 export const itemParams = t.Object({
-  slug: t.String({ maxLength: ITEM_TEXT_MAX_LENGTH, pattern: SLUG_PATTERN }),
+  slug: t.String({ maxLength: ITEM_SLUG_MAX, pattern: SLUG_PATTERN }),
 });
 
 export const itemListQuery = t.Object({
@@ -43,21 +49,21 @@ export const itemListQuery = t.Object({
   }),
   q: t.Optional(t.String({ maxLength: ITEM_TEXT_MAX_LENGTH })),
   label: t.Optional(itemLabel),
-  topic: t.Optional(itemText),
+  topic: t.Optional(itemTopic),
   isSaved: t.Optional(t.Boolean()),
 });
 
 export const itemUploadBody = t.Object({
   html: t.File({ maxSize: CHAPTER_SIZE_MAX }),
-  title: itemText,
-  topic: itemText,
+  title: itemTitle,
+  topic: itemTopic,
   labels: t.Optional(t.ArrayQuery(itemLabel, { maxItems: ITEM_LABELS_MAX })),
 });
 
 export const itemChangesBody = t.Object(
   {
-    title: t.Optional(itemText),
-    topic: t.Optional(itemText),
+    title: t.Optional(itemTitle),
+    topic: t.Optional(itemTopic),
     isSaved: t.Optional(t.Boolean()),
     labels: t.Optional(t.Array(itemLabel, { maxItems: ITEM_LABELS_MAX })),
   },
@@ -66,11 +72,11 @@ export const itemChangesBody = t.Object(
 
 export const itemResponse = t.Object({
   id: t.Integer(),
-  slug: t.String({ maxLength: ITEM_TEXT_MAX_LENGTH }),
-  title: t.String({ maxLength: ITEM_TEXT_MAX_LENGTH }),
-  topic: t.String({ maxLength: ITEM_TEXT_MAX_LENGTH }),
+  slug: t.String({ maxLength: ITEM_SLUG_MAX }),
+  title: t.String({ maxLength: ITEM_TITLE_MAX }),
+  topic: t.String({ maxLength: ITEM_TOPIC_MAX }),
   isSaved: t.Boolean(),
-  labels: t.Array(t.String({ maxLength: LABEL_MAX_LENGTH })),
+  labels: t.Array(t.String({ maxLength: ITEM_LABEL_MAX })),
 });
 
 export const itemListResponse = t.Object({
@@ -81,6 +87,6 @@ export const itemListResponse = t.Object({
 });
 
 export const itemFacetsResponse = t.Object({
-  labels: t.Array(t.String({ maxLength: LABEL_MAX_LENGTH })),
+  labels: t.Array(t.String({ maxLength: ITEM_LABEL_MAX })),
   topics: t.Array(topicResponse),
 });

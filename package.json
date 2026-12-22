@@ -20,6 +20,8 @@
   "scripts": {
     "dev": "bun --filter '*' dev",
     "build": "bun --filter @study-vault/web build",
+    "db:migrate:remote": "bun --filter @study-vault/api db:migrate:remote",
+    "deploy": "bun --filter @study-vault/api deploy",
     "typecheck": "bun --filter @study-vault/api cf-typegen && tsc --noEmit && bun --filter '*' typecheck",
     "test": "bun --filter '*' test",
     "lint": "biome ci --error-on-warnings .",

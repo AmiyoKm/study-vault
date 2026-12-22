@@ -75,18 +75,64 @@ describe("POST /api/items", () => {
     expect(error?.value).toEqual({ message: "Another item uses a video of this chapter" });
   });
 
-  test.each(["notes.pdf", ".html"])("refuses the file name %s", async (name) => {
-    expect((await uploadChapter({ name })).status).toBe(422);
+  test.each(["notes.pdf", ".html", `${"a".repeat(201)}.html`])(
+    "refuses the file name %s",
+    async (name) => {
+      const { status } = await uploadChapter({ name });
+      const list = await api.items.get({ query: { page: 1, pageSize: 10 } });
+
+      expect(status).toBe(422);
+      expect(list.status).toBe(200);
+      expect(list.data?.total).toBe(0);
+    },
+  );
+
+  test.each(["", "   \n\t  "])("refuses an empty HTML file %p", async (content) => {
+    const { status, error } = await api.items.post({
+      html: new File([content], "empty.html"),
+      title: "Empty",
+      topic: "Queues",
+    });
+
+    expect(status).toBe(422);
+    expect(error?.value).toEqual({ message: "The file is empty" });
   });
 
   test("refuses a chapter over 1 MB", async () => {
     expect((await uploadChapter({ body: "a".repeat(1_100_000) })).status).toBe(422);
   });
 
-  test.each<IChapterInput>([{ title: "   " }, { topic: "a\0b" }, { labels: ["a".repeat(41)] }])(
-    "refuses the invalid field %p",
-    async (input) => {
-      expect((await uploadChapter(input)).status).toBe(422);
-    },
-  );
+  test.each<IChapterInput>([
+    { title: "   " },
+    { topic: "a\0b" },
+    { labels: ["a".repeat(41)] },
+    { labels: ["İ".repeat(40)] },
+  ])("refuses the invalid field %p", async (input) => {
+    expect((await uploadChapter(input)).status).toBe(422);
+  });
+
+  test("replaces empty heading ids and skips ids already used in the document", async () => {
+    await uploadChapter({
+      body: '<h2 id="">Empty</h2><h2 id="section-2">Explicit</h2><h2>Auto</h2>',
+    });
+
+    const { data } = await c({ slug: "queues" }).get();
+    const html = String(data);
+
+    expect(html).toContain('<h2 id="section-1">Empty</h2>');
+    expect(html).toContain('<h2 id="section-2">Explicit</h2>');
+    expect(html).toContain('<h2 id="section-3">Auto</h2>');
+  });
+
+  test("rewrites relative html chapter links through toSlug", async () => {
+    await uploadChapter({
+      body: '<a href="Day_5.html">Day 5</a><a href="./Day%2006_Queues.HTML#top">Day 6</a>',
+    });
+
+    const { data } = await c({ slug: "queues" }).get();
+    const html = String(data);
+
+    expect(html).toContain('<a href="/items/day-5" target="_top">Day 5</a>');
+    expect(html).toContain('<a href="/items/day-06-queues#top" target="_top">Day 6</a>');
+  });
 });

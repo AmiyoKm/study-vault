@@ -1,6 +1,8 @@
-export const CHAPTER_LINK_PATTERN = /^(?:\.?\/)?(?<slug>[a-z0-9-]+)\.html(?<hash>#.*)?$/u;
+export const CHAPTER_LINK_PATTERN = /^(?:\.?\/)?(?<name>[^/?#:]+\.html?)(?<hash>#.*)?$/iu;
 export const EXTERNAL_LINK_PATTERN = /^https?:\/\//u;
 export const VIDEO_SOURCE_PATTERN = /^\/media\/(?<name>[A-Za-z0-9][\w.-]*\.mp4)$/u;
+export const ELEMENT_ID_PATTERN =
+  /\bid\s*=\s*(?:"(?<double>[^"]*)"|'(?<single>[^']*)'|(?<bare>[^\s"'=<>`]+))/giu;
 
 export const BLOCK_SELECTOR =
   "p, li, tr, td, th, pre, div, br, h4, h5, h6, dt, dd, summary, figcaption, blockquote";

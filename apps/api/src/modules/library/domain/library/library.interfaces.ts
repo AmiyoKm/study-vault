@@ -18,4 +18,5 @@ export interface ILibrary {
   chapters: IChapterRepository;
   dashboard: IDashboardRepository;
   parser: IChapterParser;
+  onItemDeleted?: ((slug: string) => Promise<void>) | undefined;
 }

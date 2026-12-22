@@ -5,6 +5,7 @@
   "exports": {
     ".": "./src/app.types.ts",
     "./chat/constants": "./src/modules/chat/domain/chat/chat.constants.ts",
+    "./library/items": "./src/modules/library/domain/item/item.constants.ts",
     "./library/topics": "./src/modules/library/domain/topic/topic.constants.ts",
     "./chat/enums": "./src/modules/chat/domain/chat/chat.enums.ts",
     "./chat/tools": "./src/modules/chat/domain/tool/tool.enums.ts"
@@ -15,12 +16,13 @@
   },
   "scripts": {
     "dev": "mkdir -p ../web/dist && bun run db:migrate:local && wrangler dev --define IS_LOCAL:true",
-    "deploy": "wrangler deploy",
+    "deploy": "bun --filter @study-vault/web build && bun run db:migrate:remote && wrangler deploy",
     "typecheck": "tsc --noEmit",
     "test": "mkdir -p ../web/dist && bun test",
     "cf-typegen": "wrangler types --env-file .env.example --strict-vars=false",
     "db:generate": "drizzle-kit generate",
-    "db:migrate:local": "wrangler d1 migrations apply DB --local"
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote"
   },
   "dependencies": {
     "@cloudflare/ai-chat": "0.13.0",

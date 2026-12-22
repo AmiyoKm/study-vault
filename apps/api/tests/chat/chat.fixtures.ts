@@ -52,16 +52,20 @@ export function lastToolResult(calls: IModelCall[]): string {
   return String(result?.content);
 }
 
-export function answerWebSearch(response: Response): IWebRequest[] {
+export function answerWebSearch(response: Response | Error): IWebRequest[] {
   const requests: IWebRequest[] = [];
   const send = globalThis.fetch;
-  function answer(input: string | URL | Request, init?: RequestInit): Promise<Response> {
+  async function answer(input: string | URL | Request, init?: RequestInit): Promise<Response> {
     const request = new Request(String(input), init);
     if (request.url !== "https://api.tavily.com/search") {
       return send(request);
     }
-    requests.push({ authorization: request.headers.get("authorization") });
-    return Promise.resolve(response);
+    const body: unknown = await request.json();
+    requests.push({ authorization: request.headers.get("authorization"), body });
+    if (response instanceof Error) {
+      throw response;
+    }
+    return response;
   }
   spyOn(globalThis, "fetch").mockImplementation(
     Object.assign(answer, { preconnect: send.preconnect }),

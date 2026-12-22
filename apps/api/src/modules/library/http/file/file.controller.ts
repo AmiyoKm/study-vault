@@ -4,7 +4,7 @@ import { saveFile } from "#api/modules/library/application/file/save-file.use-ca
 import type { ILibrary } from "#api/modules/library/domain/library/library.interfaces";
 import {
   toChapterResponse,
-  toRangeHeaders,
+  toVideoReadOptions,
   toVideoResponse,
 } from "#api/modules/library/http/file/file.helpers";
 import { fileHeaders, fileParams, videoParams } from "#api/modules/library/http/file/file.model";
@@ -40,7 +40,7 @@ export function createFileController(library: ILibrary) {
     .get(
       ROUTES.VIDEO,
       async ({ params, request }) =>
-        toVideoResponse(await library.files.readVideo(params.name, toRangeHeaders(request))),
+        toVideoResponse(await library.files.readVideo(params.name, toVideoReadOptions(request))),
       {
         params: videoParams,
         response: { 404: errorBody, 416: errorBody, 422: errorBody, 500: errorBody },

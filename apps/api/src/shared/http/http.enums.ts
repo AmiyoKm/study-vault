@@ -1,6 +1,8 @@
 export enum EHttpStatus {
   NO_CONTENT = 204,
   PARTIAL_CONTENT = 206,
+  NOT_MODIFIED = 304,
+  BAD_REQUEST = 400,
   FORBIDDEN = 403,
   NOT_FOUND = 404,
   CONFLICT = 409,

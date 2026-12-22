@@ -1,4 +1,8 @@
-import type { IStoredVideo } from "#api/modules/library/domain/video/video.interfaces";
+import type {
+  IStoredVideo,
+  IVideoReadOptions,
+} from "#api/modules/library/domain/video/video.interfaces";
+import { VIDEO_CACHE_CONTROL } from "#api/modules/library/http/file/file.constants";
 import { EHttpStatus } from "#api/shared/http/http.enums";
 
 export function toChapterResponse(body: ReadableStream): Response {
@@ -13,11 +17,20 @@ export function toChapterResponse(body: ReadableStream): Response {
 }
 
 export function toVideoResponse({ body, size, etag, range }: IStoredVideo): Response {
+  if (!body) {
+    return new Response(null, {
+      status: EHttpStatus.NOT_MODIFIED,
+      headers: {
+        "Cache-Control": VIDEO_CACHE_CONTROL,
+        ETag: etag,
+      },
+    });
+  }
   const headers = new Headers({
     "Content-Type": "video/mp4",
     "Content-Length": String(range?.length ?? size),
     "Accept-Ranges": "bytes",
-    "Cache-Control": "private, max-age=3600",
+    "Cache-Control": VIDEO_CACHE_CONTROL,
     "X-Content-Type-Options": "nosniff",
     ETag: etag,
   });
@@ -29,9 +42,14 @@ export function toVideoResponse({ body, size, etag, range }: IStoredVideo): Resp
   return new Response(body, { status: EHttpStatus.PARTIAL_CONTENT, headers });
 }
 
-export function toRangeHeaders({ headers }: Request): Headers | null {
-  if (headers.has("If-Range") || !headers.has("Range")) {
-    return null;
+export function toVideoReadOptions({ headers }: Request): IVideoReadOptions {
+  let range: Headers | null = null;
+  if (headers.has("Range")) {
+    range = headers;
   }
-  return headers;
+  return {
+    range,
+    ifRange: headers.get("If-Range"),
+    ifNoneMatch: headers.get("If-None-Match"),
+  };
 }

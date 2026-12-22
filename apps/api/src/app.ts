@@ -1,6 +1,7 @@
 import { Elysia } from "elysia";
 
-import { libraryErrors, libraryModule } from "#api/modules/library/library.module";
+import { clearChat } from "#api/modules/chat/chat.module";
+import { createLibraryModule, libraryErrors } from "#api/modules/library/library.module";
 import { EHttpMessages, EHttpStatus } from "#api/shared/http/http.enums";
 import { logError } from "#api/shared/http/http.helpers";
 import type { TErrorBody } from "#api/shared/http/http.types";
@@ -14,7 +15,12 @@ export function createApp() {
           message: EHttpMessages.NOT_FOUND,
         } satisfies TErrorBody);
       }
-      if (code === "VALIDATION") {
+      if (code === "PARSE") {
+        return status(EHttpStatus.BAD_REQUEST, {
+          message: EHttpMessages.INVALID_REQUEST,
+        } satisfies TErrorBody);
+      }
+      if (code === "VALIDATION" && error.type !== "response") {
         return status(EHttpStatus.UNPROCESSABLE, {
           message: EHttpMessages.INVALID_REQUEST,
         } satisfies TErrorBody);
@@ -24,5 +30,5 @@ export function createApp() {
         message: EHttpMessages.INTERNAL,
       } satisfies TErrorBody);
     })
-    .use(libraryModule);
+    .use(createLibraryModule(clearChat));
 }
