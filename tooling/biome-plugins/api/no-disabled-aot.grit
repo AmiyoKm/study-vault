@@ -1,0 +1,6 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+`aot: false` as $option where {
+  register_diagnostic(span=$option, message="Keep ahead-of-time compilation on. The Worker calls .compile() once at startup, and Elysia validates and infers less without it.")
+}

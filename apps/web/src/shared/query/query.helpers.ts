@@ -1,0 +1,14 @@
+import { QueryClient } from "@tanstack/react-query";
+
+import { isRetryable } from "@/shared/http/http.helpers.ts";
+import { MAX_RETRIES } from "@/shared/query/query.constants.ts";
+
+export function createQueryClient(): QueryClient {
+  return new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: (failureCount, error) => failureCount < MAX_RETRIES && isRetryable(error),
+      },
+    },
+  });
+}

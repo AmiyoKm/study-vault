@@ -1,0 +1,16 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+  JsVariableStatement() as $state where {
+    $state <: r"(?s)let\b.*",
+    not $state <: within JsFunctionBody()
+  },
+  JsExport() as $state where { $state <: r"(?s)export\s+let\b.*" },
+  JsNewExpression(callee=$callee) as $state where {
+    $callee <: r"(?:Weak)?(?:Map|Set)",
+    not $state <: within JsFunctionBody()
+  }
+} where {
+  register_diagnostic(span=$state, message="One Worker isolate serves many requests, so module state leaks between them. Keep state in D1, R2 or a Durable Object, or inside the function.")
+}

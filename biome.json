@@ -1,0 +1,1432 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "**",
+      "!**/routeTree.gen.ts",
+      "!**/migrations",
+      "!**/worker-configuration.d.ts",
+      "!**/apps/web/src/components/ui",
+      "!**/dist",
+      "!**/.wrangler"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineEnding": "lf",
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "jsxQuoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all",
+      "arrowParentheses": "always",
+      "bracketSpacing": true
+    },
+    "globals": ["IS_LOCAL"]
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              [":BUN:"],
+              ":BLANK_LINE:",
+              [":NODE:"],
+              ":BLANK_LINE:",
+              [":PACKAGE:", ":PACKAGE_WITH_PROTOCOL:", "!@study-vault/**"],
+              ":BLANK_LINE:",
+              ["@study-vault/**"],
+              ":BLANK_LINE:",
+              ["#api/**", "#api-tests/**", "@/**", ":ALIAS:"],
+              ":BLANK_LINE:",
+              ":PATH:"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "path": "./tooling/biome-plugins/core/no-constant-outside-constants-file.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-else.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-em-dash-literal.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-enum-name-without-prefix.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-enum-outside-enums-file.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-escape-hatch-assertion.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-index-import.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-inline-object-type-assertion.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-interface-name-without-prefix.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-interface-outside-interfaces-file.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-inverted-guard.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-literal-error-message.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-parent-relative-import.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-raw-json-parse.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-type-name-without-prefix.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-type-outside-types-file.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-ternary.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "**/apps/*/tests/**/*.ts",
+        "**/apps/*/scripts/**/*.ts",
+        "scripts/**/*.ts",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-helper-in-declaration-files.grit",
+      "includes": [
+        "**/apps/*/src/**/*.constants.ts",
+        "**/apps/*/src/**/*.enums.ts",
+        "**/apps/*/src/**/*.types.ts",
+        "**/apps/*/src/**/*.interfaces.ts",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/core/no-types-in-constants-files.grit",
+      "includes": ["**/apps/*/src/**/*.constants.ts"]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-arbitrary-color-class.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-arbitrary-font-size.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-arbitrary-size.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-arbitrary-typography.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-arbitrary-z-index.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-decorative-effect.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-display-typography.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts",
+        "!**/components/layout/Heading/**"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-fixed-layout-size.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-flat-component-file.grit",
+      "includes": [
+        "**/apps/web/src/features/**/components/*.tsx",
+        "**/apps/web/src/features/**/containers/*.tsx",
+        "**/apps/web/src/features/*.tsx",
+        "**/apps/web/src/features/*/*.tsx",
+        "**/apps/web/src/components/layout/*.tsx"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-important-modifier.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-internal-anchor.grit",
+      "includes": [
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-off-scale-spacing.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-palette-color.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-raw-heading.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts",
+        "!**/components/layout/Heading/**"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-raw-html-control.grit",
+      "includes": [
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-raw-page-width.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts",
+        "!**/components/layout/Container/**"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-render-function-in-tsx.grit",
+      "includes": [
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-screen-viewport-unit.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-space-utility.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-static-inline-style.grit",
+      "includes": [
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-template-literal-classname.grit",
+      "includes": [
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/one-jsx-component-per-file.grit",
+      "includes": [
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/responsive-display-text.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/responsive-grid-columns.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/web/no-inline-query-key.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/web/no-raw-fetch.grit",
+      "includes": [
+        "**/apps/web/src/**/*.ts",
+        "**/apps/web/src/**/*.tsx",
+        "!**/tests/**",
+        "!**/*.config.*",
+        "!**/*.d.ts",
+        "!**/apps/web/src/components/ui/**",
+        "!**/routeTree.gen.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/api/elysia-instance-name.grit",
+      "includes": ["**/apps/api/src/**/*.ts", "!**/*.d.ts"]
+    },
+    {
+      "path": "./tooling/biome-plugins/api/no-buffered-body.grit",
+      "includes": ["**/apps/api/src/**/*.ts", "!**/*.d.ts"]
+    },
+    {
+      "path": "./tooling/biome-plugins/api/no-disabled-aot.grit",
+      "includes": ["**/apps/api/src/**/*.ts", "!**/*.d.ts"]
+    },
+    {
+      "path": "./tooling/biome-plugins/api/no-module-state.grit",
+      "includes": ["**/apps/api/src/**/*.ts", "!**/*.d.ts"]
+    },
+    {
+      "path": "./tooling/biome-plugins/api/no-unsafe-worker-api.grit",
+      "includes": ["**/apps/api/src/**/*.ts", "!**/*.d.ts"]
+    },
+    {
+      "path": "./tooling/biome-plugins/api/typed-status-body.grit",
+      "includes": ["**/apps/api/src/**/*.ts", "!**/*.d.ts"]
+    },
+    {
+      "path": "./tooling/biome-plugins/api/no-route-literal.grit",
+      "includes": ["**/apps/api/src/**/*.ts", "!**/*.d.ts", "!**/shared/routes/routes.constants.ts"]
+    },
+    {
+      "path": "./tooling/biome-plugins/api/model-string-bounds.grit",
+      "includes": ["**/apps/api/src/**/*.model.ts"]
+    },
+    {
+      "path": "./tooling/biome-plugins/api/route-handler-shape.grit",
+      "includes": ["**/apps/api/src/**/*.controller.ts"]
+    },
+    {
+      "path": "./tooling/biome-plugins/api/route-response-schema.grit",
+      "includes": ["**/apps/api/src/**/*.controller.ts"]
+    },
+    {
+      "path": "./tooling/biome-plugins/test/no-unawaited-expect-promise.grit",
+      "includes": ["**/*.spec.ts"]
+    },
+    {
+      "path": "./tooling/biome-plugins/test/no-raw-request-in-api-test.grit",
+      "includes": ["**/apps/api/tests/**"]
+    }
+  ],
+  "linter": {
+    "enabled": true,
+    "domains": {
+      "react": "all",
+      "test": "all",
+      "project": "all",
+      "types": "all",
+      "drizzle": "all",
+      "tailwind": "all",
+      "tanstackQuery": "all"
+    },
+    "rules": {
+      "preset": "all",
+      "complexity": {
+        "noStaticOnlyClass": "off",
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": {
+            "maxAllowedComplexity": 15
+          }
+        },
+        "noBannedTypes": "error",
+        "noUselessStringConcat": "error",
+        "noForEach": "error",
+        "useLiteralKeys": "off",
+        "useSimplifiedLogicExpression": "error",
+        "noExcessiveNestedTestSuites": "error",
+        "noPlaywrightUselessAwait": "off",
+        "noVoid": "off"
+      },
+      "correctness": {
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error",
+        "noUnusedFunctionParameters": "error",
+        "noUnusedPrivateClassMembers": "error",
+        "noUndeclaredVariables": "error",
+        "noUndeclaredDependencies": "error",
+        "useExhaustiveDependencies": "error",
+        "useHookAtTopLevel": "error",
+        "noNestedComponentDefinitions": "error",
+        "noNextAsyncClientComponent": "off",
+        "noPlaywrightMissingAwait": "off",
+        "noQwikUseVisibleTask": "off",
+        "noReactNativeRawText": "off",
+        "noSolidDestructuredProps": "off",
+        "noVueDataObjectDeclaration": "off",
+        "noVueDuplicateKeys": "off",
+        "noVueImportCompilerMacros": "off",
+        "noVueRefAsOperand": "off",
+        "noVueReservedKeys": "off",
+        "noVueReservedProps": "off",
+        "noVueSetupPropsReactivityLoss": "off",
+        "noVueVIfWithVFor": "off",
+        "noVueVOnNumberValues": "off",
+        "usePlaywrightValidDescribeCallback": "off",
+        "useQwikClasslist": "off",
+        "useQwikLoaderLocation": "off",
+        "useQwikMethodUsage": "off",
+        "useQwikValidLexicalScope": "off",
+        "useReactNativePlatformComponents": "off",
+        "useVueVForKey": "off",
+        "useVueValidTemplateRoot": "off",
+        "useVueValidVBind": "off",
+        "useVueValidVCloak": "off",
+        "useVueValidVElse": "off",
+        "useVueValidVElseIf": "off",
+        "useVueValidVFor": "off",
+        "useVueValidVHtml": "off",
+        "useVueValidVIf": "off",
+        "useVueValidVOn": "off",
+        "useVueValidVOnce": "off",
+        "useVueValidVPre": "off",
+        "useVueValidVText": "off",
+        "noUnresolvedImports": "off",
+        "noNodejsModules": "error"
+      },
+      "performance": {
+        "noAccumulatingSpread": "error",
+        "noBarrelFile": "error",
+        "noReExportAll": "error",
+        "noNamespaceImport": "error",
+        "noDelete": "error",
+        "useSolidForComponent": "off",
+        "useVueVapor": "off",
+        "noJsxPropsBind": "off",
+        "useTopLevelRegex": "error"
+      },
+      "security": {
+        "noDangerouslySetInnerHtml": "error"
+      },
+      "style": {
+        "noDefaultExport": "error",
+        "noNonNullAssertion": "error",
+        "noNestedTernary": "error",
+        "noParameterAssign": "error",
+        "noUselessElse": "error",
+        "noMagicNumbers": "error",
+        "noProcessEnv": "error",
+        "noCommonJs": "error",
+        "noYodaExpression": "error",
+        "noNegationElse": "error",
+        "useBlockStatements": "error",
+        "useCollapsedElseIf": "error",
+        "useConsistentArrayType": {
+          "level": "error",
+          "options": {
+            "syntax": "shorthand"
+          }
+        },
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": {
+            "style": "interface"
+          }
+        },
+        "useEnumInitializers": "error",
+        "useExplicitLengthCheck": "error",
+        "useExportType": "error",
+        "useImportType": "error",
+        "useNodejsImportProtocol": "error",
+        "useThrowOnlyError": "error",
+        "useReactFunctionComponents": "error",
+        "useConst": "error",
+        "useTemplate": "error",
+        "noDoneCallback": "error",
+        "useImportsFirst": "error",
+        "useConsistentTestIt": {
+          "level": "error",
+          "options": {
+            "function": "test",
+            "withinDescribe": "test"
+          }
+        },
+        "noPlaywrightElementHandle": "off",
+        "noPlaywrightEval": "off",
+        "noPlaywrightWaitForSelector": "off",
+        "noReactNativeLiteralColors": "off",
+        "noVueOptionsApi": "off",
+        "useVueConsistentDefinePropsDeclaration": "off",
+        "useVueConsistentVBindStyle": "off",
+        "useVueConsistentVOnStyle": "off",
+        "useVueDefineMacrosOrder": "off",
+        "useVueHyphenatedAttributes": "off",
+        "useVueMultiWordComponentNames": "off",
+        "useVueNextTickPromise": "off",
+        "noJsxLiterals": "off",
+        "useFilenamingConvention": "off",
+        "noEnum": "off",
+        "useExportsLast": "error",
+        "useDomQuerySelector": "error",
+        "noHexColors": "error",
+        "useGlobalThis": "error",
+        "useNamingConvention": {
+          "level": "error",
+          "options": {
+            "strictCase": false,
+            "requireAscii": true,
+            "conventions": [
+              {
+                "selector": {
+                  "kind": "enumMember"
+                },
+                "formats": ["CONSTANT_CASE"]
+              },
+              {
+                "selector": {
+                  "kind": "objectLiteralProperty"
+                },
+                "formats": ["camelCase", "CONSTANT_CASE", "PascalCase"]
+              }
+            ]
+          }
+        }
+      },
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noTsIgnore": "error",
+        "noShadow": "error",
+        "noConstEnum": "error",
+        "noEvolvingTypes": "error",
+        "noArrayIndexKey": "error",
+        "noEmptyBlockStatements": "error",
+        "noSkippedTests": "error",
+        "noFocusedTests": "error",
+        "noExportsInTest": "error",
+        "noDuplicateTestHooks": "error",
+        "noMisplacedAssertion": "error",
+        "noImportCycles": "error",
+        "noVar": "error",
+        "useAwait": "error",
+        "noConsole": {
+          "level": "error",
+          "options": {
+            "allow": ["error", "warn", "info"]
+          }
+        },
+        "noConditionalExpect": "error",
+        "useExpect": "error",
+        "noIdenticalTestTitle": "error",
+        "noPlaywrightForceOption": "off",
+        "noPlaywrightNetworkidle": "off",
+        "noPlaywrightPagePause": "off",
+        "noPlaywrightWaitForNavigation": "off",
+        "noPlaywrightWaitForTimeout": "off",
+        "noReactNativeDeepImports": "off",
+        "noReactSpecificProps": "off",
+        "noVueArrowFuncInWatch": "off",
+        "noLeakedRender": "off",
+        "noUnknownAttribute": "error"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useExhaustiveSwitchCases": "error",
+        "noAccidentalBitwiseOperators": "error",
+        "noArrayDelete": "error",
+        "noArraySortForMinMax": "error",
+        "noAsyncPromiseFinally": "error",
+        "noAwaitInPromiseMethods": "error",
+        "noBaseToString": "error",
+        "noBooleanSortComparator": "error",
+        "noChainedComparison": "error",
+        "noConsoleSpaces": "error",
+        "noConstantComparisons": "error",
+        "noDanglingUnderscore": "error",
+        "noDoubleComparison": "error",
+        "noDrizzleDbObjectInsideTransaction": "error",
+        "noDuplicateExports": "error",
+        "noDuplicateIfBranches": "error",
+        "noDuplicateMapKeys": "error",
+        "noDuplicateTypeConstituents": "error",
+        "noDynamicDelete": "error",
+        "noErasingOperation": "error",
+        "noExcessiveNestedBlocks": "error",
+        "noExtendNative": "error",
+        "noImmediateMutation": "error",
+        "noImpliedEval": "error",
+        "noInvalidFetchOptions": "error",
+        "noInvalidRemoveEventListener": "error",
+        "noInvalidThis": "error",
+        "noMeaninglessVoidOperator": "error",
+        "noMisleadingReturnType": "error",
+        "noMisusedSpread": "error",
+        "noMixedReturns": "error",
+        "noMutableExports": "error",
+        "noNestedSwitch": "error",
+        "noNestedTemplateLiterals": "error",
+        "noNonScalableViewport": "error",
+        "noObjectLiteralComparison": "error",
+        "noProcessExit": "error",
+        "noPromiseExecutorReturn": "error",
+        "noReactDirectStateMutation": "error",
+        "noReactObjectTypeAsDefaultProp": "error",
+        "noRedundantTypeConstituents": "error",
+        "noReturnInFinally": "error",
+        "noSelfImport": "error",
+        "noSinglePromiseInPromiseMethods": "error",
+        "noTailwindArbitraryValue": "error",
+        "noTailwindConflictingClasses": "error",
+        "noTailwindLegacyImportant": "error",
+        "noTailwindLegacyUtilities": "error",
+        "noTailwindRawColors": "error",
+        "noTanstackQueryRestDestructuring": "error",
+        "noTanstackQueryUnstableDeps": "error",
+        "noTanstackQueryVoidQueryFn": "error",
+        "noTripleSlashReference": "error",
+        "noUninvokedArrayCallback": "error",
+        "noUnmodifiedLoopCondition": "error",
+        "noUnreadableIife": "error",
+        "noUnsafeIframeSandbox": "error",
+        "noUnsafeMemberAccess": "error",
+        "noUnsafePlusOperands": "error",
+        "noUnsafeReturn": "error",
+        "noUnsafeSqliteInterpolation": "error",
+        "noUnsafeTypeAssertion": "error",
+        "noUselessAssignment": "error",
+        "noUselessAwait": "error",
+        "noUselessFallbackInSpread": "error",
+        "noUselessLengthCheck": "error",
+        "noUselessSpread": "error",
+        "noUselessTypeAssertion": "error",
+        "noUselessTypeConversion": "error",
+        "useAwaitInsteadOfThen": "error",
+        "useAwaitThenable": "error",
+        "useCatchErrorName": "error",
+        "useConsistentFunctionStyle": {
+          "level": "error",
+          "options": {
+            "style": "declaration"
+          }
+        },
+        "useControlLabel": "error",
+        "useCustomErrorDefinition": "error",
+        "useElseIf": "error",
+        "useFlatMathMinMax": "error",
+        "useIncludes": "error",
+        "useNullishCoalescing": "error",
+        "usePromiseRejectErrors": "error",
+        "useReactCompiler": "error",
+        "useRegexpExec": "error",
+        "useSimplifiedBooleanReturn": "error",
+        "useSingleTopLevelHeading": "error",
+        "useTailwindShorthandClasses": "error",
+        "useTailwindSortedClasses": "error",
+        "useTailwindStaticClassStrings": "error",
+        "useTailwindVariablesShorthand": "error",
+        "useTanstackQueryExhaustiveDependencies": "error",
+        "useTanstackQueryInfiniteQueryPropertyOrder": "error",
+        "useTanstackQueryMutationPropertyOrder": "error",
+        "useTanstackQueryStableQueryClient": "error",
+        "useUnaryMinus": "error",
+        "useValidTestTitle": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/apps/*/src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "Date": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "Bun": "src runs in a Worker or a browser, where the Bun global does not exist.",
+                  "process": "Read configuration from #api/shared/bindings/bindings.client.",
+                  "Buffer": "Use Uint8Array and Web Streams."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/apps/api/src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "hono": "The API framework is Elysia.",
+                  "express": "The API framework is Elysia.",
+                  "@elysiajs/node": "The Worker uses CloudflareAdapter from elysia/adapter/cloudflare-worker.",
+                  "vite": "The bundler is Bun (apps/web/scripts/build.ts).",
+                  "vitest": "The test runner is bun:test.",
+                  "jest": "The test runner is bun:test.",
+                  "zod": "Use t from elysia for schemas.",
+                  "valibot": "Use t from elysia for schemas.",
+                  "axios": "Use the Eden client from @/api/client.",
+                  "clsx": "Use cn from the cn package.",
+                  "tailwind-merge": "Use cn from the cn package.",
+                  "moment": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "luxon": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "date-fns": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "dayjs": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "cloudflare:workers": "Import bindings from #api/shared/bindings/bindings.client. Only that file reads cloudflare:workers.",
+                  "elysia": {
+                    "importNames": ["Context", "InferContext"],
+                    "message": "Never pass the Elysia Context on. Destructure it in the handler and pass plain values."
+                  }
+                },
+                "patterns": [
+                  {
+                    "group": ["node:*", "node:*/**", "bun", "bun:*"],
+                    "message": "Code in src runs in a Worker or a browser. Use Web APIs. node: and bun imports are only for scripts and tests."
+                  },
+                  {
+                    "group": ["hono/**", "@hono/**", "vite/**", "vitest/**", "zod/**"],
+                    "message": "This stack is Bun, Elysia, Eden and bun:test. See CLAUDE.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/apps/api/src/shared/bindings/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "hono": "The API framework is Elysia.",
+                  "express": "The API framework is Elysia.",
+                  "@elysiajs/node": "The Worker uses CloudflareAdapter from elysia/adapter/cloudflare-worker.",
+                  "vite": "The bundler is Bun (apps/web/scripts/build.ts).",
+                  "vitest": "The test runner is bun:test.",
+                  "jest": "The test runner is bun:test.",
+                  "zod": "Use t from elysia for schemas.",
+                  "valibot": "Use t from elysia for schemas.",
+                  "axios": "Use the Eden client from @/api/client.",
+                  "clsx": "Use cn from the cn package.",
+                  "tailwind-merge": "Use cn from the cn package.",
+                  "moment": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "luxon": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "date-fns": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "dayjs": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "elysia": {
+                    "importNames": ["Context", "InferContext"],
+                    "message": "Never pass the Elysia Context on. Destructure it in the handler and pass plain values."
+                  }
+                },
+                "patterns": [
+                  {
+                    "group": ["node:*", "node:*/**", "bun", "bun:*"],
+                    "message": "Code in src runs in a Worker or a browser. Use Web APIs. node: and bun imports are only for scripts and tests."
+                  },
+                  {
+                    "group": ["hono/**", "@hono/**", "vite/**", "vitest/**", "zod/**"],
+                    "message": "This stack is Bun, Elysia, Eden and bun:test. See CLAUDE.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/apps/api/src/modules/*/domain/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "hono": "The API framework is Elysia.",
+                  "express": "The API framework is Elysia.",
+                  "@elysiajs/node": "The Worker uses CloudflareAdapter from elysia/adapter/cloudflare-worker.",
+                  "vite": "The bundler is Bun (apps/web/scripts/build.ts).",
+                  "vitest": "The test runner is bun:test.",
+                  "jest": "The test runner is bun:test.",
+                  "zod": "Use t from elysia for schemas.",
+                  "valibot": "Use t from elysia for schemas.",
+                  "axios": "Use the Eden client from @/api/client.",
+                  "clsx": "Use cn from the cn package.",
+                  "tailwind-merge": "Use cn from the cn package.",
+                  "moment": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "luxon": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "date-fns": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "dayjs": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "cloudflare:workers": "Import bindings from #api/shared/bindings/bindings.client. Only that file reads cloudflare:workers.",
+                  "elysia": {
+                    "importNames": ["Context", "InferContext"],
+                    "message": "Never pass the Elysia Context on. Destructure it in the handler and pass plain values."
+                  }
+                },
+                "patterns": [
+                  {
+                    "group": ["*", "@*/**", "!#api/**"],
+                    "message": "The domain layer has no packages. It holds plain types and rules. Put framework and storage code in http or infrastructure."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/apps/api/src/modules/*/application/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "hono": "The API framework is Elysia.",
+                  "express": "The API framework is Elysia.",
+                  "@elysiajs/node": "The Worker uses CloudflareAdapter from elysia/adapter/cloudflare-worker.",
+                  "vite": "The bundler is Bun (apps/web/scripts/build.ts).",
+                  "vitest": "The test runner is bun:test.",
+                  "jest": "The test runner is bun:test.",
+                  "zod": "Use t from elysia for schemas.",
+                  "valibot": "Use t from elysia for schemas.",
+                  "axios": "Use the Eden client from @/api/client.",
+                  "clsx": "Use cn from the cn package.",
+                  "tailwind-merge": "Use cn from the cn package.",
+                  "moment": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "luxon": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "date-fns": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "dayjs": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "cloudflare:workers": "Import bindings from #api/shared/bindings/bindings.client. Only that file reads cloudflare:workers.",
+                  "elysia": "Use cases do not know HTTP or Elysia. Take plain values and return plain values.",
+                  "drizzle-orm": "Use cases call a repository interface from the domain layer. Database code lives in infrastructure."
+                },
+                "patterns": [
+                  {
+                    "group": ["node:*", "node:*/**", "bun", "bun:*"],
+                    "message": "Code in src runs in a Worker or a browser. Use Web APIs. node: and bun imports are only for scripts and tests."
+                  },
+                  {
+                    "group": ["hono/**", "@hono/**", "vite/**", "vitest/**", "zod/**"],
+                    "message": "This stack is Bun, Elysia, Eden and bun:test. See CLAUDE.md."
+                  },
+                  {
+                    "group": ["drizzle-orm/**", "#api/shared/db/**"],
+                    "message": "Use cases call a repository interface from the domain layer. Database code lives in infrastructure."
+                  },
+                  {
+                    "group": ["#api/modules/*/infrastructure/**", "#api/modules/*/http/**"],
+                    "message": "Use cases import only the domain layer. library.module.ts passes the repository in."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/apps/api/src/modules/*/http/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "hono": "The API framework is Elysia.",
+                  "express": "The API framework is Elysia.",
+                  "@elysiajs/node": "The Worker uses CloudflareAdapter from elysia/adapter/cloudflare-worker.",
+                  "vite": "The bundler is Bun (apps/web/scripts/build.ts).",
+                  "vitest": "The test runner is bun:test.",
+                  "jest": "The test runner is bun:test.",
+                  "zod": "Use t from elysia for schemas.",
+                  "valibot": "Use t from elysia for schemas.",
+                  "axios": "Use the Eden client from @/api/client.",
+                  "clsx": "Use cn from the cn package.",
+                  "tailwind-merge": "Use cn from the cn package.",
+                  "moment": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "luxon": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "date-fns": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "dayjs": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "cloudflare:workers": "Import bindings from #api/shared/bindings/bindings.client. Only that file reads cloudflare:workers.",
+                  "elysia": {
+                    "importNames": ["Context", "InferContext"],
+                    "message": "Never pass the Elysia Context on. Destructure it in the handler and pass plain values."
+                  },
+                  "drizzle-orm": "Controllers call a use case. Database code lives in infrastructure."
+                },
+                "patterns": [
+                  {
+                    "group": ["node:*", "node:*/**", "bun", "bun:*"],
+                    "message": "Code in src runs in a Worker or a browser. Use Web APIs. node: and bun imports are only for scripts and tests."
+                  },
+                  {
+                    "group": ["hono/**", "@hono/**", "vite/**", "vitest/**", "zod/**"],
+                    "message": "This stack is Bun, Elysia, Eden and bun:test. See CLAUDE.md."
+                  },
+                  {
+                    "group": ["drizzle-orm/**", "#api/shared/db/**"],
+                    "message": "Controllers call a use case. Database code lives in infrastructure."
+                  },
+                  {
+                    "group": ["#api/modules/*/infrastructure/**"],
+                    "message": "Controllers call a use case. library.module.ts passes the repository in."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/apps/web/src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "hono": "The API framework is Elysia.",
+                  "express": "The API framework is Elysia.",
+                  "@elysiajs/node": "The Worker uses CloudflareAdapter from elysia/adapter/cloudflare-worker.",
+                  "vite": "The bundler is Bun (apps/web/scripts/build.ts).",
+                  "vitest": "The test runner is bun:test.",
+                  "jest": "The test runner is bun:test.",
+                  "zod": "Use t from elysia for schemas.",
+                  "valibot": "Use t from elysia for schemas.",
+                  "axios": "Use the Eden client from @/api/client.",
+                  "clsx": "Use cn from the cn package.",
+                  "tailwind-merge": "Use cn from the cn package.",
+                  "moment": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "luxon": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "date-fns": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "dayjs": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "elysia": "elysia is a server package. Import types from @study-vault/api."
+                },
+                "patterns": [
+                  {
+                    "group": ["node:*", "node:*/**", "bun", "bun:*"],
+                    "message": "Code in src runs in a Worker or a browser. Use Web APIs. node: and bun imports are only for scripts and tests."
+                  },
+                  {
+                    "group": ["hono/**", "@hono/**", "vite/**", "vitest/**", "zod/**"],
+                    "message": "This stack is Bun, Elysia, Eden and bun:test. See CLAUDE.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/apps/web/src/**", "!**/apps/web/src/api/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "hono": "The API framework is Elysia.",
+                  "express": "The API framework is Elysia.",
+                  "@elysiajs/node": "The Worker uses CloudflareAdapter from elysia/adapter/cloudflare-worker.",
+                  "vite": "The bundler is Bun (apps/web/scripts/build.ts).",
+                  "vitest": "The test runner is bun:test.",
+                  "jest": "The test runner is bun:test.",
+                  "zod": "Use t from elysia for schemas.",
+                  "valibot": "Use t from elysia for schemas.",
+                  "axios": "Use the Eden client from @/api/client.",
+                  "clsx": "Use cn from the cn package.",
+                  "tailwind-merge": "Use cn from the cn package.",
+                  "moment": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "luxon": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "date-fns": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "dayjs": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "elysia": "elysia is a server package. Import types from @study-vault/api.",
+                  "@elysia/eden": "Only src/api/client creates the Eden client.",
+                  "@/api/client": "Call the API only from src/api/<domain>. Import its hook.",
+                  "@tanstack/react-query": {
+                    "importNames": [
+                      "useQuery",
+                      "useSuspenseQuery",
+                      "useInfiniteQuery",
+                      "useMutation",
+                      "queryOptions",
+                      "infiniteQueryOptions",
+                      "mutationOptions"
+                    ],
+                    "message": "Data hooks live in src/api/<domain>/<domain>.queries.ts or .mutations.ts. Import the hook from there."
+                  }
+                },
+                "patterns": [
+                  {
+                    "group": ["node:*", "node:*/**", "bun", "bun:*"],
+                    "message": "Code in src runs in a Worker or a browser. Use Web APIs. node: and bun imports are only for scripts and tests."
+                  },
+                  {
+                    "group": ["hono/**", "@hono/**", "vite/**", "vitest/**", "zod/**"],
+                    "message": "This stack is Bun, Elysia, Eden and bun:test. See CLAUDE.md."
+                  },
+                  {
+                    "group": ["@/api/client/**"],
+                    "message": "Call the API only from src/api/<domain>. Import its hook."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/apps/web/src/routes/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "hono": "The API framework is Elysia.",
+                  "express": "The API framework is Elysia.",
+                  "@elysiajs/node": "The Worker uses CloudflareAdapter from elysia/adapter/cloudflare-worker.",
+                  "vite": "The bundler is Bun (apps/web/scripts/build.ts).",
+                  "vitest": "The test runner is bun:test.",
+                  "jest": "The test runner is bun:test.",
+                  "zod": "Use t from elysia for schemas.",
+                  "valibot": "Use t from elysia for schemas.",
+                  "axios": "Use the Eden client from @/api/client.",
+                  "clsx": "Use cn from the cn package.",
+                  "tailwind-merge": "Use cn from the cn package.",
+                  "moment": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "luxon": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "date-fns": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "dayjs": "Show dates through a shared dayjs module (src/shared/date/date.helpers.ts). Add the module with the first date.",
+                  "elysia": "elysia is a server package. Import types from @study-vault/api.",
+                  "@elysia/eden": "Only src/api/client creates the Eden client.",
+                  "@/api/client": "Call the API only from src/api/<domain>. Import its hook.",
+                  "@tanstack/react-query": {
+                    "importNames": [
+                      "useQuery",
+                      "useSuspenseQuery",
+                      "useInfiniteQuery",
+                      "useMutation",
+                      "queryOptions",
+                      "infiniteQueryOptions",
+                      "mutationOptions"
+                    ],
+                    "message": "Data hooks live in src/api/<domain>/<domain>.queries.ts or .mutations.ts. Import the hook from there."
+                  }
+                },
+                "patterns": [
+                  {
+                    "group": ["node:*", "node:*/**", "bun", "bun:*"],
+                    "message": "Code in src runs in a Worker or a browser. Use Web APIs. node: and bun imports are only for scripts and tests."
+                  },
+                  {
+                    "group": ["hono/**", "@hono/**", "vite/**", "vitest/**", "zod/**"],
+                    "message": "This stack is Bun, Elysia, Eden and bun:test. See CLAUDE.md."
+                  },
+                  {
+                    "group": ["@/features/*/components/**", "@/components/**", "@/api/**"],
+                    "message": "Routes stay thin. Import one container from @/features/<feature>/containers/<Name>Container."
+                  },
+                  {
+                    "group": ["@/api/client/**"],
+                    "message": "Call the API only from src/api/<domain>. Import its hook."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.config.ts", "**/apps/api/src/worker.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDefaultExport": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/index.ts"],
+      "linter": {
+        "rules": {
+          "performance": {
+            "noBarrelFile": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/tests/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noMagicNumbers": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/scripts/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noNodejsModules": "off"
+          }
+        }
+      }
+    }
+  ]
+}

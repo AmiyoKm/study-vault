@@ -1,0 +1,9 @@
+{
+  "$schema": "https://tanstack.com/router/latest/schema/config.json",
+  "target": "react",
+  "routesDirectory": "./src/routes",
+  "generatedRouteTree": "./src/routeTree.gen.ts",
+  "quoteStyle": "double",
+  "semicolons": true,
+  "autoCodeSplitting": false
+}

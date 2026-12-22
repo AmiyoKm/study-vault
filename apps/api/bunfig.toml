@@ -1,0 +1,6 @@
+[define]
+IS_LOCAL = "false"
+
+[test]
+root = "tests"
+preload = ["./tests/setup/setup.preload.ts"]

@@ -1,0 +1,15 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+  `$context.passThroughOnException()` as $use where {
+    register_diagnostic(span=$use, message="passThroughOnException hides errors and skips the access check. Handle the error and return a response.")
+  },
+  `Math.random()` as $use where {
+    register_diagnostic(span=$use, message="Math.random is predictable. Use crypto.randomUUID() or crypto.getRandomValues().")
+  },
+  JsObjectBindingPattern() as $use where {
+    $use <: r"(?s).*\bwaitUntil\b.*",
+    register_diagnostic(span=$use, message="A destructured waitUntil loses its this binding and throws Illegal invocation. Call ctx.waitUntil(...).")
+  }
+}

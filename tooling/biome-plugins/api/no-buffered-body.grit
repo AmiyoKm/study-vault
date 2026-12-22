@@ -1,0 +1,10 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+  `$body.arrayBuffer()` as $call,
+  `$body.blob()` as $call,
+  `$body.bytes()` as $call
+} where {
+  register_diagnostic(span=$call, message="A Worker has 128 MB of memory. Stream the body (request.body, object.body) to R2 or to the response. Do not read it into memory.")
+}

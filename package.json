@@ -1,0 +1,51 @@
+{
+  "name": "study-vault",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.2",
+  "engines": {
+    "bun": ">=1.4.2"
+  },
+  "workspaces": {
+    "packages": [
+      "apps/*"
+    ],
+    "catalog": {
+      "@elysia/eden": "1.4.10",
+      "@types/bun": "1.5.0",
+      "elysia": "1.4.34",
+      "typescript": "7.1.2"
+    }
+  },
+  "scripts": {
+    "dev": "bun --filter '*' dev",
+    "build": "bun --filter @study-vault/web build",
+    "typecheck": "bun --filter @study-vault/api cf-typegen && tsc --noEmit && bun --filter '*' typecheck",
+    "test": "bun --filter '*' test",
+    "lint": "biome ci --error-on-warnings .",
+    "lint:files": "ls-lint",
+    "lint:comments": "bun scripts/lint-comments.ts",
+    "lint:fallow": "fallow --fail-on-issues",
+    "format": "biome check --write .",
+    "check": "bun run --parallel lint lint:files lint:comments lint:fallow typecheck test && bun run build",
+    "prepare": "lefthook install"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@ls-lint/ls-lint": "2.3.2",
+    "@types/bun": "catalog:",
+    "fallow": "3.59.1",
+    "lefthook": "2.3.3",
+    "oxc-parser": "0.163.0",
+    "typescript": "catalog:"
+  },
+  "trustedDependencies": [
+    "@ls-lint/ls-lint",
+    "esbuild",
+    "fallow",
+    "lefthook",
+    "workerd"
+  ]
+}

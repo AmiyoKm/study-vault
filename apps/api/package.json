@@ -1,0 +1,35 @@
+{
+  "name": "@study-vault/api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/app.types.ts"
+  },
+  "imports": {
+    "#api/*": "./src/*.ts",
+    "#api-tests/*": "./tests/*.ts"
+  },
+  "scripts": {
+    "dev": "mkdir -p ../web/dist && bun run db:migrate:local && wrangler dev --define IS_LOCAL:true",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "bun run test:db && bun test",
+    "test:db": "wrangler d1 migrations apply DB --local --persist-to .wrangler/test-state",
+    "cf-typegen": "wrangler types --env-file .env.example --strict-vars=false",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "0.34.52",
+    "drizzle-orm": "0.45.4",
+    "elysia": "catalog:",
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "@elysia/eden": "catalog:",
+    "@types/bun": "catalog:",
+    "drizzle-kit": "0.31.11",
+    "typescript": "catalog:",
+    "wrangler": "4.176.2"
+  }
+}

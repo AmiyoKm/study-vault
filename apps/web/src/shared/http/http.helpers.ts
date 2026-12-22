@@ -1,0 +1,48 @@
+import { EHttpMessages, EHttpStatus } from "@/shared/http/http.enums.ts";
+import type { IHttpFailure } from "@/shared/http/http.interfaces.ts";
+
+function readStatus(status: unknown): number | null {
+  if (typeof status !== "number") {
+    return null;
+  }
+  return status;
+}
+
+function readMessage(value: unknown): string | null {
+  if (typeof value !== "object" || value === null || !("message" in value)) {
+    return null;
+  }
+  if (typeof value.message !== "string") {
+    return null;
+  }
+  return value.message;
+}
+
+export class ApiError extends Error {
+  override readonly name = "ApiError";
+  readonly status: number | null;
+
+  constructor({ status, value }: IHttpFailure) {
+    super(readMessage(value) ?? EHttpMessages.REQUEST_FAILED);
+    this.status = readStatus(status);
+  }
+}
+
+export function apiErrorMessage(error: unknown): string {
+  if (!(error instanceof ApiError)) {
+    return EHttpMessages.REQUEST_FAILED;
+  }
+  return error.message;
+}
+
+export function isRetryable(error: unknown): boolean {
+  if (!(error instanceof ApiError) || error.status === null) {
+    return true;
+  }
+  return (
+    error.status < EHttpStatus.BAD_REQUEST ||
+    error.status >= EHttpStatus.INTERNAL ||
+    error.status === EHttpStatus.REQUEST_TIMEOUT ||
+    error.status === EHttpStatus.TOO_MANY_REQUESTS
+  );
+}

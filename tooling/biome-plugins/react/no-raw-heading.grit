@@ -1,0 +1,10 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+  JsxOpeningElement(name=$name),
+  JsxSelfClosingElement(name=$name)
+} where {
+  $name <: r"h[1-6]",
+  register_diagnostic(span=$name, message="Use <Heading> from @/components/layout/Heading, not a raw <h1> to <h6>. It keeps every page on one type scale.")
+}

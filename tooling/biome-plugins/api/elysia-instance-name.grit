@@ -1,0 +1,9 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+  `new Elysia()` as $instance,
+  `new Elysia($options)` as $instance where { not $options <: r"(?s).*\bname\s*:.*" }
+} where {
+  register_diagnostic(span=$instance, message="Give each Elysia instance a unique name: new Elysia({ name: \"library.item\" }). Elysia uses the name to register a plugin only once.")
+}

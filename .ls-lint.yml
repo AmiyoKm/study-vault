@@ -1,0 +1,188 @@
+ls:
+  scripts:
+    .ts: kebab-case
+
+  tooling/biome-plugins/*:
+    .dir: regex:api|core|react|test|web
+    .grit: kebab-case
+
+  apps/*:
+    .dir: regex:api|web
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .tsx: regex:not-allowed-here
+    .config.ts: regex:drizzle
+    .js: regex:not-allowed-here
+    .jsx: regex:not-allowed-here
+
+  apps/web/scripts:
+    .ts: regex:build|dev
+
+  apps/*/tests:
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .tsx: regex:not-allowed-here
+
+  apps/*/tests/*:
+    .dir: kebab-case
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .spec.ts: kebab-case
+    .fixtures.ts: regex:${0}
+    .interfaces.ts: regex:${0}
+    .constants.ts: regex:${0}
+    .preload.ts: regex:setup
+
+  apps/api/src:
+    .ts: regex:worker|app
+    .*.ts: regex:not-allowed-here
+    .types.ts: regex:app
+
+  apps/api/src/*:
+    .dir: regex:modules|shared
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+
+  apps/api/src/modules/*:
+    .dir: kebab-case
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .module.ts: regex:${0}
+
+  apps/api/src/modules/*/domain:
+    .dir: regex:domain
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .interfaces.ts: kebab-case
+    .types.ts: kebab-case
+    .enums.ts: kebab-case
+    .constants.ts: kebab-case
+    .helpers.ts: kebab-case
+
+  apps/api/src/modules/*/application:
+    .dir: regex:application
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .use-case.ts: kebab-case
+
+  apps/api/src/modules/*/infrastructure:
+    .dir: regex:infrastructure
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .schema.ts: kebab-case
+    .repository.ts: kebab-case
+
+  apps/api/src/modules/*/http:
+    .dir: regex:http
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .controller.ts: kebab-case
+    .model.ts: kebab-case
+    .constants.ts: kebab-case
+    .enums.ts: kebab-case
+    .types.ts: kebab-case
+    .helpers.ts: kebab-case
+
+  apps/api/src/shared/*:
+    .dir: kebab-case
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .client.ts: regex:${0}
+    .model.ts: regex:${0}
+    .types.ts: regex:${0}
+    .interfaces.ts: regex:${0}
+    .enums.ts: regex:${0}
+    .constants.ts: regex:${0}
+    .helpers.ts: regex:${0}
+    .d.ts: regex:build
+
+  apps/web/src:
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .gen.ts: regex:routeTree
+    .tsx: regex:main
+    .css: regex:index
+
+  apps/web/src/*:
+    .dir: regex:api|components|features|routes|shared
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .tsx: regex:not-allowed-here
+    .css: regex:not-allowed-here
+
+  apps/web/src/api/*:
+    .dir: kebab-case
+    .ts: regex:index
+    .*.ts: regex:not-allowed-here
+    .tsx: regex:not-allowed-here
+    .constants.ts: regex:${0}
+    .keys.ts: regex:${0}
+    .types.ts: regex:${0}
+    .interfaces.ts: regex:${0}
+    .enums.ts: regex:${0}
+    .queries.ts: regex:${0}
+    .mutations.ts: regex:${0}
+    .helpers.ts: regex:${0}
+
+  apps/web/src/shared/*:
+    .dir: kebab-case
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .tsx: regex:not-allowed-here
+    .constants.ts: regex:${0}
+    .types.ts: regex:${0}
+    .interfaces.ts: regex:${0}
+    .enums.ts: regex:${0}
+    .helpers.ts: regex:${0}
+    .d.ts: regex:router
+
+  apps/web/src/components/*:
+    .dir: regex:ui|layout
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .tsx: regex:not-allowed-here
+
+  apps/web/src/components/layout/*:
+    .dir: PascalCase
+    .ts: regex:index
+    .*.ts: regex:not-allowed-here
+    .tsx: regex:${0}
+    .interfaces.ts: regex:${0}
+    .types.ts: regex:${0}
+    .constants.ts: regex:${0}
+    .helpers.ts: regex:${0}
+
+  apps/web/src/features/*:
+    .dir: kebab-case
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .tsx: regex:not-allowed-here
+
+  apps/web/src/features/*/*:
+    .dir: regex:components|containers
+    .ts: regex:not-allowed-here
+    .*.ts: regex:not-allowed-here
+    .tsx: regex:not-allowed-here
+
+  apps/web/src/features/*/*/*:
+    .dir: PascalCase
+    .ts: regex:index
+    .*.ts: regex:not-allowed-here
+    .tsx: regex:${0}
+    .interfaces.ts: regex:${0}
+    .types.ts: regex:${0}
+    .enums.ts: regex:${0}
+    .constants.ts: regex:${0}
+    .helpers.ts: regex:${0}
+
+ignore:
+  - .git
+  - node_modules
+  - "**/node_modules"
+  - "**/.wrangler"
+  - apps/web/.tanstack
+  - apps/web/dist
+  - apps/web/src/components/ui
+  - apps/web/src/routes
+  - apps/api/migrations
+  - apps/api/worker-configuration.d.ts

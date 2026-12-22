@@ -1,0 +1,1 @@
+export const ERROR_MESSAGE_MAX_LENGTH = 200;

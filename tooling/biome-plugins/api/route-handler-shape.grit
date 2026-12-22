@@ -1,0 +1,20 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+pattern route_method() {
+  or {
+    `get`,
+    `post`,
+    `put`,
+    `patch`,
+    `delete`
+  }
+}
+
+or {
+  `$app.$method($path, $handler)` where { $method <: route_method() },
+  `$app.$method($path, $handler, $options)` where { $method <: route_method() }
+} where {
+  not $handler <: r"(?s)(?:async\s*)?\(\s*(?:\{.*?\}\s*,?\s*)?\)\s*=>.*",
+  register_diagnostic(span=$handler, message="A route handler is an inline arrow function that destructures its context: ({ query }) => useCase(repository, query). A function reference or a whole Context loses the Elysia types and the static analysis.")
+}

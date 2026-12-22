@@ -1,0 +1,269 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  "minimumVersion": "3.59.1",
+  "entry": [
+    "apps/web/index.html",
+    "apps/web/scripts/*.ts",
+    "apps/web/src/components/ui/*.tsx",
+    "apps/api/drizzle.config.ts",
+    "commitlint.config.ts"
+  ],
+  "ignorePatterns": ["apps/web/src/routeTree.gen.ts"],
+  "rules": {
+    "unused-files": "error",
+    "unused-exports": "error",
+    "unused-types": "error",
+    "unused-dependencies": "error",
+    "unused-dev-dependencies": "error",
+    "unused-optional-dependencies": "error",
+    "unused-enum-members": "error",
+    "unused-class-members": "error",
+    "unused-namespace-members": "error",
+    "unused-store-members": "error",
+    "unprovided-injects": "error",
+    "unrendered-components": "error",
+    "unused-component-props": "error",
+    "unused-component-emits": "error",
+    "unused-component-inputs": "error",
+    "unused-component-outputs": "error",
+    "unused-svelte-events": "error",
+    "unused-effect-layers": "error",
+    "unused-tagged-errors": "error",
+    "unproduced-catch-tags": "error",
+    "unused-server-actions": "error",
+    "unused-load-data-keys": "error",
+    "css-token-drift": "error",
+    "css-duplicate-block": "error",
+    "css-selector-complexity": "error",
+    "css-dead-surface": "error",
+    "css-broken-reference": "error",
+    "complexity-cyclomatic": "error",
+    "complexity-cognitive": "error",
+    "complexity-crap": "error",
+    "complexity-file-lines": "error",
+    "unresolved-imports": "error",
+    "unlisted-dependencies": "error",
+    "unlisted-binaries": "error",
+    "duplicate-exports": "error",
+    "duplicate-export-aliases": "error",
+    "type-only-dependencies": "error",
+    "test-only-dependencies": "error",
+    "dev-dependencies-in-production": "error",
+    "circular-dependencies": "error",
+    "re-export-cycle": "error",
+    "package-cycle": "error",
+    "boundary-violation": "error",
+    "stale-suppressions": "error",
+    "unused-catalog-entries": "error",
+    "empty-catalog-groups": "error",
+    "unresolved-catalog-references": "error",
+    "unused-dependency-overrides": "error",
+    "misconfigured-dependency-overrides": "error",
+    "policy-violation": "error",
+    "invalid-client-export": "error",
+    "mixed-client-server-barrel": "error",
+    "misplaced-directive": "error",
+    "route-collision": "error",
+    "dynamic-segment-name-conflict": "error",
+    "weakened-tests": "error",
+    "added-suppression": "error",
+    "test-only-branch": "error",
+    "introduced-clone-group": "error",
+    "private-type-leaks": "error",
+    "deprecated-exports-in-use": "error",
+    "unused-protected-class-members": "error",
+    "namespace-escapes": "error",
+    "test-only-exports": "error",
+    "low-signal-tests": "error",
+    "absent-component-props": "error",
+    "prop-drilling": "error",
+    "thin-wrapper": "error",
+    "duplicate-prop-shape": "error",
+    "require-suppression-reason": "error",
+    "security-client-server-leak": "error",
+    "security-sink": "error",
+    "diverged-clone-sibling": "error"
+  },
+  "duplicates": {
+    "enabled": true,
+    "mode": "exact",
+    "minTokens": 50,
+    "minLines": 5,
+    "minOccurrences": 2,
+    "threshold": 3,
+    "ignore": ["apps/web/src/components/ui/**"]
+  },
+  "health": {
+    "maxCyclomatic": 20,
+    "maxCognitive": 15,
+    "maxCrap": 0,
+    "ignore": ["apps/web/src/components/ui/**"]
+  },
+  "boundaries": {
+    "zones": [
+      {
+        "name": "api-entry",
+        "patterns": ["apps/api/src/worker.ts", "apps/api/src/app.ts", "apps/api/src/app.types.ts"]
+      },
+      {
+        "name": "library-module",
+        "patterns": ["apps/api/src/modules/library/library.module.ts"]
+      },
+      {
+        "name": "library-domain",
+        "patterns": ["apps/api/src/modules/library/domain/**"]
+      },
+      {
+        "name": "library-application",
+        "patterns": ["apps/api/src/modules/library/application/**"]
+      },
+      {
+        "name": "library-infrastructure",
+        "patterns": ["apps/api/src/modules/library/infrastructure/**"]
+      },
+      {
+        "name": "library-http",
+        "patterns": ["apps/api/src/modules/library/http/**"]
+      },
+      {
+        "name": "api-shared",
+        "patterns": ["apps/api/src/shared/**"]
+      },
+      {
+        "name": "api-tests",
+        "patterns": ["apps/api/tests/**"]
+      },
+      {
+        "name": "web-entry",
+        "patterns": ["apps/web/src/main.tsx", "apps/web/index.html", "apps/web/src/index.css"]
+      },
+      {
+        "name": "web-router",
+        "patterns": ["apps/web/src/shared/router/**"]
+      },
+      {
+        "name": "web-routes",
+        "patterns": ["apps/web/src/routes/**", "apps/web/src/routeTree.gen.ts"]
+      },
+      {
+        "name": "web-features",
+        "patterns": ["apps/web/src/features/**"]
+      },
+      {
+        "name": "web-api",
+        "patterns": ["apps/web/src/api/**"]
+      },
+      {
+        "name": "web-shared",
+        "patterns": ["apps/web/src/shared/**"]
+      },
+      {
+        "name": "web-ui",
+        "patterns": ["apps/web/src/components/ui/**"]
+      },
+      {
+        "name": "web-layout",
+        "patterns": ["apps/web/src/components/layout/**"]
+      },
+      {
+        "name": "web-tests",
+        "patterns": ["apps/web/tests/**"]
+      }
+    ],
+    "rules": [
+      {
+        "from": "api-entry",
+        "allow": ["library-module", "api-shared"]
+      },
+      {
+        "from": "library-module",
+        "allow": [
+          "library-domain",
+          "library-application",
+          "library-infrastructure",
+          "library-http",
+          "api-shared"
+        ]
+      },
+      {
+        "from": "library-domain",
+        "allow": []
+      },
+      {
+        "from": "library-application",
+        "allow": ["library-domain"]
+      },
+      {
+        "from": "library-infrastructure",
+        "allow": ["library-domain", "api-shared"]
+      },
+      {
+        "from": "library-http",
+        "allow": ["library-application", "library-domain", "api-shared"]
+      },
+      {
+        "from": "api-shared",
+        "allow": []
+      },
+      {
+        "from": "api-tests",
+        "allow": [
+          "api-entry",
+          "library-module",
+          "library-infrastructure",
+          "library-domain",
+          "library-http",
+          "library-application",
+          "api-shared"
+        ]
+      },
+      {
+        "from": "web-entry",
+        "allow": ["web-router", "web-shared"]
+      },
+      {
+        "from": "web-router",
+        "allow": ["web-routes", "web-shared"]
+      },
+      {
+        "from": "web-routes",
+        "allow": ["web-features", "web-shared"]
+      },
+      {
+        "from": "web-features",
+        "allow": ["web-api", "web-shared", "web-ui", "web-layout"]
+      },
+      {
+        "from": "web-api",
+        "allow": ["web-shared", "api-entry"]
+      },
+      {
+        "from": "web-shared",
+        "allow": []
+      },
+      {
+        "from": "web-ui",
+        "allow": []
+      },
+      {
+        "from": "web-layout",
+        "allow": ["web-ui"]
+      },
+      {
+        "from": "web-tests",
+        "allow": ["web-api", "web-shared", "web-features"]
+      }
+    ],
+    "coverage": {
+      "requireAllFiles": true,
+      "allowUnmatched": [
+        "scripts/**",
+        "tooling/**",
+        "commitlint.config.ts",
+        "apps/api/drizzle.config.ts",
+        "apps/web/scripts/**"
+      ]
+    }
+  },
+  "supportEntry": ["scripts/*.ts"]
+}
