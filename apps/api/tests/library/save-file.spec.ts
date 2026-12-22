@@ -19,7 +19,7 @@ describe("PUT /api/items/:slug/files/:name", () => {
   });
 
   test("stores a video that the chapter uses", async () => {
-    const { status } = await uploadFile("queues", "queues-ch1.mp4", "0123456789");
+    const { status } = await uploadFile("queues", "queues-ch1.mp4", "abcdefghij");
     const { response } = await readVideo();
 
     expect(status).toBe(204);
@@ -54,13 +54,14 @@ describe("GET /media/:name", () => {
   beforeEach(async () => {
     await resetLibrary();
     await uploadChapter();
-    await uploadFile("queues", "queues-ch1.mp4", "0123456789");
+    await uploadFile("queues", "queues-ch1.mp4", "abcdefghij");
   });
 
   test.each([
-    ["bytes=2-5", "bytes 2-5/10", "2345"],
-    ["bytes=7-", "bytes 7-9/10", "789"],
-    ["bytes=-3", "bytes 7-9/10", "789"],
+    ["bytes=2-5", "bytes 2-5/10", "cdef"],
+    ["bytes=0-", "bytes 0-9/10", "abcdefghij"],
+    ["bytes=7-", "bytes 7-9/10", "hij"],
+    ["bytes=-3", "bytes 7-9/10", "hij"],
   ])("serves the range %s", async (range, contentRange, text) => {
     const { response, data } = await readVideo({ range });
 
@@ -71,7 +72,7 @@ describe("GET /media/:name", () => {
   });
 
   test("does not fail for a range after the end of the video", async () => {
-    expect([200, 416]).toContain((await readVideo({ range: "bytes=50-60" })).status);
+    expect([206, 416]).toContain((await readVideo({ range: "bytes=50-60" })).status);
   });
 
   test("sends the full video when the reader checks an older version", async () => {

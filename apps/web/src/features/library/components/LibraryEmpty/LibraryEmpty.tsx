@@ -1,16 +1,41 @@
-import { LibraryIcon } from "lucide-react";
+import { LibraryIcon, SearchXIcon } from "lucide-react";
 
-import { Empty, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty.tsx";
+import { Button } from "@/components/ui/button.tsx";
+import {
+  Empty,
+  EmptyContent,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty.tsx";
+import type { ILibraryEmptyProps } from "@/features/library/components/LibraryEmpty/LibraryEmpty.interfaces.ts";
 
-export function LibraryEmpty() {
+export function LibraryEmpty({ isFiltered, onClear }: ILibraryEmptyProps) {
+  if (!isFiltered) {
+    return (
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <LibraryIcon />
+          </EmptyMedia>
+          <EmptyTitle>No materials</EmptyTitle>
+        </EmptyHeader>
+      </Empty>
+    );
+  }
   return (
     <Empty>
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <LibraryIcon />
+          <SearchXIcon />
         </EmptyMedia>
-        <EmptyTitle>No materials</EmptyTitle>
+        <EmptyTitle>No results</EmptyTitle>
       </EmptyHeader>
+      <EmptyContent>
+        <Button variant="outline" onClick={onClear}>
+          Clear filters
+        </Button>
+      </EmptyContent>
     </Empty>
   );
 }

@@ -29,3 +29,5 @@ export const CODE_POINT_MAX = 0x10_ff_ff;
 
 export const INLINE_SPACE_PATTERN = /[^\S\n]+/gu;
 export const LINE_BREAK_PATTERN = /\s*\n\s*/gu;
+
+export const VIDEO_SPACE_STYLE = "<style>video { aspect-ratio: auto 16 / 9; }</style>";

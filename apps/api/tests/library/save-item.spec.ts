@@ -43,6 +43,7 @@ describe("POST /api/items", () => {
     expect(html).toContain('<a href="/items/day-08-storage#keys" target="_top">');
     expect(html).toContain('<a href="https://example.com/docs" target="_blank" rel="noopener">');
     expect(html).toContain('<a href="#retries">');
+    expect(html).toContain("aspect-ratio: auto 16 / 9");
   });
 
   test("replaces the chapter with the same slug and keeps its labels", async () => {

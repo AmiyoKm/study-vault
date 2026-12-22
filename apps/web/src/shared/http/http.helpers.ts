@@ -46,3 +46,21 @@ export function isRetryable(error: unknown): boolean {
     error.status === EHttpStatus.TOO_MANY_REQUESTS
   );
 }
+
+export function isNotFound(error: unknown): boolean {
+  return error instanceof ApiError && error.status === EHttpStatus.NOT_FOUND;
+}
+
+export function isSessionExpired(error: unknown): boolean {
+  return error instanceof ApiError && error.status === EHttpStatus.UNAUTHORIZED;
+}
+
+export function addErrorPrefix(prefix: string, error: unknown): unknown {
+  if (!(error instanceof ApiError)) {
+    return error;
+  }
+  return new ApiError({
+    status: error.status,
+    value: { message: `${prefix}: ${error.message}` },
+  });
+}

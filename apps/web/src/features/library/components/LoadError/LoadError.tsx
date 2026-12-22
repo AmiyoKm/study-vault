@@ -2,13 +2,13 @@ import { CircleAlertIcon } from "lucide-react";
 
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/ui/alert.tsx";
 import { Button } from "@/components/ui/button.tsx";
-import type { ILibraryErrorProps } from "@/features/library/components/LibraryError/LibraryError.interfaces.ts";
+import type { ILoadErrorProps } from "@/features/library/components/LoadError/LoadError.interfaces.ts";
 
-export function LibraryError({ message, isRetrying, onRetry }: ILibraryErrorProps) {
+export function LoadError({ title, message, isRetrying, onRetry }: ILoadErrorProps) {
   return (
     <Alert variant="destructive">
       <CircleAlertIcon />
-      <AlertTitle>Could not load the library</AlertTitle>
+      <AlertTitle>{title}</AlertTitle>
       <AlertDescription>{message}</AlertDescription>
       <AlertAction>
         <Button variant="outline" size="sm" disabled={isRetrying} onClick={onRetry}>

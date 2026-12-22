@@ -18,9 +18,6 @@ function toPartialRange({ range, size }: R2ObjectBody): IVideoRange | null {
     return null;
   }
   const { offset = 0, length = size - offset } = range;
-  if (length === size) {
-    return null;
-  }
   return { offset, length };
 }
 
@@ -58,7 +55,7 @@ export const fileStorage: IFileStorage = {
       body: video.body,
       size: video.size,
       etag: video.httpEtag,
-      range: toPartialRange(video),
+      range: range && toPartialRange(video),
     };
   },
   removeChapter: (slug) => bindings.FILES.delete(chapterKey(slug)),

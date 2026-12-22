@@ -4,6 +4,7 @@ import {
   EXTERNAL_LINK_PATTERN,
   SKIPPED_SELECTOR,
   VIDEO_SOURCE_PATTERN,
+  VIDEO_SPACE_STYLE,
 } from "#api/modules/library/domain/chapter.constants";
 import { toPlainText } from "#api/modules/library/domain/chapter.helpers";
 import type { IChapterSection } from "#api/modules/library/domain/chapter.interfaces";
@@ -29,6 +30,11 @@ export const chapterParser: IChapterParser = {
     const videoNames = new Set<string>();
 
     const rewriter = new HTMLRewriter()
+      .on("head", {
+        element: (head) => {
+          head.append(VIDEO_SPACE_STYLE, { html: true });
+        },
+      })
       .on("body", {
         text: ({ text }) => {
           if (skippedDepth === 0) {

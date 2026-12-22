@@ -1,3 +1,5 @@
 import { createRootRoute } from "@tanstack/react-router";
 
-export const Route = createRootRoute();
+import { NotFoundContainer } from "@/features/library/containers/NotFoundContainer/index.ts";
+
+export const Route = createRootRoute({ notFoundComponent: NotFoundContainer });

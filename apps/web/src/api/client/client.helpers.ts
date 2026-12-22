@@ -11,3 +11,10 @@ export async function ensureOk<TData>(request: Promise<IEdenResult<TData>>): Pro
   }
   return data;
 }
+
+export async function ensureDone(request: Promise<IEdenResult<unknown>>): Promise<void> {
+  const { error } = await request;
+  if (error) {
+    throw new ApiError(error);
+  }
+}
