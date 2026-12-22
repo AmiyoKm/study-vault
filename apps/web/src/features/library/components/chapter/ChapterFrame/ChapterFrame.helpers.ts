@@ -1,8 +1,13 @@
 import {
   DARK_SCHEME_QUERY,
   DIAGRAM_SELECTOR,
+  INVERTED_LOOK,
+  NATIVE_LOOK,
   PROGRESS_STEP_SECONDS,
 } from "@/features/library/components/chapter/ChapterFrame/ChapterFrame.constants.ts";
+import type { IChapterLook } from "@/features/library/components/chapter/ChapterFrame/ChapterFrame.interfaces.ts";
+import { ETheme } from "@/shared/theme/theme.enums.ts";
+import { readTheme } from "@/shared/theme/theme.helpers.ts";
 import type { IVideoProgress, IVideoTarget } from "@/shared/video/video.interfaces.ts";
 
 function toFileName({ currentSrc }: HTMLVideoElement): string {
@@ -27,6 +32,21 @@ function trackVideo(video: HTMLVideoElement, onProgress: (progress: IVideoProgre
       save();
     }
   });
+}
+
+function findThemeRules(chapter: Document): CSSMediaRule[] {
+  return Array.from(chapter.styleSheets)
+    .filter(({ href }) => href === null)
+    .flatMap(({ cssRules }) => Array.from(cssRules))
+    .filter((rule): rule is CSSMediaRule => "media" in rule)
+    .filter(({ media }) => media.mediaText.includes(DARK_SCHEME_QUERY));
+}
+
+function toLook(isDark: boolean, theme: ETheme): IChapterLook {
+  if (theme === ETheme.SYSTEM || isDark === (theme === ETheme.DARK)) {
+    return NATIVE_LOOK;
+  }
+  return INVERTED_LOOK;
 }
 
 export function chapterUrl(slug: string, hash: string): string {
@@ -59,12 +79,32 @@ export function trackVideos(
   }
 }
 
-export function followTheme(chapter: Document | null): void {
+export function applyTheme(chapter: Document | null, theme: ETheme): void {
   const view = chapter?.defaultView;
-  if (!(view && chapter.querySelector(DIAGRAM_SELECTOR))) {
+  if (!view) {
     return;
   }
-  view
-    .matchMedia(DARK_SCHEME_QUERY)
-    .addEventListener("change", () => view.location.reload(), { once: true });
+  const { query, diagramFilter } = toLook(view.matchMedia(DARK_SCHEME_QUERY).matches, theme);
+  for (const { media } of findThemeRules(chapter)) {
+    media.mediaText = query;
+  }
+  for (const diagram of chapter.querySelectorAll<HTMLElement>(DIAGRAM_SELECTOR)) {
+    diagram.style.filter = diagramFilter;
+  }
+}
+
+export function followTheme(chapter: Document | null): void {
+  const view = chapter?.defaultView;
+  if (!view) {
+    return;
+  }
+  applyTheme(chapter, readTheme());
+  const hasDiagram = chapter.querySelector(DIAGRAM_SELECTOR) !== null;
+  view.matchMedia(DARK_SCHEME_QUERY).addEventListener("change", () => {
+    if (!hasDiagram) {
+      applyTheme(chapter, readTheme());
+      return;
+    }
+    view.location.reload();
+  });
 }

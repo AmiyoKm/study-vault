@@ -8,7 +8,7 @@ import {
 } from "@/features/chat/components/message/ChatMessage/ChatMessage.helpers.ts";
 import type { IChatMessageProps } from "@/features/chat/components/message/ChatMessage/ChatMessage.interfaces.ts";
 
-export function ChatMessage({ message, isActive }: IChatMessageProps) {
+export function ChatMessage({ message, sources, isActive }: IChatMessageProps) {
   if (message.role === "user") {
     return (
       <Message align="end">
@@ -27,7 +27,7 @@ export function ChatMessage({ message, isActive }: IChatMessageProps) {
           <Bubble key={id} variant="ghost">
             <BubbleContent>
               {activity && <ChatActivity {...activity} />}
-              {text && <ChatMarkdown text={text} isStreaming={isActive} />}
+              {text && <ChatMarkdown text={text} sources={sources} isStreaming={isActive} />}
             </BubbleContent>
           </Bubble>
         ))}

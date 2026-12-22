@@ -3,6 +3,7 @@ import { getToolName, isTextUIPart, isToolUIPart, type UIMessage } from "ai";
 import { CHAT_TOOLS } from "@/api/chat/chat.constants.ts";
 import { EActivityStates } from "@/features/chat/components/message/ChatActivity/ChatActivity.enums.ts";
 import type { IChatActivityProps } from "@/features/chat/components/message/ChatActivity/ChatActivity.interfaces.ts";
+import { LAST_SLASH_PATTERN } from "@/features/chat/components/message/ChatMessage/ChatMessage.constants.ts";
 import type { IMessageBlock } from "@/features/chat/components/message/ChatMessage/ChatMessage.interfaces.ts";
 import type { TMessagePart } from "@/features/chat/components/message/ChatMessage/ChatMessage.types.ts";
 
@@ -45,6 +46,30 @@ function toPartText(part: TMessagePart): string {
     return "";
   }
   return part.text;
+}
+
+function readWebUrls(part: TMessagePart): string[] {
+  if (!isToolUIPart(part) || part.state !== "output-available") {
+    return [];
+  }
+  return [part.input, part.output].flat().map((value) => readDetail(value, "url"));
+}
+
+export function toSourceKey(href: string): string {
+  const url = URL.parse(href);
+  if (!url) {
+    return href;
+  }
+  return `${url.host}${url.pathname.replace(LAST_SLASH_PATTERN, "")}${url.search}`;
+}
+
+export function readSources(messages: UIMessage[]): ReadonlySet<string> {
+  return new Set(
+    messages
+      .flatMap(({ parts }) => parts.flatMap(readWebUrls))
+      .filter(Boolean)
+      .map(toSourceKey),
+  );
 }
 
 export function readText({ parts }: UIMessage): string {

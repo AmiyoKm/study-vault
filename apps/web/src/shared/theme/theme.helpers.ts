@@ -9,12 +9,12 @@ function subscribe(onChange: () => void): () => void {
   return () => observer.disconnect();
 }
 
-function readTheme(): ETheme {
-  return toTheme(document.documentElement.getAttribute(THEME_ATTRIBUTE));
-}
-
 export function toTheme(value: unknown): ETheme {
   return Object.values(ETheme).find((theme) => theme === value) ?? ETheme.SYSTEM;
+}
+
+export function readTheme(): ETheme {
+  return toTheme(document.documentElement.getAttribute(THEME_ATTRIBUTE));
 }
 
 export function saveTheme(theme: ETheme): void {

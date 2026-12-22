@@ -5,14 +5,16 @@ import {
   MARKDOWN_CONTROLS,
   MARKDOWN_LINK_SAFETY,
 } from "@/features/chat/components/message/ChatMarkdown/ChatMarkdown.constants.ts";
+import { createLinkFilter } from "@/features/chat/components/message/ChatMarkdown/ChatMarkdown.helpers.ts";
 import type { IChatMarkdownProps } from "@/features/chat/components/message/ChatMarkdown/ChatMarkdown.interfaces.ts";
 
-export function ChatMarkdown({ text, isStreaming }: IChatMarkdownProps) {
+export function ChatMarkdown({ text, sources, isStreaming }: IChatMarkdownProps) {
   return (
     <Streamdown
       components={MARKDOWN_COMPONENTS}
       controls={MARKDOWN_CONTROLS}
       linkSafety={MARKDOWN_LINK_SAFETY}
+      urlTransform={createLinkFilter(sources)}
       isAnimating={isStreaming}
     >
       {text}

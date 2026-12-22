@@ -7,3 +7,8 @@ export interface IChapterFrameProps extends IVideoTarget {
   onLoad: (chapter: Document | null) => void;
   onVideoProgress: (progress: IVideoProgress) => void;
 }
+
+export interface IChapterLook {
+  query: string;
+  diagramFilter: string;
+}

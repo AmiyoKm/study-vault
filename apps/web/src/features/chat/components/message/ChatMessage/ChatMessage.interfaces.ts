@@ -4,6 +4,7 @@ import type { IChatActivityProps } from "@/features/chat/components/message/Chat
 
 export interface IChatMessageProps {
   message: UIMessage;
+  sources: ReadonlySet<string>;
   isActive: boolean;
 }
 
