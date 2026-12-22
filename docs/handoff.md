@@ -29,8 +29,8 @@ The app is a private online library for one user at `learn.amiyokumar.xyz`. It h
 | Google login method in Cloudflare  | Done, tested                                                                 |
 | Tavily key in `apps/api/.dev.vars` | Done                                                                         |
 | Access application, policy, token  | Not started                                                                  |
-| R2                                 | Blocked. The owner must add a payment method and select "Activate R2"        |
-| Zero Trust plan                    | Blocked. The owner must add a payment method and select "Zero Trust Free"    |
+| R2                                 | Active since 2026-12-22. The bucket `study-vault` exists                     |
+| Zero Trust plan                    | Active since 2026-12-22                                                      |
 | D1 `study-vault`                   | Done. The migrations are applied                                             |
 | Secrets, domain                    | Not started                                                                  |
 | GitHub repository                  | Done. `AmiyoKm/study-vault` is public, so never commit a secret or a chapter |
@@ -45,13 +45,15 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [x] Fixes from review and QA, rounds 1 to 3
 - [x] Second opinion on the fixes from a different model
 - [x] Design check, with its fixes
-- [ ] Production deploy
+- [ ] Production deploy (the Worker is live, the Access application is missing)
 - [ ] 11 chapters and 39 videos in production
 - [ ] Production checks: login, range requests, CPU time, Ask AI
 
 ## Deploy steps
 
-The owner does two steps in the dashboard first: activate R2 (`/r2/overview`) and select the Zero Trust Free plan (`/one/settings/account/plan`). Both cost $0 today, but Cloudflare asks for a card or PayPal. Cloudflare can charge that payment method for use above the free limits. Then do these steps in order:
+The owner activated R2 and Zero Trust Free on 2026-12-22. Steps 1, 2, 5, 6 and 7 are complete. The Worker is live at `learn.amiyokumar.xyz`, but it refuses every request because `ACCESS_AUD` is empty. Do step 3 next, then step 4. Then do steps 5 and 7 again, and continue with step 8.
+
+The service token has the name `study-vault-upload`. Its values are in `~/.config/study-vault/access-token.json` (mode 600). Never print them.
 
 1. Create the R2 bucket: `bunx wrangler r2 bucket create study-vault --location apac`.
 2. In the dashboard, open Access controls. Create one service token. Store it in a file with mode 600.
