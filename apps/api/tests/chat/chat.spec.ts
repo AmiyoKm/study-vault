@@ -127,14 +127,35 @@ test.each([
   expect(stream).not.toContain("private detail");
 });
 
-test("stops after five steps", async () => {
+test("asks for text and no tool in the fifth step", async () => {
   const step = toolReply("search_library", { query: "retries" });
-  const calls = scriptModel(step, step, step, step, step, textReply("Too late."));
+  const calls = scriptModel(step, step, step, step, textReply("The answer."), textReply("Late."));
 
   const { stream } = await ask({ slug: "queues" });
 
-  expect(calls).toHaveLength(5);
-  expect(stream).not.toContain("Too late.");
+  expect(calls.map(({ input }) => (input.tools ?? []).length)).toEqual([4, 4, 4, 4, 0]);
+  expect(JSON.stringify(calls[3]?.input.messages)).toContain("tool_calls");
+  expect(JSON.stringify(calls[4]?.input.messages)).not.toContain("tool_calls");
+  expect(modelText(calls, 4)).toContain("You have no tools now.");
+  expect(stream).toContain("The answer.");
+  expect(stream).not.toContain("Late.");
+});
+
+test("gives the model room for a full answer", async () => {
+  const calls = scriptModel(textReply("Yes."));
+
+  await ask({ slug: "queues" });
+
+  expect(calls[0]?.input["max_tokens"]).toBe(4096);
+});
+
+test("tells the model the date", async () => {
+  const calls = scriptModel(textReply("Yes."));
+  const [today] = new Date().toISOString().split("T");
+
+  await ask({ slug: "queues" });
+
+  expect(modelText(calls, 0)).toContain(`The learner asks at ${today}`);
 });
 
 test("shows the daily limit", async () => {

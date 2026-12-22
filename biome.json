@@ -997,8 +997,27 @@
               "level": "error",
               "options": {
                 "deniedGlobals": {
-                  "Date": "Show dates through src/shared/date/date.helpers.ts.",
+                  "Date": "Use src/shared/date/date.helpers.ts.",
                   "Bun": "src runs in a Worker or a browser, where the Bun global does not exist.",
+                  "process": "Read configuration from #api/shared/bindings/bindings.client.",
+                  "Buffer": "Use Uint8Array and Web Streams."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/apps/api/src/shared/date/date.helpers.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "Bun": "src runs in a Worker, where the Bun global does not exist.",
                   "process": "Read configuration from #api/shared/bindings/bindings.client.",
                   "Buffer": "Use Uint8Array and Web Streams."
                 }

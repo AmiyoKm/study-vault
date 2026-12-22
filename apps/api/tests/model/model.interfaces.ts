@@ -10,7 +10,11 @@ export interface IModelMessage {
 
 export interface IModelCall {
   model: string;
-  input: { messages: IModelMessage[]; tools: { function: { name: string } }[] };
+  input: {
+    messages: IModelMessage[];
+    tools?: { function: { name: string } }[];
+    [option: string]: unknown;
+  };
 }
 
 export interface IModelMockEnv {

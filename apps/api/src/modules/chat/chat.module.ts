@@ -10,6 +10,7 @@ import { chatRequest } from "#api/modules/chat/infrastructure/chat/chat.schema";
 import { chatLibrary } from "#api/modules/chat/infrastructure/library/library.client";
 import { createChatTools } from "#api/modules/chat/infrastructure/tool/tool.factory";
 import { tavilySearch } from "#api/modules/chat/infrastructure/web/web.client";
+import { readIsoTime } from "#api/shared/date/date.helpers";
 
 const tools = createChatTools(chatLibrary, tavilySearch);
 
@@ -27,7 +28,14 @@ export class ChatAgent extends AIChatAgent<Cloudflare.Env> {
     const createModel = createAI({ binding: this.env.AI });
     return await answerQuestion(
       { library: chatLibrary, model: createModel(model, { sessionAffinity: this.name }), tools },
-      { slug: this.name, anchor, selection, messages: this.messages, abortSignal },
+      {
+        slug: this.name,
+        anchor,
+        selection,
+        askedAt: readIsoTime(),
+        messages: this.messages,
+        abortSignal,
+      },
     );
   }
 }
