@@ -13,7 +13,6 @@ import { isKnownUrl } from "#api/modules/chat/domain/web/web.helpers";
 import type { IWebSearch } from "#api/modules/chat/domain/web/web.interfaces";
 import { readKnownTexts } from "#api/modules/chat/infrastructure/tool/tool.parser";
 import { searchInput, sectionInput } from "#api/modules/chat/infrastructure/tool/tool.schema";
-import { bindings } from "#api/shared/bindings/bindings.client";
 
 function toolInput<T extends TSchema>(schema: T) {
   return jsonSchema<Static<T>>(schema, {
@@ -26,8 +25,8 @@ function toolInput<T extends TSchema>(schema: T) {
   });
 }
 
-export function createChatTools(library: IChatLibrary, web: IWebSearch) {
-  const webFetch = webFetchTool({ binding: bindings.AI, pageChars: WEB_PAGE_CHARS });
+export function createChatTools(library: IChatLibrary, web: IWebSearch, binding: Ai) {
+  const webFetch = webFetchTool({ binding, pageChars: WEB_PAGE_CHARS });
   return {
     [ETools.SEARCH_LIBRARY]: tool({
       description:

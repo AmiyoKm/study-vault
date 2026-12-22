@@ -14,8 +14,6 @@ import { tavilySearch } from "#api/modules/chat/infrastructure/web/web.client";
 import { bindings } from "#api/shared/bindings/bindings.client";
 import { readIsoTime } from "#api/shared/date/date.helpers";
 
-const tools = createChatTools(chatLibrary, tavilySearch);
-
 export async function clearChat(slug: string): Promise<void> {
   const agent = await getAgentByName(bindings.ChatAgent, slug);
   await agent.destroy();
@@ -33,6 +31,7 @@ export class ChatAgent extends AIChatAgent<Cloudflare.Env> {
     }
     const { model, anchor, selection } = body;
     const createModel = createAI({ binding: this.env.AI });
+    const tools = createChatTools(chatLibrary, tavilySearch, this.env.AI);
     return await answerQuestion(
       { library: chatLibrary, model: createModel(model, { sessionAffinity: this.name }), tools },
       {
