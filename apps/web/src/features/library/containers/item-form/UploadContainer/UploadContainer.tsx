@@ -1,9 +1,8 @@
-import { useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import { useUploadItem } from "@/api/items/items.mutations.ts";
 import { useFacets } from "@/api/items/items.queries.ts";
-import { Field, FieldLabel } from "@/components/ui/field.tsx";
-import { Input } from "@/components/ui/input.tsx";
+import { FileField } from "@/components/form/FileField/index.ts";
 import { FormDialog } from "@/features/library/components/item-form/FormDialog/index.ts";
 import { ItemFields } from "@/features/library/components/item-form/ItemFields/index.ts";
 import { UploadProgress } from "@/features/library/components/item-form/UploadProgress/index.ts";
@@ -19,7 +18,6 @@ import type { IUploadContainerProps } from "@/features/library/containers/item-f
 import { apiErrorMessage } from "@/shared/http/http.helpers.ts";
 
 export function UploadContainer({ onClose }: IUploadContainerProps) {
-  const id = useId();
   const isSubmitting = useRef(false);
   const [fields, setFields] = useState(EMPTY_FIELDS);
   const [files, setFiles] = useState<File[]>([]);
@@ -28,8 +26,7 @@ export function UploadContainer({ onClose }: IUploadContainerProps) {
   const { data: facets } = useFacets();
   const { mutate, reset, isPending, error } = useUploadItem();
 
-  function handleFiles(list: FileList | null) {
-    const chosen = Array.from(list ?? []);
+  function handleFiles(chosen: File[]) {
     reset();
     setFiles(chosen);
     setProblem(findUploadProblem(chosen));
@@ -69,17 +66,13 @@ export function UploadContainer({ onClose }: IUploadContainerProps) {
       onSubmit={handleSubmit}
       onClose={onClose}
     >
-      <Field>
-        <FieldLabel htmlFor={id}>Files</FieldLabel>
-        <Input
-          id={id}
-          type="file"
-          multiple={true}
-          required={true}
-          accept={UPLOAD_TYPES}
-          onChange={({ target }) => handleFiles(target.files)}
-        />
-      </Field>
+      <FileField
+        label="Files"
+        placeholder="Choose files"
+        accept={UPLOAD_TYPES}
+        files={files}
+        onChange={handleFiles}
+      />
       <ItemFields
         value={fields}
         topicOptions={facets?.topics ?? []}

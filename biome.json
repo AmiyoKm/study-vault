@@ -424,6 +424,10 @@
       ]
     },
     {
+      "path": "./tooling/biome-plugins/react/no-native-file-input.grit",
+      "includes": ["**/apps/web/src/**/*.tsx", "!**/components/form/FileField/**"]
+    },
+    {
       "path": "./tooling/biome-plugins/react/no-native-select.grit",
       "includes": ["**/apps/web/src/**/*.tsx"]
     },
