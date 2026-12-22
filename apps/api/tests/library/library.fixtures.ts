@@ -18,6 +18,7 @@ export async function resetLibrary(): Promise<void> {
   const { data } = await client.api.items.get({ query: { page: 1, pageSize: 100 } });
   const slugs = data?.items.map((item) => item.slug) ?? [];
   await Promise.all(slugs.map((slug) => client.api.items({ slug }).delete()));
+  await testDatabase.prepare("delete from topics").run();
 }
 
 export async function insertItems(count: number): Promise<void> {

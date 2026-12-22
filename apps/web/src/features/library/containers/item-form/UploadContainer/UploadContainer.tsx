@@ -43,6 +43,10 @@ export function UploadContainer({ onClose }: IUploadContainerProps) {
     if (problem || !html) {
       return;
     }
+    if (!fields.topic.trim()) {
+      setProblem("Choose or add a topic.");
+      return;
+    }
     isSubmitting.current = true;
     mutate(
       { html, media, fields, onFileStart: setFileNumber },
@@ -76,7 +80,17 @@ export function UploadContainer({ onClose }: IUploadContainerProps) {
           onChange={({ target }) => handleFiles(target.files)}
         />
       </Field>
-      <ItemFields value={fields} labelOptions={facets?.labels ?? []} onChange={setFields} />
+      <ItemFields
+        value={fields}
+        topicOptions={facets?.topics ?? []}
+        labelOptions={facets?.labels ?? []}
+        onChange={(next) => {
+          if (next.topic.trim() && problem === "Choose or add a topic.") {
+            setProblem(null);
+          }
+          setFields(next);
+        }}
+      />
       {isPending && <UploadProgress fileNumber={fileNumber} fileCount={files.length} />}
     </FormDialog>
   );

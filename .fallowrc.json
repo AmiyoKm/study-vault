@@ -180,7 +180,11 @@
       },
       {
         "name": "web-layout",
-        "patterns": ["apps/web/src/components/layout/**", "apps/web/src/components/feedback/**"]
+        "patterns": [
+          "apps/web/src/components/layout/**",
+          "apps/web/src/components/feedback/**",
+          "apps/web/src/components/form/**"
+        ]
       },
       {
         "name": "web-topic",
@@ -293,7 +297,7 @@
       },
       {
         "from": "web-tests",
-        "allow": ["web-api", "web-shared", "web-features", "web-topic"]
+        "allow": ["web-api", "web-shared", "web-features", "web-topic", "web-layout"]
       }
     ],
     "coverage": {

@@ -4,14 +4,14 @@ Read `docs/handoff.md` for the current state and `docs/plan.md` for the product 
 
 ## Commands
 
-| Command                 | Use                                                       |
-| ----------------------- | --------------------------------------------------------- |
-| `bun install`           | Install dependencies and the Git hooks                    |
-| `bun run dev`           | Start the API on port 8787 and the web app on port 4173   |
-| `bun run check`         | Run every lint, type check, test and the web build        |
-| `bun run format`        | Fix the format and the safe lint errors                   |
-| `bun run deploy`        | Build the web app, migrate D1 and deploy the Worker       |
-| `bun test ./tests/<x>`  | Run one test folder, from `apps/api` or `apps/web`        |
+| Command                | Use                                                     |
+| ---------------------- | ------------------------------------------------------- |
+| `bun install`          | Install dependencies and the Git hooks                  |
+| `bun run dev`          | Start the API on port 8787 and the web app on port 4173 |
+| `bun run check`        | Run every lint, type check, test and the web build      |
+| `bun run format`       | Fix the format and the safe lint errors                 |
+| `bun run deploy`       | Build the web app, migrate D1 and deploy the Worker     |
+| `bun test ./tests/<x>` | Run one test folder, from `apps/api` or `apps/web`      |
 
 Use Bun for packages, scripts, tests and the web bundle. Do not add pnpm, npm, Vite, Vitest or Hono.
 
@@ -45,15 +45,15 @@ apps/web/src/api/<domain>/     queries, mutations and keys
 
 A tool enforces each rule. Do not turn off a rule or add an ignore comment. If a review finds a new kind of fault, add a lint rule for it and prove the rule with a wrong example.
 
-| Tool                        | What it enforces                                                                      |
-| --------------------------- | ------------------------------------------------------------------------------------- |
-| `biome.json`                | Style, types, complexity, accessibility, banned globals and imports                    |
-| `tooling/biome-plugins`     | Elysia route shape, bounded input, no raw fetch, design tokens, shadcn controls        |
-| `.ls-lint.yml`              | File names and folders                                                                |
-| `scripts/lint-slices.ts`    | Slice groups, group size and vague folder names                                       |
-| `scripts/lint-comments.ts`  | No comments, except `TODO` and tool directives                                        |
-| `.fallowrc.json`            | Import boundaries between slices and layers, dead code and duplicates                 |
-| `lefthook.yml`              | Lint before a commit, `bun run check` before a push, commit message format            |
+| Tool                       | What it enforces                                                                |
+| -------------------------- | ------------------------------------------------------------------------------- |
+| `biome.json`               | Style, types, complexity, accessibility, banned globals and imports             |
+| `tooling/biome-plugins`    | Elysia route shape, bounded input, no raw fetch, design tokens, shadcn controls |
+| `.ls-lint.yml`             | File names and folders                                                          |
+| `scripts/lint-slices.ts`   | Slice groups, group size and vague folder names                                 |
+| `scripts/lint-comments.ts` | No comments, except `TODO` and tool directives                                  |
+| `.fallowrc.json`           | Import boundaries between slices and layers, dead code and duplicates           |
+| `lefthook.yml`             | Lint before a commit, `bun run check` before a push, commit message format      |
 
 Commit messages use the scopes `api`, `web`, `deps`, `repo` and `tooling`. The subject is in lower case.
 

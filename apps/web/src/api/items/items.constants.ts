@@ -1,9 +1,20 @@
+import {
+  CHAPTER_SIZE_MAX as API_CHAPTER_SIZE_MAX,
+  ITEM_LABELS_MAX as API_ITEM_LABELS_MAX,
+  ITEM_SLUG_MAX as API_ITEM_SLUG_MAX,
+  MEDIA_SIZE_MAX as API_MEDIA_SIZE_MAX,
+  VTT_SIZE_MAX as API_VTT_SIZE_MAX,
+  ITEM_LABEL_MAX,
+  ITEM_TITLE_MAX,
+  MEDIA_NAME_PATTERN as MEDIA_NAME_SOURCE,
+} from "@study-vault/api/library/items";
+
 export const ITEM_PAGE_SIZE = 50;
-export const ITEM_TEXT_MAX_LENGTH = 200;
-export const ITEM_SLUG_MAX = 200;
-export const ITEM_LABELS_MAX = 10;
-export const LABEL_MAX_LENGTH = 40;
-export const CHAPTER_SIZE_MAX = 1_048_576;
-export const VTT_SIZE_MAX = 1_000_000;
-export const MEDIA_SIZE_MAX = 104_857_600;
-export const MEDIA_NAME_PATTERN = /^[A-Za-z0-9][\w.-]*\.(?:mp4|vtt)$/u;
+export const ITEM_TEXT_MAX_LENGTH = ITEM_TITLE_MAX;
+export const ITEM_SLUG_MAX = API_ITEM_SLUG_MAX;
+export const ITEM_LABELS_MAX = API_ITEM_LABELS_MAX;
+export const LABEL_MAX_LENGTH = ITEM_LABEL_MAX;
+export const CHAPTER_SIZE_MAX = API_CHAPTER_SIZE_MAX;
+export const VTT_SIZE_MAX = API_VTT_SIZE_MAX;
+export const MEDIA_SIZE_MAX = API_MEDIA_SIZE_MAX;
+export const MEDIA_NAME_PATTERN = new RegExp(MEDIA_NAME_SOURCE, "u");

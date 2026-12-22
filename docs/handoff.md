@@ -20,17 +20,17 @@ A private online library for one user at `learn.amiyokumar.xyz`. It holds HTML c
 
 ## External setup
 
-| Item                               | State                                                                                    |
-| ---------------------------------- | ---------------------------------------------------------------------------------------- |
-| Cloudflare login (`wrangler`)      | Done                                                                                     |
-| Zero Trust team domain             | `amiyo.cloudflareaccess.com`                                                             |
-| Google Cloud project               | `study-vault-361470`, no billing account                                                 |
-| Google OAuth client                | Done. The consent screen is in "Testing" with the owner as the one test user             |
-| Google login method in Cloudflare  | Done, tested                                                                             |
-| Tavily key in `apps/api/.dev.vars` | Done                                                                                     |
-| Access application, policy, token  | Not started                                                                              |
-| D1, R2, secrets, domain            | Not started                                                                              |
-| GitHub repository                  | Not created. The owner must confirm a private repository                                 |
+| Item                               | State                                                                        |
+| ---------------------------------- | ---------------------------------------------------------------------------- |
+| Cloudflare login (`wrangler`)      | Done                                                                         |
+| Zero Trust team domain             | `amiyo.cloudflareaccess.com`                                                 |
+| Google Cloud project               | `study-vault-361470`, no billing account                                     |
+| Google OAuth client                | Done. The consent screen is in "Testing" with the owner as the one test user |
+| Google login method in Cloudflare  | Done, tested                                                                 |
+| Tavily key in `apps/api/.dev.vars` | Done                                                                         |
+| Access application, policy, token  | Not started                                                                  |
+| D1, R2, secrets, domain            | Not started                                                                  |
+| GitHub repository                  | Not created. The owner must confirm a private repository                     |
 
 Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 

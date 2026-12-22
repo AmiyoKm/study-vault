@@ -10,11 +10,16 @@ import { apiErrorMessage } from "@/shared/http/http.helpers.ts";
 export function EditContainer({ slug, fields: savedFields, onClose }: IEditContainerProps) {
   const isSubmitting = useRef(false);
   const [fields, setFields] = useState(savedFields);
+  const [problem, setProblem] = useState<string | null>(null);
   const { data: facets } = useFacets();
   const { mutate, isPending, error } = useUpdateItem();
 
   function handleSubmit() {
     if (isPending || isSubmitting.current) {
+      return;
+    }
+    if (!fields.topic.trim()) {
+      setProblem("Choose or add a topic.");
       return;
     }
     isSubmitting.current = true;
@@ -33,13 +38,23 @@ export function EditContainer({ slug, fields: savedFields, onClose }: IEditConta
     <FormDialog
       title="Edit"
       submitLabel="Save"
-      error={error && apiErrorMessage(error)}
+      error={problem ?? (error && apiErrorMessage(error))}
       isDirty={fields !== savedFields}
       isBusy={isPending}
       onSubmit={handleSubmit}
       onClose={onClose}
     >
-      <ItemFields value={fields} labelOptions={facets?.labels ?? []} onChange={setFields} />
+      <ItemFields
+        value={fields}
+        topicOptions={facets?.topics ?? []}
+        labelOptions={facets?.labels ?? []}
+        onChange={(next) => {
+          if (next.topic.trim() && problem) {
+            setProblem(null);
+          }
+          setFields(next);
+        }}
+      />
     </FormDialog>
   );
 }
