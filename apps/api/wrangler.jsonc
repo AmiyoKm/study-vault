@@ -24,7 +24,7 @@
     {
       "binding": "DB",
       "database_name": "study-vault",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "ec2a92b5-19ab-44c6-ba43-7fb18ca4c846",
       "migrations_dir": "migrations"
     }
   ],

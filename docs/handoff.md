@@ -29,8 +29,10 @@ A private online library for one user at `learn.amiyokumar.xyz`. It holds HTML c
 | Google login method in Cloudflare  | Done, tested                                                                 |
 | Tavily key in `apps/api/.dev.vars` | Done                                                                         |
 | Access application, policy, token  | Not started                                                                  |
-| R2                                 | Blocked. The owner must activate R2 in the Cloudflare dashboard (code 10042) |
-| D1, secrets, domain                | Not started                                                                  |
+| R2                                 | Blocked. The owner must select "Activate R2" in the Cloudflare dashboard |
+| Zero Trust plan                    | Blocked. The owner must select "Zero Trust Free" in the dashboard |
+| D1 `study-vault`                   | Done. The migrations are applied |
+| Secrets, domain                    | Not started |
 | GitHub repository                  | Not created. The owner must confirm a private repository                     |
 
 Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
@@ -45,3 +47,17 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [ ] Production deploy
 - [ ] 11 chapters and 39 videos in production
 - [ ] Production checks: login, range requests, CPU time, Ask AI
+
+## Deploy steps
+
+Two dashboard steps are subscriptions, so the owner does them: activate R2 (`/r2/overview`) and select the Zero Trust Free plan (`/one/settings/account/plan`). Then do these steps in order:
+
+1. Create the R2 bucket: `bunx wrangler r2 bucket create study-vault --location apac`.
+2. In the dashboard, open Access controls. Create one service token. Store it in a file with mode 600.
+3. Create a self-hosted application for `learn.amiyokumar.xyz`. Add an Allow policy for the email of the owner and a separate Service Auth policy for the token. Allow only the Google login method. Set the cookie to HTTP Only and SameSite Lax.
+4. Copy the AUD tag of the application to `ACCESS_AUD` in `apps/api/wrangler.jsonc`.
+5. Run `bun run deploy`.
+6. Set the Tavily secret from `apps/api/.dev.vars` with `wrangler secret put`.
+7. Request each route with no login. Each request must fail.
+8. Upload the 11 chapters and 39 videos with the service token.
+9. Check video seek, a range past the end of the file (status 416), the CPU time of the largest chapter, and Ask AI.
