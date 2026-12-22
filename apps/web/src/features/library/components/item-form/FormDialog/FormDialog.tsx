@@ -25,7 +25,7 @@ export function FormDialog({
   children,
 }: IFormDialogProps) {
   const [isConfirming, setIsConfirming] = useState(false);
-  const { isLeaving, settle } = useLeaveGuard(isDirty || isBusy);
+  const { isLeaving, settle } = useLeaveGuard({ isDirty, isBusy });
 
   function handleClose() {
     if (isBusy) {

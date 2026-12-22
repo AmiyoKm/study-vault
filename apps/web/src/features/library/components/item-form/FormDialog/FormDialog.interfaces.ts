@@ -11,6 +11,11 @@ export interface IFormDialogProps {
   children: ReactNode;
 }
 
+export interface ILeaveGuardOptions {
+  isDirty: boolean;
+  isBusy: boolean;
+}
+
 export interface ILeaveGuard {
   isLeaving: boolean;
   settle: (isBlocked: boolean) => void;

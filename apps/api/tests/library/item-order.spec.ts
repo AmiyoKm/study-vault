@@ -1,4 +1,4 @@
-import { describe, expect, mock, test } from "bun:test";
+import { describe, expect, mock, spyOn, test } from "bun:test";
 
 import { deleteItem } from "#api/modules/library/application/item/delete-item.use-case";
 import { saveItem } from "#api/modules/library/application/item/save-item.use-case";
@@ -35,6 +35,27 @@ describe("saveItem", () => {
 
     await expect(save).rejects.toThrow("offline");
     expect(removeVideos).not.toHaveBeenCalled();
+  });
+
+  test("returns the saved item when an old video is not removed", async () => {
+    const logged = spyOn(console, "error").mockImplementation(() => undefined);
+
+    const item = await saveItem(
+      {
+        items: { findBySlug: () => Promise.resolve(ITEM), save: () => Promise.resolve() },
+        videos: {
+          findNames: () => Promise.resolve(["queues-ch1.mp4"]),
+          isUsedElsewhere: () => Promise.resolve(false),
+        },
+        files: { putChapter: () => Promise.resolve(), removeVideos: fail },
+        parser: { parse: () => Promise.resolve({ html: "<p>Text</p>", sections: [], videos: [] }) },
+      },
+      { html: new File(["<p>Text</p>"], "queues.html"), title: "Queues", topic: "Queues" },
+    );
+
+    expect(item).toEqual(ITEM);
+    expect(logged).toHaveBeenCalledTimes(1);
+    logged.mockRestore();
   });
 });
 

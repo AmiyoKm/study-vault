@@ -1,7 +1,20 @@
 import { errors, jwtVerify } from "jose";
 
-import { ACCESS_TOKEN_ALGORITHMS, ACCESS_TOKEN_HEADER } from "#api/shared/access/access.constants";
+import {
+  ACCESS_KEY_ERROR_CODES,
+  ACCESS_TOKEN_ALGORITHMS,
+  ACCESS_TOKEN_HEADER,
+} from "#api/shared/access/access.constants";
 import type { IAccessConfig } from "#api/shared/access/access.interfaces";
+
+function isTokenError(error: unknown): boolean {
+  return error instanceof errors.JOSEError && !ACCESS_KEY_ERROR_CODES.includes(error.code);
+}
+
+export function isFromOtherSite({ url, headers }: Request): boolean {
+  const origin = headers.get("Origin");
+  return origin !== null && origin !== new URL(url).origin;
+}
 
 export async function hasValidAccessToken(
   request: Request,
@@ -20,7 +33,7 @@ export async function hasValidAccessToken(
     });
     return true;
   } catch (error) {
-    if (error instanceof errors.JOSEError) {
+    if (isTokenError(error)) {
       return false;
     }
     throw error;

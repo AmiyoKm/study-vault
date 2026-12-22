@@ -2,7 +2,7 @@ pre-commit:
   parallel: true
   commands:
     biome:
-      glob: "*.{js,jsx,ts,tsx,json,jsonc,css,html,grit}"
+      glob: "*.{js,jsx,ts,tsx,json,jsonc,css,html,grit,md}"
       run: bunx --no-install biome check --write --error-on-warnings --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
       stage_fixed: true
     ls-lint:

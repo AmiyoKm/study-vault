@@ -2,8 +2,10 @@ engine biome(1.0)
 language js(typescript, jsx)
 
 or {
-  `decodeURIComponent($...)`,
-  `globalThis.decodeURIComponent($...)`
-} as $call where {
-  register_diagnostic(span=$call, message="decodeURIComponent throws on a malformed escape such as '%'. Use the safe decode helper of this app.")
+  `decodeURIComponent`,
+  `decodeURI`,
+  `$_.decodeURIComponent`,
+  `$_.decodeURI`
+} as $decode where {
+  register_diagnostic(span=$decode, message="decodeURIComponent and decodeURI throw on a malformed escape such as '%'. Use the safe decode helper of this app.")
 }

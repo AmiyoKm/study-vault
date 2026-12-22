@@ -37,6 +37,11 @@ export async function saveItem(
     sections: chapter.sections,
     videos: chapter.videos,
   });
-  await files.removeVideos(previousNames.filter((name) => !videoNames.includes(name)));
+  const unusedNames = previousNames.filter((name) => !videoNames.includes(name));
+  try {
+    await files.removeVideos(unusedNames);
+  } catch (error) {
+    console.error("Cannot remove the videos", unusedNames, error);
+  }
   return getItem({ items }, slug);
 }

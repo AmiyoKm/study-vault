@@ -1,9 +1,12 @@
 import { useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import type { ILeaveGuard } from "@/features/library/components/item-form/FormDialog/FormDialog.interfaces.ts";
+import type {
+  ILeaveGuard,
+  ILeaveGuardOptions,
+} from "@/features/library/components/item-form/FormDialog/FormDialog.interfaces.ts";
 
-export function useLeaveGuard(shouldBlock: boolean): ILeaveGuard {
+export function useLeaveGuard({ isDirty, isBusy }: ILeaveGuardOptions): ILeaveGuard {
   const { history } = useRouter();
   const pendingNavigation = useRef<((isBlocked: boolean) => void) | null>(null);
   const [isLeaving, setIsLeaving] = useState(false);
@@ -15,7 +18,10 @@ export function useLeaveGuard(shouldBlock: boolean): ILeaveGuard {
   }, []);
 
   useEffect(() => {
-    if (!shouldBlock) {
+    if (isBusy) {
+      return history.block({ enableBeforeUnload: true, blockerFn: () => true });
+    }
+    if (!isDirty) {
       return undefined;
     }
     return history.block({
@@ -27,7 +33,7 @@ export function useLeaveGuard(shouldBlock: boolean): ILeaveGuard {
           setIsLeaving(true);
         }),
     });
-  }, [history, shouldBlock]);
+  }, [history, isDirty, isBusy]);
 
   useEffect(() => () => settle(false), [settle]);
 

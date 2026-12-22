@@ -29,10 +29,10 @@ A private online library for one user at `learn.amiyokumar.xyz`. It holds HTML c
 | Google login method in Cloudflare  | Done, tested                                                                 |
 | Tavily key in `apps/api/.dev.vars` | Done                                                                         |
 | Access application, policy, token  | Not started                                                                  |
-| R2                                 | Blocked. The owner must select "Activate R2" in the Cloudflare dashboard |
-| Zero Trust plan                    | Blocked. The owner must select "Zero Trust Free" in the dashboard |
-| D1 `study-vault`                   | Done. The migrations are applied |
-| Secrets, domain                    | Not started |
+| R2                                 | Blocked. The owner must select "Activate R2" in the Cloudflare dashboard     |
+| Zero Trust plan                    | Blocked. The owner must select "Zero Trust Free" in the dashboard            |
+| D1 `study-vault`                   | Done. The migrations are applied                                             |
+| Secrets, domain                    | Not started                                                                  |
 | GitHub repository                  | Not created. The owner must confirm a private repository                     |
 
 Browser setup uses `ardia browse ... --profile Service`. Never print a secret.

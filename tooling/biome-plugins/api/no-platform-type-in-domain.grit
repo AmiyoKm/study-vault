@@ -2,6 +2,6 @@ engine biome(1.0)
 language js(typescript, jsx)
 
 TsReferenceType(name=$name) as $type where {
-  $name <: r"^(?:R2|D1|DurableObject|Ai)[A-Z0-9a-z]*$",
+  $name <: r"^(?:(?:R2|D1|DurableObject|KVNamespace|Queue|Vectorize)[A-Za-z0-9]*|Ai|Fetcher|Cloudflare\.Env)$",
   register_diagnostic(span=$type, message="The domain and application layers must not know Cloudflare. Put this type in the infrastructure layer.")
 }
