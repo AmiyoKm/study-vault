@@ -1,6 +1,6 @@
 # Handoff
 
-Read this file first in a new session. Then read `CLAUDE.md` (rules) and `docs/plan.md` (product and steps). Update this file after each finished item.
+Read this file first in a new session. Then read `AGENTS.md` (rules) and `docs/plan.md` (product and design). Update this file after each finished item.
 
 ## Goal
 
@@ -8,32 +8,38 @@ A private online library for one user at `learn.amiyokumar.xyz`. It holds HTML c
 
 ## Decisions that must not change without the owner
 
-- Bun is the package manager, workspace tool, runtime, test runner and web bundler. Do not use pnpm, npm, Vite or Vitest.
-- The API is ElysiaJS with `CloudflareAdapter` on Cloudflare Workers. The web gets its types from the API through Eden. Hono and a separate contracts package are not used.
-- The API uses vertical slices with DDD layers: `domain`, `application`, `infrastructure`, `http`.
-- Biome, Grit plugins, ls-lint, the comment linter, fallow and TypeScript enforce every rule. Do not turn off a rule.
-- The theme is the community shadcn preset `vercel` from tweakcn (`https://tweakcn.com/r/themes/vercel.json`), with Geist fonts and lucide icons.
-- Cloudflare Access protects every route. The Worker also verifies the Access token. It refuses all requests when the Access settings are empty.
-- Page copy is minimal. No hero, taglines or helper text.
-- Do not commit, push, create the GitHub repo or deploy until the owner asks.
+- Bun is the package manager, workspace tool, runtime, test runner and web bundler.
+- The API is ElysiaJS with `CloudflareAdapter`. The web app gets its types through Eden.
+- The code uses vertical slices with DDD layers and one group folder for each subject.
+- Lint tools enforce every rule. Do not turn off a rule.
+- The theme is the community shadcn preset `cosmic-night` from tweakcn (`https://tweakcn.com/r/themes/cosmic-night.json`).
+- Items have no study day.
+- Cloudflare Access protects every route. The Worker also verifies the Access token.
+- Page copy is minimal.
+- The app stays on the Workers Free plan. Do not enable billing.
 
 ## External setup
 
-| Item                                      | State                                       |
-| ----------------------------------------- | ------------------------------------------- |
-| Cloudflare login (`wrangler`)             | Done                                        |
-| Zero Trust team domain                    | `amiyo.cloudflareaccess.com`                |
-| Google Cloud project                      | `study-vault-361470`, no billing account    |
-| Google consent screen and OAuth client    | In progress                                 |
-| Google login method in Cloudflare         | Not started                                 |
-| Access application, policy, service token | Not started, needed before the first deploy |
-| Tavily key in `apps/api/.dev.vars`        | Not started, needed only for Ask AI         |
+| Item                               | State                                                                                    |
+| ---------------------------------- | ---------------------------------------------------------------------------------------- |
+| Cloudflare login (`wrangler`)      | Done                                                                                     |
+| Zero Trust team domain             | `amiyo.cloudflareaccess.com`                                                             |
+| Google Cloud project               | `study-vault-361470`, no billing account                                                 |
+| Google OAuth client                | Done. The consent screen is in "Testing" with the owner as the one test user             |
+| Google login method in Cloudflare  | Done, tested                                                                             |
+| Tavily key in `apps/api/.dev.vars` | Done                                                                                     |
+| Access application, policy, token  | Not started                                                                              |
+| D1, R2, secrets, domain            | Not started                                                                              |
+| GitHub repository                  | Not created. The owner must confirm a private repository                                 |
 
 Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 
 ## Work state
 
-- [ ] Workspace moved from pnpm to Bun
-- [ ] Lint configuration written and proven with deliberate violations
-- [ ] Step 1 API, web, migration and tests
-- [ ] Light, dark, phone and desktop screenshots checked
+- [x] Workspace, lint rules and Git hooks
+- [x] Upload, library, search, videos, dashboard, topics and Ask AI
+- [x] Code review and local QA, round 1
+- [ ] Fixes from round 1, second review and QA of the fixes
+- [ ] Production deploy
+- [ ] 11 chapters and 39 videos in production
+- [ ] Production checks: login, range requests, CPU time, Ask AI
