@@ -33,7 +33,7 @@ The app is a private online library for one user at `learn.amiyokumar.xyz`. It h
 | Zero Trust plan                    | Blocked. The owner must add a payment method and select "Zero Trust Free"    |
 | D1 `study-vault`                   | Done. The migrations are applied                                             |
 | Secrets, domain                    | Not started                                                                  |
-| GitHub repository                  | Not created. The owner must confirm a private repository                     |
+| GitHub repository                  | Done. `AmiyoKm/study-vault` is public, so never commit a secret or a chapter |
 
 Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 
