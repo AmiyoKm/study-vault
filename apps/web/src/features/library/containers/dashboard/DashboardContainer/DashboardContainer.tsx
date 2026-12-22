@@ -1,0 +1,44 @@
+import { useDashboard } from "@/api/dashboard/dashboard.queries.ts";
+import { QueryState } from "@/components/feedback/QueryState/index.ts";
+import { AppPage } from "@/components/layout/AppPage/index.ts";
+import { ContinueSection } from "@/features/library/components/dashboard/ContinueSection/index.ts";
+import { ItemSection } from "@/features/library/components/dashboard/ItemSection/index.ts";
+import { NextSection } from "@/features/library/components/dashboard/NextSection/index.ts";
+import { TopicSection } from "@/features/library/components/dashboard/TopicSection/index.ts";
+import { ListEmpty } from "@/features/library/components/list/ListEmpty/index.ts";
+import {
+  findNewItems,
+  toAddedNote,
+  toOpenedNote,
+} from "@/features/library/containers/dashboard/DashboardContainer/DashboardContainer.helpers.ts";
+
+export function DashboardContainer() {
+  const query = useDashboard();
+  return (
+    <AppPage title="Dashboard">
+      <QueryState query={query} errorTitle="Could not load the dashboard">
+        {(dashboard) => {
+          const [lastItem, ...recentItems] = dashboard.recentItems;
+          if (dashboard.topics.length === 0) {
+            return <ListEmpty title="No materials" />;
+          }
+          return (
+            <>
+              <ContinueSection lastItem={lastItem} startedVideos={dashboard.startedVideos} />
+              <NextSection nextItems={dashboard.nextItems} reviewItems={dashboard.reviewItems} />
+              <TopicSection {...dashboard} />
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <ItemSection title="Recently opened" items={recentItems} toNote={toOpenedNote} />
+                <ItemSection
+                  title="Recently added"
+                  items={findNewItems(dashboard)}
+                  toNote={toAddedNote}
+                />
+              </div>
+            </>
+          );
+        }}
+      </QueryState>
+    </AppPage>
+  );
+}

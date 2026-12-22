@@ -281,7 +281,7 @@
       },
       {
         "from": "web-layout",
-        "allow": ["web-ui"]
+        "allow": ["web-ui", "web-shared"]
       },
       {
         "from": "web-tests",

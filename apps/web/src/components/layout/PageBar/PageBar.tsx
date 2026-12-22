@@ -1,14 +1,17 @@
 import { Heading } from "@/components/layout/Heading/index.ts";
 import type { IPageBarProps } from "@/components/layout/PageBar/PageBar.interfaces.ts";
+import { ThemeToggle } from "@/components/layout/ThemeToggle/index.ts";
+import { SidebarTrigger } from "@/components/ui/sidebar.tsx";
 
-export function PageBar({ title, start, end }: IPageBarProps) {
+export function PageBar({ title, action }: IPageBarProps) {
   return (
-    <header className="flex h-12 shrink-0 items-center gap-2 border-b px-2">
-      {start}
-      <div className="min-w-0 flex-1">
-        <Heading size="bar">{title}</Heading>
+    <header className="bg-background sticky top-0 z-10 flex h-12 shrink-0 items-center gap-2 border-b px-2">
+      <SidebarTrigger />
+      <Heading level="h1">{title}</Heading>
+      <div className="ml-auto flex items-center gap-2">
+        {action}
+        <ThemeToggle />
       </div>
-      {end}
     </header>
   );
 }

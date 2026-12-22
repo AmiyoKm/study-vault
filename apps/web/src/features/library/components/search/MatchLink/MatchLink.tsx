@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 
 import {
-  formatClock,
   toMatchTarget,
   toMatchTitle,
 } from "@/features/library/components/search/MatchLink/MatchLink.helpers.ts";
 import type { IMatchLinkProps } from "@/features/library/components/search/MatchLink/MatchLink.interfaces.ts";
+import { formatClock } from "@/shared/video/video.helpers.ts";
 
 export function MatchLink({ slug, match }: IMatchLinkProps) {
   const { snippet, video } = match;

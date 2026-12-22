@@ -2,6 +2,7 @@ export interface IItemFilters {
   q?: string | undefined;
   topic?: string | undefined;
   label?: string | undefined;
+  isSaved?: boolean | undefined;
   page?: number | undefined;
 }
 
@@ -16,6 +17,11 @@ export interface IItemUpload {
   media: File[];
   fields: IItemFields;
   onFileStart: (fileNumber: number) => void;
+}
+
+export interface IItemSave {
+  slug: string;
+  isSaved: boolean;
 }
 
 export interface IItemUpdate {

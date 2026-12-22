@@ -1,0 +1,1 @@
+export const PROGRESS_STEP_SECONDS = 15;

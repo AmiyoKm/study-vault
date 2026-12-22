@@ -1,6 +1,4 @@
-import type { THeadingSize } from "@/components/layout/Heading/Heading.types.ts";
-
-export const HEADING_CLASSES: Record<THeadingSize, string> = {
-  page: "text-xl leading-tight font-semibold tracking-tight sm:text-2xl",
-  bar: "truncate text-sm font-medium",
-};
+export const HEADING_CLASSES = {
+  h1: "truncate text-sm font-medium",
+  h2: "text-sm font-medium",
+} as const;

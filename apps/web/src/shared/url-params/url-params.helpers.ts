@@ -1,4 +1,5 @@
-import type { INumberRange } from "@/shared/url-params/url-params.interfaces.ts";
+import { PAGE_MAX } from "@/shared/url-params/url-params.constants.ts";
+import type { INumberRange, IPageSearch } from "@/shared/url-params/url-params.interfaces.ts";
 
 export function readText(value: unknown, maxLength: number): string | undefined {
   if (typeof value === "object" || value === undefined) {
@@ -12,4 +13,8 @@ export function readInteger(value: unknown, { min, max }: INumberRange): number 
     return undefined;
   }
   return value;
+}
+
+export function toPageSearch(search: Record<string, unknown>): IPageSearch {
+  return { page: readInteger(search["page"], { min: 1, max: PAGE_MAX }) };
 }

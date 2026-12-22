@@ -1,5 +1,4 @@
 export const ITEM_PAGE_SIZE = 50;
-export const ITEM_PAGE_MAX = 10_000;
 export const ITEM_TEXT_MAX_LENGTH = 200;
 export const ITEM_LABELS_MAX = 10;
 export const LABEL_MAX_LENGTH = 40;

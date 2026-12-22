@@ -1,9 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { LibraryContainer } from "@/features/library/containers/list/LibraryContainer/index.ts";
-import { toLibrarySearch } from "@/features/library/containers/list/LibraryContainer/LibraryContainer.helpers.ts";
+import { DashboardContainer } from "@/features/library/containers/dashboard/DashboardContainer/index.ts";
 
-export const Route = createFileRoute("/")({
-  validateSearch: toLibrarySearch,
-  component: LibraryContainer,
-});
+export const Route = createFileRoute("/")({ component: DashboardContainer });

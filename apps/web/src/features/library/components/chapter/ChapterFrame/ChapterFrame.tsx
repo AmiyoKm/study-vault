@@ -1,10 +1,19 @@
 import {
   chapterUrl,
   showVideo,
+  trackVideos,
 } from "@/features/library/components/chapter/ChapterFrame/ChapterFrame.helpers.ts";
 import type { IChapterFrameProps } from "@/features/library/components/chapter/ChapterFrame/ChapterFrame.interfaces.ts";
 
-export function ChapterFrame({ slug, title, hash, video, time, onLoad }: IChapterFrameProps) {
+export function ChapterFrame({
+  slug,
+  title,
+  hash,
+  video,
+  time,
+  onLoad,
+  onVideoProgress,
+}: IChapterFrameProps) {
   const url = chapterUrl(slug, hash);
   return (
     // biome-ignore lint/security/useIframeSandbox: chapters are the owner's own files and need scripts and local storage
@@ -17,6 +26,7 @@ export function ChapterFrame({ slug, title, hash, video, time, onLoad }: IChapte
       className="bg-background size-full"
       onLoad={({ currentTarget: { contentDocument } }) => {
         showVideo(contentDocument, { video, time });
+        trackVideos(contentDocument, onVideoProgress);
         onLoad(contentDocument);
       }}
     />

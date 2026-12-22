@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { FileQuestionIcon } from "lucide-react";
 
+import { AppPage } from "@/components/layout/AppPage/index.ts";
 import { Button } from "@/components/ui/button.tsx";
 import {
   Empty,
@@ -12,21 +13,20 @@ import {
 
 export function NotFoundContainer() {
   return (
-    <main className="flex min-h-dvh">
-      <title>Not found</title>
+    <AppPage title="Not found">
       <Empty>
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <FileQuestionIcon />
           </EmptyMedia>
-          <EmptyTitle>Not found</EmptyTitle>
+          <EmptyTitle>This page does not exist</EmptyTitle>
         </EmptyHeader>
         <EmptyContent>
-          <Button variant="outline" nativeButton={false} render={<Link to="/" />}>
+          <Button variant="outline" nativeButton={false} render={<Link to="/library" />}>
             Library
           </Button>
         </EmptyContent>
       </Empty>
-    </main>
+    </AppPage>
   );
 }

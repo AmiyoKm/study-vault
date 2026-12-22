@@ -33,7 +33,7 @@ export function DeleteContainer({ slug, title, onClose }: IDeleteContainerProps)
           <AlertDialogAction
             variant="destructive"
             disabled={isPending}
-            onClick={() => mutate(slug, { onSuccess: () => void navigate({ to: "/" }) })}
+            onClick={() => mutate(slug, { onSuccess: () => void navigate({ to: "/library" }) })}
           >
             {isPending && <Spinner data-icon="inline-start" />}
             Delete

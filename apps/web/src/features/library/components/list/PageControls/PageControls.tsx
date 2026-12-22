@@ -1,7 +1,11 @@
 import { Button } from "@/components/ui/button.tsx";
 import type { IPageControlsProps } from "@/features/library/components/list/PageControls/PageControls.interfaces.ts";
 
-export function PageControls({ page, pageCount, onPageChange }: IPageControlsProps) {
+export function PageControls({ page, pageSize, total, onPageChange }: IPageControlsProps) {
+  const pageCount = Math.ceil(total / pageSize);
+  if (pageCount <= 1) {
+    return null;
+  }
   return (
     <nav aria-label="Pages" className="flex items-center justify-between gap-4">
       <Button variant="outline" disabled={page <= 1} onClick={() => onPageChange(page - 1)}>

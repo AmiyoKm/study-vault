@@ -20,13 +20,14 @@ async function uploadMedia(slug: string, file: File): Promise<void> {
   }
 }
 
-export function toItemQuery({ q, topic, label, page = 1 }: IItemFilters) {
+export function toItemQuery({ q, topic, label, isSaved, page = 1 }: IItemFilters) {
   return {
     page,
     pageSize: ITEM_PAGE_SIZE,
     ...(q && { q }),
     ...(topic && { topic }),
     ...(label && { label }),
+    ...(isSaved && { isSaved }),
   };
 }
 

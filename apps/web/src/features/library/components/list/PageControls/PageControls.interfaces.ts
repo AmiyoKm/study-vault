@@ -1,5 +1,6 @@
 export interface IPageControlsProps {
   page: number;
-  pageCount: number;
+  pageSize: number;
+  total: number;
   onPageChange: (page: number) => void;
 }

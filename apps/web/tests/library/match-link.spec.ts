@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test";
 
 import {
-  formatClock,
   toMatchTarget,
   toMatchTitle,
 } from "@/features/library/components/search/MatchLink/MatchLink.helpers.ts";
+import { formatClock } from "@/shared/video/video.helpers.ts";
 
 describe("formatClock", () => {
   test.each([
@@ -32,7 +32,13 @@ describe("toMatchTarget", () => {
 });
 
 describe("toMatchTitle", () => {
-  test("names the video when the words are spoken", () => {
+  test("uses the heading of the video", () => {
+    const video = { fileName: "day-05-ch4.mp4", position: 4, startSeconds: 89 };
+
+    expect(toMatchTitle({ heading: "Acks", snippet: "", anchor: "", video })).toBe("Acks");
+  });
+
+  test("names a video that has no heading", () => {
     const video = { fileName: "day-05-ch4.mp4", position: 4, startSeconds: 89 };
 
     expect(toMatchTitle({ heading: "", snippet: "", anchor: "", video })).toBe("Video 4");
