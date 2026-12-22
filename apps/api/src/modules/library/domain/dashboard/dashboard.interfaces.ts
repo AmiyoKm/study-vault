@@ -1,3 +1,4 @@
+import type { TTopicIcon } from "#api/modules/library/domain/topic/topic.types";
 import type { IVideo } from "#api/modules/library/domain/video/video.interfaces";
 
 export interface IDashboardItem {
@@ -10,6 +11,7 @@ export interface IDashboardItem {
 
 export interface ITopicProgress {
   topic: string;
+  icon: TTopicIcon | null;
   itemCount: number;
   openedItemCount: number;
 }

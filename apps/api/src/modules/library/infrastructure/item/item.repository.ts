@@ -10,6 +10,7 @@ import type {
 } from "#api/modules/library/domain/item/item.interfaces";
 import { itemLabels, items, labels } from "#api/modules/library/infrastructure/item/item.schema";
 import { search } from "#api/modules/library/infrastructure/search/search.table";
+import { topics } from "#api/modules/library/infrastructure/topic/topic.schema";
 import { videos } from "#api/modules/library/infrastructure/video/video.schema";
 import { db } from "#api/shared/db/db.client";
 
@@ -188,13 +189,17 @@ export const itemRepository: IItemRepository = {
     return item;
   },
   findFacets: async () => {
-    const [labelRows, topicRows] = await db.batch([
+    const [labelRows, topicList] = await db.batch([
       db.select({ name: labels.name }).from(labels).orderBy(asc(labels.name)),
-      db.selectDistinct({ topic: items.topic }).from(items).orderBy(asc(items.topic)),
+      db
+        .selectDistinct({ name: sql<string>`${items.topic}`.as("name"), icon: topics.icon })
+        .from(items)
+        .leftJoin(topics, eq(topics.name, items.topic))
+        .orderBy(asc(items.topic)),
     ]);
     return {
       labels: labelRows.map((row) => row.name),
-      topics: topicRows.map((row) => row.topic),
+      topics: topicList,
     };
   },
   save: async ({ slug, title, topic, labels: labelNames, sections, videos: chapterVideos }) => {

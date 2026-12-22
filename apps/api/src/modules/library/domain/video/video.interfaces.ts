@@ -22,16 +22,27 @@ export interface IVideo extends IVideoProgress {
   title: string;
   itemSlug: string;
   itemTitle: string;
+  itemTopic: string;
   isWatched: boolean;
+}
+
+export interface IVideoListRequest {
+  page: number;
+  pageSize: number;
+  q?: string | undefined;
 }
 
 export interface IVideoPageRequest {
   page: number;
   pageSize: number;
+  terms: string[];
+  expression: string;
 }
 
-export interface IVideoPage extends IVideoPageRequest {
+export interface IVideoPage {
   videos: IVideo[];
+  page: number;
+  pageSize: number;
   total: number;
 }
 

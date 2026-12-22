@@ -8,6 +8,7 @@ import { createDashboardController } from "#api/modules/library/http/dashboard/d
 import { createFileController } from "#api/modules/library/http/file/file.controller";
 import { createItemController } from "#api/modules/library/http/item/item.controller";
 import { LIBRARY_ERROR_STATUS } from "#api/modules/library/http/library/library.constants";
+import { createTopicController } from "#api/modules/library/http/topic/topic.controller";
 import { createVideoController } from "#api/modules/library/http/video/video.controller";
 import { chapterParser } from "#api/modules/library/infrastructure/chapter/chapter.parser";
 import { chapterRepository } from "#api/modules/library/infrastructure/chapter/chapter.repository";
@@ -15,12 +16,14 @@ import { dashboardRepository } from "#api/modules/library/infrastructure/dashboa
 import { fileStorage } from "#api/modules/library/infrastructure/file/file.storage";
 import { itemRepository } from "#api/modules/library/infrastructure/item/item.repository";
 import { searchRepository } from "#api/modules/library/infrastructure/search/search.repository";
+import { topicRepository } from "#api/modules/library/infrastructure/topic/topic.repository";
 import { videoRepository } from "#api/modules/library/infrastructure/video/video.repository";
 import type { TErrorBody } from "#api/shared/http/http.types";
 
 const library: ILibrary = {
   items: itemRepository,
   videos: videoRepository,
+  topics: topicRepository,
   search: searchRepository,
   files: fileStorage,
   chapters: chapterRepository,
@@ -43,6 +46,7 @@ export const libraryModule = new Elysia({ name: "library" })
   .use(createItemController(library))
   .use(createFileController(library))
   .use(createVideoController(library))
+  .use(createTopicController(library))
   .use(createDashboardController(library));
 
 export const libraryReader: ILibraryReader = createReader(library);

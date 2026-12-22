@@ -4,6 +4,7 @@ import {
   VIDEO_PAGE_MAX,
   VIDEO_PAGE_SIZE_DEFAULT,
   VIDEO_PAGE_SIZE_MAX,
+  VIDEO_SEARCH_MAX_LENGTH,
   VIDEO_SECONDS_MAX,
 } from "#api/modules/library/http/video/video.constants";
 
@@ -14,6 +15,7 @@ export const videoListQuery = t.Object({
     maximum: VIDEO_PAGE_SIZE_MAX,
     default: VIDEO_PAGE_SIZE_DEFAULT,
   }),
+  q: t.Optional(t.String({ maxLength: VIDEO_SEARCH_MAX_LENGTH })),
 });
 
 export const videoProgressBody = t.Object({
@@ -26,6 +28,7 @@ export const videoResponse = t.Object({
   title: t.String({ maxLength: Number.MAX_SAFE_INTEGER }),
   itemSlug: t.String({ maxLength: Number.MAX_SAFE_INTEGER }),
   itemTitle: t.String({ maxLength: Number.MAX_SAFE_INTEGER }),
+  itemTopic: t.String({ maxLength: Number.MAX_SAFE_INTEGER }),
   resumeSeconds: t.Integer(),
   durationSeconds: t.Integer(),
   isWatched: t.Boolean(),

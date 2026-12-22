@@ -10,6 +10,7 @@ import {
 } from "#api/modules/library/domain/dashboard/dashboard.constants";
 import type { IDashboardRepository } from "#api/modules/library/domain/dashboard/dashboard.interfaces";
 import { items } from "#api/modules/library/infrastructure/item/item.schema";
+import { topics } from "#api/modules/library/infrastructure/topic/topic.schema";
 import { videoColumns } from "#api/modules/library/infrastructure/video/video.repository";
 import { videos } from "#api/modules/library/infrastructure/video/video.schema";
 import { db } from "#api/shared/db/db.client";
@@ -72,10 +73,12 @@ function countTopics() {
   return db
     .select({
       topic: items.topic,
+      icon: topics.icon,
       itemCount: count(),
       openedItemCount: count(items.lastOpenedAt),
     })
     .from(items)
+    .leftJoin(topics, eq(topics.name, items.topic))
     .groupBy(items.topic)
     .orderBy(asc(items.topic));
 }
@@ -91,7 +94,7 @@ function countVideos() {
 
 export const dashboardRepository: IDashboardRepository = {
   find: async () => {
-    const [recentItems, nextItems, reviewItems, newItems, startedVideos, topics, [totals]] =
+    const [recentItems, nextItems, reviewItems, newItems, startedVideos, topicList, [totals]] =
       await db.batch([...selectItemGroups(), selectStartedVideos(), countTopics(), countVideos()]);
     return {
       recentItems,
@@ -99,7 +102,7 @@ export const dashboardRepository: IDashboardRepository = {
       reviewItems,
       newItems,
       startedVideos,
-      topics,
+      topics: topicList,
       videoCount: totals?.videoCount ?? 0,
       watchedVideoCount: totals?.watchedVideoCount ?? 0,
     };

@@ -5,6 +5,7 @@
   "exports": {
     ".": "./src/app.types.ts",
     "./chat/constants": "./src/modules/chat/domain/chat/chat.constants.ts",
+    "./library/topics": "./src/modules/library/domain/topic/topic.constants.ts",
     "./chat/enums": "./src/modules/chat/domain/chat/chat.enums.ts",
     "./chat/tools": "./src/modules/chat/domain/tool/tool.enums.ts"
   },

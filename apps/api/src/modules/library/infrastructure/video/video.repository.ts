@@ -1,32 +1,56 @@
-import { and, asc, count, eq, inArray, ne, sql } from "drizzle-orm";
+import { and, asc, count, eq, inArray, ne, or, type SQL, sql } from "drizzle-orm";
 
-import type { IVideoRepository } from "#api/modules/library/domain/video/video.interfaces";
+import type {
+  IVideoPageRequest,
+  IVideoRepository,
+} from "#api/modules/library/domain/video/video.interfaces";
 import { items } from "#api/modules/library/infrastructure/item/item.schema";
 import { search } from "#api/modules/library/infrastructure/search/search.table";
 import { videos } from "#api/modules/library/infrastructure/video/video.schema";
 import { db } from "#api/shared/db/db.client";
+
+function whereMatching({ terms, expression }: IVideoPageRequest): SQL | undefined {
+  if (terms.length === 0) {
+    return undefined;
+  }
+  const names = sql`lower(${videos.title} || ' ' || ${items.title} || ' ' || ${items.topic})`;
+  return or(
+    sql`not exists (
+      select 1 from json_each(${JSON.stringify(terms)}) as term where instr(${names}, term.value) = 0
+    )`,
+    sql`${videos.id} in (select video_id from search where search match ${expression})`,
+  );
+}
 
 export const videoColumns = {
   fileName: videos.fileName,
   title: videos.title,
   itemSlug: items.slug,
   itemTitle: sql<string>`${items.title}`.as("item_title"),
+  itemTopic: items.topic,
   resumeSeconds: videos.resumeSeconds,
   durationSeconds: videos.durationSeconds,
   isWatched: videos.isWatched,
 };
 
 export const videoRepository: IVideoRepository = {
-  findPage: async ({ page, pageSize }) => {
+  findPage: async (request) => {
+    const { page, pageSize } = request;
+    const matching = whereMatching(request);
     const [rows, [totals]] = await db.batch([
       db
         .select(videoColumns)
         .from(videos)
         .innerJoin(items, eq(items.id, videos.itemId))
+        .where(matching)
         .orderBy(asc(items.slug), asc(videos.position))
         .limit(pageSize)
         .offset((page - 1) * pageSize),
-      db.select({ total: count() }).from(videos),
+      db
+        .select({ total: count() })
+        .from(videos)
+        .innerJoin(items, eq(items.id, videos.itemId))
+        .where(matching),
     ]);
     return { videos: rows, page, pageSize, total: totals?.total ?? 0 };
   },

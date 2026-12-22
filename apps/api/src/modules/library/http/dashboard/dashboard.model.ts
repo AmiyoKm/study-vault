@@ -1,5 +1,6 @@
 import { t } from "elysia";
 
+import { topicResponse } from "#api/modules/library/http/topic/topic.model";
 import { videoResponse } from "#api/modules/library/http/video/video.model";
 
 const dashboardItem = t.Object({
@@ -12,6 +13,7 @@ const dashboardItem = t.Object({
 
 const topicProgress = t.Object({
   topic: t.String({ maxLength: Number.MAX_SAFE_INTEGER }),
+  icon: topicResponse.properties.icon,
   itemCount: t.Integer(),
   openedItemCount: t.Integer(),
 });

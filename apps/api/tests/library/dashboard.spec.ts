@@ -93,6 +93,7 @@ describe("GET /api/dashboard", () => {
         title: "Retries",
         itemSlug: "queues",
         itemTitle: "Queues",
+        itemTopic: "Queues",
         resumeSeconds: 30,
         durationSeconds: 100,
         isWatched: false,
@@ -101,16 +102,17 @@ describe("GET /api/dashboard", () => {
     expect({ videoCount, watchedVideoCount }).toEqual({ videoCount: 2, watchedVideoCount: 1 });
   });
 
-  test("counts the opened chapters of each topic", async () => {
+  test("lists each topic with its icon and its opened chapters", async () => {
     await insertItems(2);
     await uploadChapter();
     await setDaysSinceVisit("chapter-1", 0);
+    await api.topics.patch({ name: "SQL", icon: "database" });
 
     const { topics } = await getDashboard();
 
     expect(topics).toEqual([
-      { topic: "Queues", itemCount: 1, openedItemCount: 0 },
-      { topic: "SQL", itemCount: 2, openedItemCount: 1 },
+      { topic: "Queues", icon: null, itemCount: 1, openedItemCount: 0 },
+      { topic: "SQL", icon: "database", itemCount: 2, openedItemCount: 1 },
     ]);
   });
 });

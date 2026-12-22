@@ -88,6 +88,12 @@ describe("GET /api/facets", () => {
 
     const { data } = await api.facets.get();
 
-    expect(data).toEqual({ labels: ["bullmq"], topics: ["Queues", "SQL"] });
+    expect(data).toEqual({
+      labels: ["bullmq"],
+      topics: [
+        { name: "Queues", icon: null },
+        { name: "SQL", icon: null },
+      ],
+    });
   });
 });

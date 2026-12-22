@@ -4,6 +4,7 @@ import { EHttpStatus } from "#api/shared/http/http.enums";
 export const LIBRARY_ERROR_STATUS = {
   [ELibraryErrors.ITEM_NOT_FOUND]: EHttpStatus.NOT_FOUND,
   [ELibraryErrors.VIDEO_NOT_FOUND]: EHttpStatus.NOT_FOUND,
+  [ELibraryErrors.TOPIC_NOT_FOUND]: EHttpStatus.NOT_FOUND,
   [ELibraryErrors.FILE_NOT_FOUND]: EHttpStatus.NOT_FOUND,
   [ELibraryErrors.FILE_NOT_IN_CHAPTER]: EHttpStatus.UNPROCESSABLE,
   [ELibraryErrors.VIDEO_IN_OTHER_ITEM]: EHttpStatus.CONFLICT,

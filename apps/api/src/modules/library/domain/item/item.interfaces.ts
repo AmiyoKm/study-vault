@@ -3,6 +3,7 @@ import type {
   IChapterVideo,
 } from "#api/modules/library/domain/chapter/chapter.interfaces";
 import type { ISearchMatch } from "#api/modules/library/domain/search/search.interfaces";
+import type { ITopic } from "#api/modules/library/domain/topic/topic.interfaces";
 
 export interface IItem {
   id: number;
@@ -47,7 +48,7 @@ export interface IItemPage {
 
 export interface IItemFacets {
   labels: string[];
-  topics: string[];
+  topics: ITopic[];
 }
 
 export interface IItemChanges {

@@ -1,6 +1,7 @@
 export enum ELibraryErrors {
   ITEM_NOT_FOUND = "Item not found",
   VIDEO_NOT_FOUND = "Video not found",
+  TOPIC_NOT_FOUND = "Topic not found",
   FILE_NOT_FOUND = "File not found",
   FILE_NOT_IN_CHAPTER = "The chapter does not use this file",
   VIDEO_IN_OTHER_ITEM = "Another item uses a video of this chapter",

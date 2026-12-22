@@ -12,6 +12,7 @@ import {
   SLUG_PATTERN,
   TEXT_PATTERN,
 } from "#api/modules/library/http/item/item.constants";
+import { topicResponse } from "#api/modules/library/http/topic/topic.model";
 
 const itemText = t.String({ maxLength: ITEM_TEXT_MAX_LENGTH, pattern: TEXT_PATTERN });
 const itemLabel = t.String({ maxLength: LABEL_MAX_LENGTH, pattern: LABEL_PATTERN });
@@ -81,5 +82,5 @@ export const itemListResponse = t.Object({
 
 export const itemFacetsResponse = t.Object({
   labels: t.Array(t.String({ maxLength: LABEL_MAX_LENGTH })),
-  topics: t.Array(t.String({ maxLength: ITEM_TEXT_MAX_LENGTH })),
+  topics: t.Array(topicResponse),
 });

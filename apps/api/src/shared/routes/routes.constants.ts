@@ -8,6 +8,7 @@ export const ROUTES = {
   ITEM_VISIT: "/api/items/:slug/visit",
   ITEM_FILE: "/api/items/:slug/files/:name",
   FACETS: "/api/facets",
+  TOPICS: "/api/topics",
   VIDEOS: "/api/videos",
   VIDEO_PROGRESS: "/api/videos/:name/progress",
   DASHBOARD: "/api/dashboard",
