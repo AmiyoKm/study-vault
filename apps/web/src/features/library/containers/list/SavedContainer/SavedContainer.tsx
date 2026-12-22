@@ -23,6 +23,7 @@ export function SavedContainer() {
               <ItemList items={items} hasMatches={false} />
               <PageControls
                 {...pages}
+                isPlaceholderData={query.isPlaceholderData}
                 onPageChange={(next, replace = false) =>
                   void navigate({ search: { page: next }, replace })
                 }

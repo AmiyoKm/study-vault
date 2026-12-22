@@ -3,6 +3,7 @@ import { useId } from "react";
 import {
   ITEM_LABELS_MAX,
   ITEM_TEXT_MAX_LENGTH,
+  ITEM_TOPIC_MAX,
   LABEL_MAX_LENGTH,
 } from "@/api/items/items.constants.ts";
 import { AutocompleteField } from "@/components/form/AutocompleteField/index.ts";
@@ -40,7 +41,7 @@ export function ItemFields({ value, topicOptions, labelOptions, onChange }: IIte
         addPlaceholder="New topic"
         options={topicOptions.map((entry) => entry.name)}
         value={topic}
-        maxLength={ITEM_TEXT_MAX_LENGTH}
+        maxLength={ITEM_TOPIC_MAX}
         renderIcon={(name) => <TopicIcon topic={name} icon={iconByTopic.get(name) ?? null} />}
         onChange={(next) => onChange({ ...value, topic: next })}
       />

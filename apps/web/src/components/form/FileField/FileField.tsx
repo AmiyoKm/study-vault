@@ -6,13 +6,20 @@ import type { IFileFieldProps } from "@/components/form/FileField/FileField.inte
 import { Field, FieldLabel } from "@/components/ui/field.tsx";
 import { Input } from "@/components/ui/input.tsx";
 
-export function FileField({ label, placeholder, accept, files, onChange }: IFileFieldProps) {
+export function FileField({
+  label,
+  placeholder,
+  accept,
+  files,
+  isDisabled,
+  onChange,
+}: IFileFieldProps) {
   const id = useId();
 
   return (
     <Field>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <div className="border-input dark:bg-input/30 hover:border-primary hover:bg-accent/40 focus-within:border-ring focus-within:ring-ring/50 relative flex items-center justify-center gap-2 rounded-lg border border-dashed px-4 py-6 text-sm transition-colors focus-within:ring-3">
+      <div className="border-input dark:bg-input/30 hover:border-primary hover:bg-accent/40 focus-within:border-ring focus-within:ring-ring/50 relative flex items-center justify-center gap-2 rounded-lg border border-dashed px-4 py-6 text-sm transition-colors focus-within:ring-3 has-disabled:pointer-events-none has-disabled:opacity-50">
         <UploadIcon className="text-primary size-4 shrink-0" />
         <span className="font-medium">{placeholder}</span>
         <Input
@@ -21,7 +28,8 @@ export function FileField({ label, placeholder, accept, files, onChange }: IFile
           multiple={true}
           required={true}
           accept={accept}
-          className="absolute inset-0 h-full cursor-pointer opacity-0"
+          disabled={isDisabled}
+          className="absolute inset-0 h-full cursor-pointer opacity-0 disabled:opacity-0"
           onChange={({ target }) => onChange(Array.from(target.files ?? []))}
         />
       </div>

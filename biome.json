@@ -597,10 +597,27 @@
       ]
     },
     {
+      "path": "./tooling/biome-plugins/core/no-bare-uri-decode.grit",
+      "includes": [
+        "**/apps/*/src/**/*.ts",
+        "**/apps/*/src/**/*.tsx",
+        "!**/apps/web/src/shared/url-params/url-params.helpers.ts",
+        "!**/apps/api/src/modules/library/infrastructure/chapter/chapter.parser.ts"
+      ]
+    },
+    {
+      "path": "./tooling/biome-plugins/api/no-platform-type-in-domain.grit",
+      "includes": [
+        "**/apps/api/src/modules/*/domain/**",
+        "**/apps/api/src/modules/*/application/**"
+      ]
+    },
+    {
       "path": "./tooling/biome-plugins/web/no-raw-fetch.grit",
       "includes": [
         "**/apps/web/src/**/*.ts",
         "**/apps/web/src/**/*.tsx",
+        "!**/apps/web/src/api/chat/chat.queries.ts",
         "!**/tests/**",
         "!**/*.config.*",
         "!**/*.d.ts",
@@ -679,6 +696,7 @@
     "rules": {
       "preset": "all",
       "complexity": {
+        "noExcessiveLinesPerFunction": "error",
         "noStaticOnlyClass": "off",
         "noUselessUndefined": "off",
         "noExcessiveCognitiveComplexity": {

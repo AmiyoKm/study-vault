@@ -2,13 +2,12 @@ import {
   DARK_SCHEME_QUERY,
   DIAGRAM_SELECTOR,
   HASH_PREFIX,
-  INVERTED_LOOK,
-  NATIVE_LOOK,
+  INVERTED_DIAGRAM_FILTER,
+  INVERTED_SCHEME_QUERY,
   PROGRESS_STEP_SECONDS,
 } from "@/features/library/components/chapter/ChapterFrame/ChapterFrame.constants.ts";
 import type {
   IChapterDocumentLike,
-  IChapterLook,
   IMediaRuleLike,
   ISectionLookupDocument,
   IThemeDocumentLike,
@@ -17,10 +16,11 @@ import type {
 } from "@/features/library/components/chapter/ChapterFrame/ChapterFrame.interfaces.ts";
 import { ETheme } from "@/shared/theme/theme.enums.ts";
 import { readTheme } from "@/shared/theme/theme.helpers.ts";
+import { decodeText } from "@/shared/url-params/url-params.helpers.ts";
 import type { IVideoProgress, IVideoTarget } from "@/shared/video/video.interfaces.ts";
 
 function toFileName({ currentSrc }: IVideoElementLike): string {
-  return decodeURIComponent(currentSrc.slice(currentSrc.lastIndexOf("/") + 1));
+  return decodeText(currentSrc.slice(currentSrc.lastIndexOf("/") + 1));
 }
 
 function isMediaRule(rule: object): rule is IMediaRuleLike {
@@ -64,17 +64,25 @@ function findThemeRules(chapter: IThemeDocumentLike): IMediaRuleLike[] {
     .filter(({ media }) => media.mediaText.includes(DARK_SCHEME_QUERY));
 }
 
-function toLook(isDark: boolean, theme: ETheme): IChapterLook {
-  if (theme === ETheme.SYSTEM || isDark === (theme === ETheme.DARK)) {
-    return NATIVE_LOOK;
+function wantsDark(theme: ETheme, isDark: boolean): boolean {
+  if (theme === ETheme.SYSTEM) {
+    return isDark;
   }
-  return INVERTED_LOOK;
+  return theme === ETheme.DARK;
 }
 
-function applyThemeRules(chapter: IThemeDocumentLike, query: string): void {
-  for (const { media } of findThemeRules(chapter)) {
-    media.mediaText = query;
+function toSchemeQuery(isNative: boolean) {
+  if (isNative) {
+    return DARK_SCHEME_QUERY;
   }
+  return INVERTED_SCHEME_QUERY;
+}
+
+function toDiagramFilter(isNative: boolean) {
+  if (isNative) {
+    return "none";
+  }
+  return INVERTED_DIAGRAM_FILTER;
 }
 
 export function chapterUrl(slug: string): string {
@@ -94,7 +102,7 @@ export function showSection(chapter: ISectionLookupDocument | null, hash: string
   if (!(chapter && hash)) {
     return;
   }
-  const id = decodeURIComponent(hash.replace(HASH_PREFIX, ""));
+  const id = decodeText(hash.replace(HASH_PREFIX, ""));
   if (id === "") {
     return;
   }
@@ -129,37 +137,33 @@ export function trackVideos(
   }
 }
 
-export function applyTheme(chapter: IThemeDocumentLike | null, theme: ETheme): void {
-  const view = chapter?.defaultView;
-  if (!view) {
+export function isSystemDark(chapter: IThemeDocumentLike): boolean {
+  return chapter.defaultView?.matchMedia(DARK_SCHEME_QUERY).matches ?? false;
+}
+
+export function applyTheme(
+  chapter: IThemeDocumentLike | null,
+  theme: ETheme,
+  wasDarkAtLoad: boolean,
+): void {
+  if (!chapter) {
     return;
   }
-  const { query, diagramFilter } = toLook(view.matchMedia(DARK_SCHEME_QUERY).matches, theme);
-  applyThemeRules(chapter, query);
-  for (const diagram of chapter.querySelectorAll(DIAGRAM_SELECTOR)) {
-    diagram.style.filter = diagramFilter;
+  const isDarkNow = isSystemDark(chapter);
+  const isDark = wantsDark(theme, isDarkNow);
+  const query = toSchemeQuery(isDark === isDarkNow);
+  const diagramFilter = toDiagramFilter(isDark === wasDarkAtLoad);
+  for (const { media } of findThemeRules(chapter)) {
+    media.mediaText = query;
+  }
+  for (const { style } of chapter.querySelectorAll(DIAGRAM_SELECTOR)) {
+    style.filter = diagramFilter;
   }
 }
 
-export function followTheme(chapter: IThemeDocumentLike | null): void {
-  const view = chapter?.defaultView;
-  if (!view) {
-    return;
-  }
-  applyTheme(chapter, readTheme());
-  const hasDiagram = chapter.querySelector(DIAGRAM_SELECTOR) !== null;
-  view.matchMedia(DARK_SCHEME_QUERY).addEventListener("change", () => {
-    const theme = readTheme();
-    const isSystem = theme === ETheme.SYSTEM;
-    if (!isSystem) {
-      const { query } = toLook(view.matchMedia(DARK_SCHEME_QUERY).matches, theme);
-      applyThemeRules(chapter, query);
-      return;
-    }
-    if (!hasDiagram) {
-      applyTheme(chapter, theme);
-      return;
-    }
-    view.location.reload();
-  });
+export function followTheme(chapter: IThemeDocumentLike, wasDarkAtLoad: boolean): void {
+  applyTheme(chapter, readTheme(), wasDarkAtLoad);
+  chapter.defaultView
+    ?.matchMedia(DARK_SCHEME_QUERY)
+    .addEventListener("change", () => applyTheme(chapter, readTheme(), wasDarkAtLoad));
 }

@@ -1,6 +1,10 @@
 engine biome(1.0)
 language js(typescript, jsx)
 
-`fetch($...)` as $call where {
+or {
+  `fetch($...)`,
+  `globalThis.fetch($...)`,
+  `window.fetch($...)`
+} as $call where {
   register_diagnostic(span=$call, message="Call the API only through the Eden client from @/api/client, wrapped in ensureOk. Eden types the query, body, data and error of each route.")
 }

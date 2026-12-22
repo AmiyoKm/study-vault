@@ -1,4 +1,5 @@
-import { QueryCache, QueryClient } from "@tanstack/react-query";
+import { QueryCache, QueryClient, type UseMutateFunction } from "@tanstack/react-query";
+import { useRef } from "react";
 
 import { isRetryable, isSessionExpired } from "@/shared/http/http.helpers.ts";
 import { MAX_RETRIES } from "@/shared/query/query.constants.ts";
@@ -18,4 +19,23 @@ export function createQueryClient(): QueryClient {
       },
     },
   });
+}
+
+export function useSingleSubmit<TData, TVariables, TContext>(
+  mutate: UseMutateFunction<TData, Error, TVariables, TContext>,
+  onSuccess: () => void,
+): (variables: TVariables) => void {
+  const isSubmitting = useRef<boolean>(false);
+
+  function handleSettled() {
+    isSubmitting.current = false;
+  }
+
+  return (variables) => {
+    if (isSubmitting.current) {
+      return;
+    }
+    isSubmitting.current = true;
+    mutate(variables, { onSuccess, onSettled: handleSettled });
+  };
 }

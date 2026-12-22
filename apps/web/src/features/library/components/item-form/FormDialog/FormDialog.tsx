@@ -1,5 +1,4 @@
-import { useRouter } from "@tanstack/react-router";
-import { type SubmitEvent, useEffect, useState } from "react";
+import { type SubmitEvent, useState } from "react";
 
 import { Button } from "@/components/ui/button.tsx";
 import {
@@ -12,6 +11,7 @@ import {
 import { FieldError, FieldGroup } from "@/components/ui/field.tsx";
 import { Spinner } from "@/components/ui/spinner.tsx";
 import { DiscardDialog } from "@/features/library/components/item-form/DiscardDialog/index.ts";
+import { useLeaveGuard } from "@/features/library/components/item-form/FormDialog/FormDialog.helpers.ts";
 import type { IFormDialogProps } from "@/features/library/components/item-form/FormDialog/FormDialog.interfaces.ts";
 
 export function FormDialog({
@@ -24,25 +24,8 @@ export function FormDialog({
   onClose,
   children,
 }: IFormDialogProps) {
-  const router = useRouter();
   const [isConfirming, setIsConfirming] = useState(false);
-  const [resolveNavigation, setResolveNavigation] = useState<
-    ((shouldBlock: boolean) => void) | null
-  >(null);
-  const shouldBlock = isDirty || isBusy;
-
-  useEffect(() => {
-    if (!shouldBlock) {
-      return undefined;
-    }
-    return router.history.block({
-      enableBeforeUnload: true,
-      blockerFn: () =>
-        new Promise<boolean>((resolve) => {
-          setResolveNavigation(() => resolve);
-        }),
-    });
-  }, [router.history, shouldBlock]);
+  const { isLeaving, settle } = useLeaveGuard(isDirty || isBusy);
 
   function handleClose() {
     if (isBusy) {
@@ -57,19 +40,14 @@ export function FormDialog({
 
   function handleConfirmChange(isOpen: boolean) {
     setIsConfirming(isOpen);
-    if (!isOpen && resolveNavigation) {
-      resolveNavigation(true);
-      setResolveNavigation(null);
+    if (!isOpen) {
+      settle(true);
     }
   }
 
   function handleDiscard() {
-    if (!resolveNavigation) {
-      onClose();
-      return;
-    }
-    resolveNavigation(false);
-    setResolveNavigation(null);
+    settle(false);
+    onClose();
   }
 
   function handleSubmit(event: SubmitEvent) {
@@ -100,7 +78,7 @@ export function FormDialog({
           </DialogFooter>
         </form>
         <DiscardDialog
-          isOpen={isConfirming || resolveNavigation !== null}
+          isOpen={isConfirming || isLeaving}
           onOpenChange={handleConfirmChange}
           onDiscard={handleDiscard}
         />

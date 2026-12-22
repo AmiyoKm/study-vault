@@ -10,3 +10,8 @@ export interface IFormDialogProps {
   onClose: () => void;
   children: ReactNode;
 }
+
+export interface ILeaveGuard {
+  isLeaving: boolean;
+  settle: (isBlocked: boolean) => void;
+}

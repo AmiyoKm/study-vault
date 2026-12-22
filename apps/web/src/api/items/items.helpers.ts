@@ -1,3 +1,5 @@
+import { isHtmlFileName, toSlug } from "@study-vault/api/library/item-helpers";
+
 import { ensureDone, ensureOk } from "@/api/client/client.helpers.ts";
 import { api } from "@/api/client/index.ts";
 import { ITEM_PAGE_SIZE } from "@/api/items/items.constants.ts";
@@ -18,6 +20,14 @@ async function uploadMedia(slug: string, file: File): Promise<void> {
   } catch (error) {
     throw addErrorPrefix(file.name, error);
   }
+}
+
+export function isChapterFile({ name }: File): boolean {
+  return isHtmlFileName(name);
+}
+
+export function toChapterSlug({ name }: File): string {
+  return toSlug(name);
 }
 
 export function toItemQuery({ q, topic, label, isSaved, page = 1 }: IItemFilters) {

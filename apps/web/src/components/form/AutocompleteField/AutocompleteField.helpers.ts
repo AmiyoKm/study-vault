@@ -1,60 +1,61 @@
-function cleanValue(raw: string, normalize?: (value: string) => string): string {
-  if (normalize) {
-    return normalize(raw);
-  }
-  return raw.trim();
-}
+import { useState } from "react";
 
-export function mergeAutocompleteOptions(options: string[], selected: string[]): string[] {
-  const seen = new Set(options.map((item) => item.toLowerCase()));
-  const extra = selected.filter((item) => {
-    const key = item.toLowerCase();
-    if (!item || seen.has(key)) {
-      return false;
+import type { IAutocomplete } from "@/components/form/AutocompleteField/AutocompleteField.interfaces.ts";
+import type { TAutocompleteFieldProps } from "@/components/form/AutocompleteField/AutocompleteField.types.ts";
+import {
+  mergeAutocompleteOptions,
+  resolveAddedValue,
+  toggleMultiValue,
+  toSelectedList,
+} from "@/shared/autocomplete/autocomplete.helpers.ts";
+
+export function useAutocomplete(props: TAutocompleteFieldProps): IAutocomplete {
+  const [isOpen, setIsOpen] = useState(false);
+  const [draft, setDraft] = useState("");
+  const selected = toSelectedList(props.value);
+  const options = mergeAutocompleteOptions(props.options, selected);
+  const isAtLimit = props.multiple === true && selected.length >= props.maxItems;
+  const addedValue = resolveAddedValue(draft, options, props.normalize);
+  const canAdd = addedValue !== null && !isAtLimit;
+
+  function handleSelect(option: string) {
+    if (!props.multiple) {
+      props.onChange(option);
+      setDraft("");
+      setIsOpen(false);
+      return;
     }
-    seen.add(key);
-    return true;
-  });
-  return [...options, ...extra];
-}
+    props.onChange(toggleMultiValue(props.value, option, props.maxItems));
+  }
 
-export function filterAutocompleteOptions(options: string[], query: string): string[] {
-  const normalized = query.trim().toLowerCase();
-  if (!normalized) {
-    return options;
+  function handleAdd() {
+    if (!canAdd) {
+      return;
+    }
+    setDraft("");
+    if (!(props.multiple && selected.includes(addedValue))) {
+      handleSelect(addedValue);
+    }
   }
-  return options.filter((item) => item.toLowerCase().includes(normalized));
-}
 
-export function resolveAddedValue(
-  raw: string,
-  options: string[],
-  normalize?: (value: string) => string,
-): string | null {
-  const cleaned = cleanValue(raw, normalize);
-  if (!cleaned) {
-    return null;
+  function handleOpenChange(nextOpen: boolean, reason: string) {
+    if (!nextOpen && reason !== "escape-key") {
+      handleAdd();
+    }
+    setDraft("");
+    setIsOpen(nextOpen);
   }
-  const existing = options.find((item) => item.toLowerCase() === cleaned.toLowerCase());
-  return existing ?? cleaned;
-}
 
-export function toggleMultiValue(current: string[], item: string, maxItems: number): string[] {
-  if (current.includes(item)) {
-    return current.filter((entry) => entry !== item);
-  }
-  if (current.length >= maxItems) {
-    return current;
-  }
-  return current.concat(item);
-}
-
-export function toSelectedList(value: string | string[]): string[] {
-  if (Array.isArray(value)) {
-    return value;
-  }
-  if (!value) {
-    return [];
-  }
-  return [value];
+  return {
+    isOpen,
+    draft,
+    selected,
+    options,
+    isAtLimit,
+    canAdd,
+    setDraft,
+    handleSelect,
+    handleAdd,
+    handleOpenChange,
+  };
 }

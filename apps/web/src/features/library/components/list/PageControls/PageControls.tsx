@@ -3,14 +3,20 @@ import { useEffect } from "react";
 import { Button } from "@/components/ui/button.tsx";
 import type { IPageControlsProps } from "@/features/library/components/list/PageControls/PageControls.interfaces.ts";
 
-export function PageControls({ page, pageSize, total, onPageChange }: IPageControlsProps) {
+export function PageControls({
+  page,
+  pageSize,
+  total,
+  isPlaceholderData,
+  onPageChange,
+}: IPageControlsProps) {
   const pageCount = Math.ceil(total / pageSize);
 
   useEffect(() => {
-    if (total > 0 && page > pageCount) {
+    if (!isPlaceholderData && total > 0 && page > pageCount) {
       onPageChange(pageCount, true);
     }
-  }, [total, page, pageCount, onPageChange]);
+  }, [isPlaceholderData, total, page, pageCount, onPageChange]);
 
   if (pageCount <= 1) {
     return null;

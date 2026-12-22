@@ -1,4 +1,4 @@
-import type { IFileBucket, IFileStorage } from "#api/modules/library/domain/file/file.interfaces";
+import type { IFileStorage } from "#api/modules/library/domain/file/file.interfaces";
 import { ELibraryErrors } from "#api/modules/library/domain/library/library.enums";
 import { LibraryError } from "#api/modules/library/domain/library/library.errors";
 import type {
@@ -9,6 +9,7 @@ import {
   ETAG_STRIP_PATTERN,
   R2_INVALID_RANGE_CODE,
 } from "#api/modules/library/infrastructure/file/file.constants";
+import type { IFileBucket } from "#api/modules/library/infrastructure/file/file.interfaces";
 
 function chapterKey(slug: string): string {
   return `items/${slug}.html`;

@@ -1,9 +1,10 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 import { useUploadItem } from "@/api/items/items.mutations.ts";
 import { useFacets } from "@/api/items/items.queries.ts";
 import { FileField } from "@/components/form/FileField/index.ts";
 import { FormDialog } from "@/features/library/components/item-form/FormDialog/index.ts";
+import { EItemFieldsMessages } from "@/features/library/components/item-form/ItemFields/ItemFields.enums.ts";
 import { ItemFields } from "@/features/library/components/item-form/ItemFields/index.ts";
 import { UploadProgress } from "@/features/library/components/item-form/UploadProgress/index.ts";
 import {
@@ -16,51 +17,41 @@ import {
 } from "@/features/library/containers/item-form/UploadContainer/UploadContainer.helpers.ts";
 import type { IUploadContainerProps } from "@/features/library/containers/item-form/UploadContainer/UploadContainer.interfaces.ts";
 import { apiErrorMessage } from "@/shared/http/http.helpers.ts";
+import { useSingleSubmit } from "@/shared/query/query.helpers.ts";
 
 export function UploadContainer({ onClose }: IUploadContainerProps) {
-  const isSubmitting = useRef(false);
   const [fields, setFields] = useState(EMPTY_FIELDS);
   const [files, setFiles] = useState<File[]>([]);
-  const [problem, setProblem] = useState<string | null>(null);
+  const [hasSubmitted, setHasSubmitted] = useState(false);
   const [fileNumber, setFileNumber] = useState(1);
   const { data: facets } = useFacets();
   const { mutate, reset, isPending, error } = useUploadItem();
+  const submit = useSingleSubmit(mutate, onClose);
+
+  const isTopicMissing = !fields.topic.trim();
+  const fileProblem = files.length > 0 && findUploadProblem(files);
+  const topicProblem = hasSubmitted && isTopicMissing && EItemFieldsMessages.TOPIC_MISSING;
+  const uploadError = error && apiErrorMessage(error);
 
   function handleFiles(chosen: File[]) {
     reset();
     setFiles(chosen);
-    setProblem(findUploadProblem(chosen));
   }
 
   function handleSubmit() {
-    if (isPending || isSubmitting.current) {
-      return;
-    }
+    setHasSubmitted(true);
     const { html, media } = splitUploadFiles(files);
-    if (problem || !html) {
+    if (fileProblem || !html || isTopicMissing) {
       return;
     }
-    if (!fields.topic.trim()) {
-      setProblem("Choose or add a topic.");
-      return;
-    }
-    isSubmitting.current = true;
-    mutate(
-      { html, media, fields, onFileStart: setFileNumber },
-      {
-        onSuccess: onClose,
-        onSettled: () => {
-          isSubmitting.current = false;
-        },
-      },
-    );
+    submit({ html, media, fields, onFileStart: setFileNumber });
   }
 
   return (
     <FormDialog
       title="Upload"
       submitLabel="Upload"
-      error={problem ?? (error && apiErrorMessage(error))}
+      error={[fileProblem, topicProblem, uploadError].find(Boolean) || null}
       isDirty={files.length > 0 || fields !== EMPTY_FIELDS}
       isBusy={isPending}
       onSubmit={handleSubmit}
@@ -71,18 +62,14 @@ export function UploadContainer({ onClose }: IUploadContainerProps) {
         placeholder="Choose files"
         accept={UPLOAD_TYPES}
         files={files}
+        isDisabled={isPending}
         onChange={handleFiles}
       />
       <ItemFields
         value={fields}
         topicOptions={facets?.topics ?? []}
         labelOptions={facets?.labels ?? []}
-        onChange={(next) => {
-          if (next.topic.trim() && problem === "Choose or add a topic.") {
-            setProblem(null);
-          }
-          setFields(next);
-        }}
+        onChange={setFields}
       />
       {isPending && <UploadProgress fileNumber={fileNumber} fileCount={files.length} />}
     </FormDialog>

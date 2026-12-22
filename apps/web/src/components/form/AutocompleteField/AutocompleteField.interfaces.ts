@@ -23,3 +23,16 @@ export interface IMultiAutocompleteFieldProps extends IAutocompleteFieldBaseProp
   maxItems: number;
   onChange: (value: string[]) => void;
 }
+
+export interface IAutocomplete {
+  isOpen: boolean;
+  draft: string;
+  selected: string[];
+  options: string[];
+  isAtLimit: boolean;
+  canAdd: boolean;
+  setDraft: (draft: string) => void;
+  handleSelect: (option: string) => void;
+  handleAdd: () => void;
+  handleOpenChange: (nextOpen: boolean, reason: string) => void;
+}

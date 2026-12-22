@@ -18,3 +18,11 @@ export function readInteger(value: unknown, { min, max }: INumberRange): number 
 export function toPageSearch(search: Record<string, unknown>): IPageSearch {
   return { page: readInteger(search["page"], { min: 1, max: PAGE_MAX }) };
 }
+
+export function decodeText(raw: string): string {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}

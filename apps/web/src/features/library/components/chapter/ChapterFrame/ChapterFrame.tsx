@@ -5,6 +5,7 @@ import {
   chapterUrl,
   followTheme,
   isChapterDocument,
+  isSystemDark,
   showSection,
   showVideo,
   trackVideos,
@@ -18,19 +19,23 @@ export function ChapterFrame({
   hash,
   video,
   time,
-  navigationKey,
+  navigationCount,
   onLoad,
   onVideoProgress,
 }: IChapterFrameProps) {
   const frame = useRef<HTMLIFrameElement>(null);
+  const wasDarkAtLoad = useRef(false);
   const theme = useTheme();
   const url = chapterUrl(slug);
 
-  useEffect(() => applyTheme(frame.current?.contentDocument ?? null, theme), [theme]);
+  useEffect(
+    () => applyTheme(frame.current?.contentDocument ?? null, theme, wasDarkAtLoad.current),
+    [theme],
+  );
 
   useEffect(() => {
     const chapter = frame.current?.contentDocument ?? null;
-    if (!isChapterDocument(chapter) || (navigationKey === "" && !hash && !video)) {
+    if (navigationCount === 0 || !isChapterDocument(chapter)) {
       return;
     }
     if (!video) {
@@ -38,7 +43,7 @@ export function ChapterFrame({
       return;
     }
     showVideo(chapter, { video, time });
-  }, [hash, video, time, navigationKey]);
+  }, [hash, video, time, navigationCount]);
 
   return (
     // biome-ignore lint/security/useIframeSandbox: chapters are the owner's own files and need scripts and local storage
@@ -59,7 +64,8 @@ export function ChapterFrame({
             showSection(contentDocument, hash);
           }
           trackVideos(contentDocument, onVideoProgress);
-          followTheme(contentDocument);
+          wasDarkAtLoad.current = isSystemDark(contentDocument);
+          followTheme(contentDocument, wasDarkAtLoad.current);
         }
         onLoad(contentDocument);
       }}

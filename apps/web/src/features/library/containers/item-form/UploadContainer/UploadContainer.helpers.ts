@@ -5,19 +5,13 @@ import {
   MEDIA_SIZE_MAX,
   VTT_SIZE_MAX,
 } from "@/api/items/items.constants.ts";
+import { isChapterFile, toChapterSlug } from "@/api/items/items.helpers.ts";
 import {
-  HTML_FILE,
   MEDIA_FILE,
-  SLUG_SEPARATOR,
-  SLUG_TRIM,
   VTT_FILE,
 } from "@/features/library/containers/item-form/UploadContainer/UploadContainer.constants.ts";
 import { EUploadMessages } from "@/features/library/containers/item-form/UploadContainer/UploadContainer.enums.ts";
 import type { IUploadFiles } from "@/features/library/containers/item-form/UploadContainer/UploadContainer.interfaces.ts";
-
-function isHtml({ name }: File): boolean {
-  return HTML_FILE.test(name);
-}
 
 function isMedia({ name }: File): boolean {
   return MEDIA_FILE.test(name);
@@ -28,7 +22,7 @@ function isInvalidMediaName(file: File): boolean {
 }
 
 function isTooLarge(file: File): boolean {
-  if (isHtml(file)) {
+  if (isChapterFile(file)) {
     return file.size > CHAPTER_SIZE_MAX;
   }
   if (VTT_FILE.test(file.name)) {
@@ -37,20 +31,12 @@ function isTooLarge(file: File): boolean {
   return file.size > MEDIA_SIZE_MAX;
 }
 
-function toSlug(fileName: string): string {
-  return fileName
-    .replace(HTML_FILE, "")
-    .toLowerCase()
-    .replace(SLUG_SEPARATOR, "-")
-    .replace(SLUG_TRIM, "");
-}
-
 export function splitUploadFiles(files: File[]): IUploadFiles {
-  return { html: files.find(isHtml), media: files.filter(isMedia) };
+  return { html: files.find(isChapterFile), media: files.filter(isMedia) };
 }
 
 export function findUploadProblem(files: File[]): string | null {
-  const unknown = files.find((file) => !(isHtml(file) || isMedia(file)));
+  const unknown = files.find((file) => !(isChapterFile(file) || isMedia(file)));
   if (unknown) {
     return `${EUploadMessages.WRONG_TYPE} ${unknown.name}`;
   }
@@ -66,12 +52,12 @@ export function findUploadProblem(files: File[]): string | null {
   if (large) {
     return `${EUploadMessages.TOO_LARGE} ${large.name}`;
   }
-  const chapters = files.filter(isHtml);
+  const chapters = files.filter(isChapterFile);
   if (chapters.length !== 1) {
     return EUploadMessages.ONE_CHAPTER;
   }
   const [chapter] = chapters;
-  if (chapter && toSlug(chapter.name).length > ITEM_SLUG_MAX) {
+  if (chapter && toChapterSlug(chapter).length > ITEM_SLUG_MAX) {
     return `${EUploadMessages.SLUG_TOO_LONG} ${chapter.name}`;
   }
   return null;

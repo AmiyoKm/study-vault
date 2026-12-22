@@ -87,6 +87,7 @@ ls:
     .dir: kebab-case
     .ts: regex:not-allowed-here
     .*.ts: regex:not-allowed-here
+    .interfaces.ts: regex:${0}
     .schema.ts: regex:${0}
     .repository.ts: regex:${0}
     .storage.ts: regex:${0}

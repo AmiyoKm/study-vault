@@ -2,8 +2,8 @@ import { afterEach, describe, expect, test } from "bun:test";
 
 import {
   DARK_SCHEME_QUERY,
-  INVERTED_LOOK,
-  NATIVE_LOOK,
+  INVERTED_DIAGRAM_FILTER,
+  INVERTED_SCHEME_QUERY,
 } from "@/features/library/components/chapter/ChapterFrame/ChapterFrame.constants.ts";
 import {
   applyTheme,
@@ -13,7 +13,6 @@ import {
   showVideo,
   trackVideos,
 } from "@/features/library/components/chapter/ChapterFrame/ChapterFrame.helpers.ts";
-import { THEME_ATTRIBUTE } from "@/shared/theme/theme.constants.ts";
 import { ETheme } from "@/shared/theme/theme.enums.ts";
 import type { IVideoProgress } from "@/shared/video/video.interfaces.ts";
 
@@ -148,26 +147,14 @@ describe("applyTheme and followTheme", () => {
     Reflect.deleteProperty(globalThis, "document");
   });
 
-  function createThemeChapter(isDark: boolean, hasDiagram: boolean) {
+  function createThemeChapter(isDark: boolean) {
     const media = { mediaText: DARK_SCHEME_QUERY };
     const diagram = { style: { filter: "" } };
-    let reloads = 0;
     let currentDark = isDark;
     const changeListeners: Array<() => void> = [];
     const chapter = {
       styleSheets: [{ href: null, cssRules: [{ media }] }],
-      querySelector: () => {
-        if (!hasDiagram) {
-          return null;
-        }
-        return diagram;
-      },
-      querySelectorAll: () => {
-        if (!hasDiagram) {
-          return [];
-        }
-        return [diagram];
-      },
+      querySelectorAll: () => [diagram],
       defaultView: {
         matchMedia: () => ({
           get matches() {
@@ -177,11 +164,6 @@ describe("applyTheme and followTheme", () => {
             changeListeners.push(listener);
           },
         }),
-        location: {
-          reload: () => {
-            reloads += 1;
-          },
-        },
       },
     };
 
@@ -189,9 +171,6 @@ describe("applyTheme and followTheme", () => {
       chapter,
       media,
       diagram,
-      get reloads() {
-        return reloads;
-      },
       switchDark(nextDark: boolean) {
         currentDark = nextDark;
         for (const listener of changeListeners) {
@@ -201,44 +180,56 @@ describe("applyTheme and followTheme", () => {
     };
   }
 
-  test("inverts rules and diagrams when app theme disagrees with OS", () => {
-    const { chapter, media, diagram } = createThemeChapter(true, true);
-
-    applyTheme(chapter, ETheme.LIGHT);
-
-    expect(media.mediaText).toBe(INVERTED_LOOK.query);
-    expect(diagram.style.filter).toBe(INVERTED_LOOK.diagramFilter);
-  });
-
-  test("reloads on OS change only when app theme is system with a diagram", () => {
-    let activeTheme = ETheme.LIGHT;
+  function setAppTheme(theme: ETheme) {
     Object.defineProperty(globalThis, "document", {
       configurable: true,
-      value: {
-        documentElement: {
-          getAttribute: (name: string) => {
-            if (name !== THEME_ATTRIBUTE) {
-              return null;
-            }
-            return activeTheme;
-          },
-        },
-      },
+      value: { documentElement: { getAttribute: () => theme } },
     });
+  }
 
-    const fixed = createThemeChapter(false, true);
-    followTheme(fixed.chapter);
-    expect(fixed.diagram.style.filter).toBe(NATIVE_LOOK.diagramFilter);
+  test("inverts rules and diagrams when app theme disagrees with OS", () => {
+    const { chapter, media, diagram } = createThemeChapter(true);
 
-    fixed.switchDark(true);
-    expect(fixed.reloads).toBe(0);
-    expect(fixed.media.mediaText).toBe(INVERTED_LOOK.query);
-    expect(fixed.diagram.style.filter).toBe(NATIVE_LOOK.diagramFilter);
+    applyTheme(chapter, ETheme.LIGHT, true);
 
-    activeTheme = ETheme.SYSTEM;
-    const system = createThemeChapter(false, true);
-    followTheme(system.chapter);
-    system.switchDark(true);
-    expect(system.reloads).toBe(1);
+    expect(media.mediaText).toBe(INVERTED_SCHEME_QUERY);
+    expect(diagram.style.filter).toBe(INVERTED_DIAGRAM_FILTER);
+  });
+
+  test("keeps a fixed app theme when the OS scheme changes", () => {
+    setAppTheme(ETheme.LIGHT);
+    const { chapter, media, diagram, switchDark } = createThemeChapter(false);
+    followTheme(chapter, false);
+
+    switchDark(true);
+
+    expect(media.mediaText).toBe(INVERTED_SCHEME_QUERY);
+    expect(diagram.style.filter).toBe("none");
+  });
+
+  test("follows the OS scheme without a reload when the app theme is system", () => {
+    setAppTheme(ETheme.SYSTEM);
+    const { chapter, media, diagram, switchDark } = createThemeChapter(false);
+    followTheme(chapter, false);
+    expect(diagram.style.filter).toBe("none");
+
+    switchDark(true);
+    expect(media.mediaText).toBe(DARK_SCHEME_QUERY);
+    expect(diagram.style.filter).toBe(INVERTED_DIAGRAM_FILTER);
+
+    switchDark(false);
+    expect(diagram.style.filter).toBe("none");
+  });
+
+  test("uses the raw hash when it has a malformed escape", () => {
+    let scrolls = 0;
+    const heading = {
+      id: "%E0%A4%A",
+      scrollIntoView: () => {
+        scrolls += 1;
+      },
+    };
+    showSection({ querySelectorAll: () => [heading] }, "#%E0%A4%A");
+    expect(scrolls).toBe(1);
   });
 });

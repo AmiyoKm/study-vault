@@ -8,10 +8,10 @@ import {
 import type { IItem, IItemUpload } from "#api/modules/library/domain/item/item.interfaces";
 import { ELibraryErrors } from "#api/modules/library/domain/library/library.enums";
 import { LibraryError } from "#api/modules/library/domain/library/library.errors";
-import type { ILibrary } from "#api/modules/library/domain/library/library.interfaces";
+import type { ISaveItemDependencies } from "#api/modules/library/domain/library/library.interfaces";
 
 export async function saveItem(
-  { items, videos, files, parser }: ILibrary,
+  { items, videos, files, parser }: ISaveItemDependencies,
   { html, title, topic, labels }: IItemUpload,
 ): Promise<IItem> {
   const slug = toSlug(html.name);
@@ -28,7 +28,6 @@ export async function saveItem(
     throw new LibraryError(ELibraryErrors.VIDEO_IN_OTHER_ITEM);
   }
   const previousNames = await videos.findNames(slug);
-  await files.removeVideos(previousNames.filter((name) => !videoNames.includes(name)));
   await files.putChapter(slug, chapter.html);
   await items.save({
     slug,
@@ -38,5 +37,6 @@ export async function saveItem(
     sections: chapter.sections,
     videos: chapter.videos,
   });
+  await files.removeVideos(previousNames.filter((name) => !videoNames.includes(name)));
   return getItem({ items }, slug);
 }

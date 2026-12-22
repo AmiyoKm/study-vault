@@ -57,6 +57,7 @@ export function LibraryContainer() {
               <ItemList items={items} hasMatches={filters.q !== undefined} />
               <PageControls
                 {...pages}
+                isPlaceholderData={query.isPlaceholderData}
                 onPageChange={(page, replace) => handleChange({ page }, replace)}
               />
             </>

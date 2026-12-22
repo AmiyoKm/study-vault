@@ -4,14 +4,9 @@ export interface IChapterFrameProps extends IVideoTarget {
   slug: string;
   title: string;
   hash: string;
-  navigationKey: string;
+  navigationCount: number;
   onLoad: (chapter: Document | null) => void;
   onVideoProgress: (progress: IVideoProgress) => void;
-}
-
-export interface IChapterLook {
-  query: string;
-  diagramFilter: string;
 }
 
 export interface IChapterDocumentLike {
@@ -51,13 +46,11 @@ export interface IMediaRuleLike {
 
 export interface IThemeDocumentLike {
   styleSheets: Iterable<{ href: string | null; cssRules: Iterable<object> }>;
-  querySelector: (selector: string) => unknown;
   querySelectorAll: (selector: string) => Iterable<{ style: { filter: string } }>;
   defaultView: {
     matchMedia: (query: string) => {
       matches: boolean;
       addEventListener: (type: "change", listener: () => void) => void;
     };
-    location: { reload: () => void };
   } | null;
 }

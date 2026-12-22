@@ -3,5 +3,6 @@ export interface IFileFieldProps {
   placeholder: string;
   accept: string;
   files: File[];
+  isDisabled: boolean;
   onChange: (files: File[]) => void;
 }

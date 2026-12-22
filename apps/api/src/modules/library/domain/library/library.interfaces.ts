@@ -20,3 +20,17 @@ export interface ILibrary {
   parser: IChapterParser;
   onItemDeleted?: ((slug: string) => Promise<void>) | undefined;
 }
+
+export interface ISaveItemDependencies {
+  items: Pick<IItemRepository, "findBySlug" | "save">;
+  videos: Pick<IVideoRepository, "findNames" | "isUsedElsewhere">;
+  files: Pick<IFileStorage, "putChapter" | "removeVideos">;
+  parser: IChapterParser;
+}
+
+export interface IDeleteItemDependencies {
+  items: Pick<IItemRepository, "findBySlug" | "remove">;
+  videos: Pick<IVideoRepository, "findNames">;
+  files: Pick<IFileStorage, "removeChapter" | "removeVideos">;
+  onItemDeleted?: ILibrary["onItemDeleted"];
+}

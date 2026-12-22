@@ -6,7 +6,7 @@ import {
   resolveAddedValue,
   toggleMultiValue,
   toSelectedList,
-} from "@/components/form/AutocompleteField/AutocompleteField.helpers.ts";
+} from "@/shared/autocomplete/autocomplete.helpers.ts";
 
 function normalizeLabel(raw: string): string {
   return raw.replaceAll(",", "").trim().toLowerCase();

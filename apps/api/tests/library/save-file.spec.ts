@@ -1,11 +1,9 @@
 import { beforeEach, describe, expect, mock, test } from "bun:test";
 
 import { saveFile } from "#api/modules/library/application/file/save-file.use-case";
-import type {
-  IFileBucket,
-  ISaveFileDependencies,
-} from "#api/modules/library/domain/file/file.interfaces";
+import type { ISaveFileDependencies } from "#api/modules/library/domain/file/file.interfaces";
 import { ELibraryErrors } from "#api/modules/library/domain/library/library.enums";
+import type { IFileBucket } from "#api/modules/library/infrastructure/file/file.interfaces";
 import { createFileStorage } from "#api/modules/library/infrastructure/file/file.storage";
 import { SUBTITLES } from "#api-tests/library/library.constants";
 import {
