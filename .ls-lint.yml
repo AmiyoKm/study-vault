@@ -174,7 +174,7 @@ ls:
     .d.ts: regex:router
 
   apps/web/src/components/*:
-    .dir: regex:ui|layout|feedback
+    .dir: regex:ui|layout|feedback|topic
     .ts: regex:not-allowed-here
     .*.ts: regex:not-allowed-here
     .tsx: regex:not-allowed-here
@@ -184,7 +184,7 @@ ls:
     .ts: regex:use-mobile
     .tsx: regex:!native-select
 
-  apps/web/src/components/{layout,feedback}/*:
+  apps/web/src/components/{layout,feedback,topic}/*:
     .dir: PascalCase
     .ts: regex:index
     .*.ts: regex:not-allowed-here

@@ -3,10 +3,10 @@ import type { ISectionProps } from "@/components/layout/Section/Section.interfac
 
 export function Section({ title, note, children }: ISectionProps) {
   return (
-    <section className="flex flex-col gap-2">
+    <section className="flex min-w-0 flex-col gap-3">
       <div className="flex items-baseline justify-between gap-4">
-        <Heading level="h2">{title}</Heading>
-        {note && <p className="text-muted-foreground text-xs tabular-nums">{note}</p>}
+        <Heading variant="section">{title}</Heading>
+        {note && <p className="text-muted-foreground text-sm tabular-nums">{note}</p>}
       </div>
       {children}
     </section>

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/plus-jakarta-sans";
 @source "../node_modules/streamdown/dist/*.js";
 
 @custom-variant dark {
@@ -17,39 +17,41 @@
 
 :root {
   color-scheme: light dark;
-  --background: light-dark(oklch(0.99 0 0), oklch(0 0 0));
-  --foreground: light-dark(oklch(0 0 0), oklch(1 0 0));
-  --card: light-dark(oklch(1 0 0), oklch(0.14 0 0));
-  --card-foreground: light-dark(oklch(0 0 0), oklch(1 0 0));
-  --popover: light-dark(oklch(0.99 0 0), oklch(0.18 0 0));
-  --popover-foreground: light-dark(oklch(0 0 0), oklch(1 0 0));
-  --primary: light-dark(oklch(0 0 0), oklch(1 0 0));
-  --primary-foreground: light-dark(oklch(1 0 0), oklch(0 0 0));
-  --secondary: light-dark(oklch(0.94 0 0), oklch(0.25 0 0));
-  --secondary-foreground: light-dark(oklch(0 0 0), oklch(1 0 0));
-  --muted: light-dark(oklch(0.97 0 0), oklch(0.23 0 0));
-  --muted-foreground: light-dark(oklch(0.44 0 0), oklch(0.72 0 0));
-  --accent: light-dark(oklch(0.94 0 0), oklch(0.32 0 0));
-  --accent-foreground: light-dark(oklch(0 0 0), oklch(1 0 0));
-  --destructive: light-dark(oklch(0.63 0.19 23.03), oklch(0.69 0.2 23.91));
-  --destructive-foreground: light-dark(oklch(1 0 0), oklch(0 0 0));
-  --border: light-dark(oklch(0.92 0 0), oklch(0.26 0 0));
-  --input: light-dark(oklch(0.94 0 0), oklch(0.32 0 0));
-  --ring: light-dark(oklch(0 0 0), oklch(0.72 0 0));
-  --sidebar: var(--background);
+  --background: light-dark(oklch(0.973 0.0133 286.15), oklch(0.1743 0.0227 283.8));
+  --foreground: light-dark(oklch(0.3015 0.0572 282.42), oklch(0.9185 0.0257 285.88));
+  --card: light-dark(oklch(1 0 0), oklch(0.2284 0.0384 282.93));
+  --card-foreground: light-dark(oklch(0.3015 0.0572 282.42), oklch(0.9185 0.0257 285.88));
+  --popover: light-dark(oklch(1 0 0), oklch(0.2284 0.0384 282.93));
+  --popover-foreground: light-dark(oklch(0.3015 0.0572 282.42), oklch(0.9185 0.0257 285.88));
+  --primary: light-dark(oklch(0.5417 0.179 288.03), oklch(0.7162 0.1597 290.4));
+  --primary-foreground: light-dark(oklch(1 0 0), oklch(0.1743 0.0227 283.8));
+  --secondary: light-dark(oklch(0.9174 0.0435 292.69), oklch(0.3139 0.0736 283.46));
+  --secondary-foreground: light-dark(oklch(0.4143 0.1039 288.17), oklch(0.8367 0.0849 285.91));
+  --muted: light-dark(oklch(0.958 0.0133 286.15), oklch(0.271 0.0621 281.44));
+  --muted-foreground: light-dark(oklch(0.5426 0.0465 284.74), oklch(0.7166 0.0462 285.17));
+  --accent: light-dark(oklch(0.9221 0.0373 262.14), oklch(0.3354 0.0828 280.97));
+  --accent-foreground: light-dark(oklch(0.3015 0.0572 282.42), oklch(0.9185 0.0257 285.88));
+  --destructive: light-dark(oklch(0.55 0.21 15), oklch(0.72 0.18 15));
+  --destructive-foreground: light-dark(oklch(1 0 0), oklch(0.1743 0.0227 283.8));
+  --border: light-dark(oklch(0.9115 0.0216 285.96), oklch(0.3261 0.0597 282.58));
+  --input: light-dark(oklch(0.9115 0.0216 285.96), oklch(0.3261 0.0597 282.58));
+  --ring: var(--primary);
+  --sidebar: light-dark(oklch(0.958 0.0133 286.15), oklch(0.2284 0.0384 282.93));
   --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: var(--accent);
   --sidebar-accent-foreground: var(--accent-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
-  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.09);
-  --shadow-xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.09);
-  --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0% / 0.18), 0px 1px 2px -1px hsl(0 0% 0% / 0.18);
-  --shadow: 0px 1px 2px 0px hsl(0 0% 0% / 0.18), 0px 1px 2px -1px hsl(0 0% 0% / 0.18);
-  --shadow-md: 0px 1px 2px 0px hsl(0 0% 0% / 0.18), 0px 2px 4px -1px hsl(0 0% 0% / 0.18);
-  --shadow-lg: 0px 1px 2px 0px hsl(0 0% 0% / 0.18), 0px 4px 6px -1px hsl(0 0% 0% / 0.18);
-  --shadow-xl: 0px 1px 2px 0px hsl(0 0% 0% / 0.18), 0px 8px 10px -1px hsl(0 0% 0% / 0.18);
-  --shadow-2xl: 0px 1px 2px 0px hsl(0 0% 0% / 0.45);
+  --shadow-2xs: 0px 4px 10px 0px hsl(240 30% 25% / 0.06);
+  --shadow-xs: 0px 4px 10px 0px hsl(240 30% 25% / 0.06);
+  --shadow-sm: 0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 1px 2px -1px hsl(240 30% 25% / 0.12);
+  --shadow: 0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 1px 2px -1px hsl(240 30% 25% / 0.12);
+  --shadow-md: 0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 2px 4px -1px hsl(240 30% 25% / 0.12);
+  --shadow-lg: 0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 4px 6px -1px hsl(240 30% 25% / 0.12);
+  --shadow-xl: 0px 4px 10px 0px hsl(240 30% 25% / 0.12), 0px 8px 10px -1px hsl(240 30% 25% / 0.12);
+  --shadow-2xl: 0px 4px 10px 0px hsl(240 30% 25% / 0.3);
   --radius: 0.5rem;
 }
 
@@ -59,6 +61,36 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
+}
+
+[data-tone] {
+  --tone: light-dark(oklch(0.62 0.16 var(--hue)), oklch(0.74 0.14 var(--hue)));
+  --tone-field: light-dark(oklch(0.9 0.075 var(--hue)), oklch(0.31 0.08 var(--hue)));
+  --tone-ink: light-dark(oklch(0.42 0.13 var(--hue)), oklch(0.84 0.12 var(--hue)));
+}
+
+[data-tone="yellow"] {
+  --hue: 90;
+}
+
+[data-tone="blue"] {
+  --hue: 255;
+}
+
+[data-tone="red"] {
+  --hue: 18;
+}
+
+[data-tone="orchid"] {
+  --hue: 322;
+}
+
+[data-tone="teal"] {
+  --hue: 195;
+}
+
+[data-tone="green"] {
+  --hue: 152;
 }
 
 @theme inline {
@@ -83,12 +115,17 @@
   --color-ring: var(--ring);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-tone: var(--tone);
+  --color-tone-field: var(--tone-field);
+  --color-tone-ink: var(--tone-ink);
 
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", monospace;
 
   --radius-sm: calc(var(--radius) - 4px);

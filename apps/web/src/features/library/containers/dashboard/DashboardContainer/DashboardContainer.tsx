@@ -1,10 +1,11 @@
 import { useDashboard } from "@/api/dashboard/dashboard.queries.ts";
 import { QueryState } from "@/components/feedback/QueryState/index.ts";
 import { AppPage } from "@/components/layout/AppPage/index.ts";
-import { ContinueSection } from "@/features/library/components/dashboard/ContinueSection/index.ts";
+import { ContinueCard } from "@/features/library/components/dashboard/ContinueCard/index.ts";
 import { ItemSection } from "@/features/library/components/dashboard/ItemSection/index.ts";
 import { NextSection } from "@/features/library/components/dashboard/NextSection/index.ts";
 import { TopicSection } from "@/features/library/components/dashboard/TopicSection/index.ts";
+import { WatchSection } from "@/features/library/components/dashboard/WatchSection/index.ts";
 import { ListEmpty } from "@/features/library/components/list/ListEmpty/index.ts";
 import {
   findNewItems,
@@ -24,10 +25,11 @@ export function DashboardContainer() {
           }
           return (
             <>
-              <ContinueSection lastItem={lastItem} startedVideos={dashboard.startedVideos} />
+              {lastItem && <ContinueCard item={lastItem} />}
+              <WatchSection videos={dashboard.startedVideos} />
               <NextSection nextItems={dashboard.nextItems} reviewItems={dashboard.reviewItems} />
               <TopicSection {...dashboard} />
-              <div className="grid auto-cols-fr grid-cols-1 gap-6 sm:grid-flow-col">
+              <div className="grid auto-cols-fr grid-cols-1 gap-8 lg:grid-flow-col">
                 <ItemSection title="Recently opened" items={recentItems} toNote={toOpenedNote} />
                 <ItemSection
                   title="Recently added"

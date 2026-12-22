@@ -14,7 +14,7 @@
     "@base-ui/react": "1.10.0",
     "@cloudflare/ai-chat": "0.13.0",
     "@elysia/eden": "catalog:",
-    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
     "@shadcn/react": "0.3.1",
     "@study-vault/api": "workspace:*",
     "@tanstack/react-query": "5.108.9",
@@ -28,6 +28,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-resizable-panels": "4.27.7",
+    "simple-icons": "16.41.0",
     "streamdown": "2.8.3",
     "zod": "4.6.7"
   },

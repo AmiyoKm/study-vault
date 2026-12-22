@@ -8,7 +8,7 @@ export function ItemSection({ title, items, toNote }: IItemSectionProps) {
   }
   return (
     <Section title={title}>
-      <ul className="divide-y border-y">
+      <ul className="bg-card flex flex-col rounded-lg border p-1">
         {items.map((item) => (
           <ItemLink key={item.slug} item={item} note={toNote(item)} />
         ))}

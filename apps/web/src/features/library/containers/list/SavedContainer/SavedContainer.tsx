@@ -20,7 +20,7 @@ export function SavedContainer() {
           }
           return (
             <>
-              <ItemList items={items} />
+              <ItemList items={items} hasMatches={false} />
               <PageControls
                 {...pages}
                 onPageChange={(next) => void navigate({ search: { page: next } })}

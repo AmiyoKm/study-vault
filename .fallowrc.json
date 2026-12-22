@@ -183,6 +183,10 @@
         "patterns": ["apps/web/src/components/layout/**", "apps/web/src/components/feedback/**"]
       },
       {
+        "name": "web-topic",
+        "patterns": ["apps/web/src/components/topic/**"]
+      },
+      {
         "name": "web-tests",
         "patterns": ["apps/web/tests/**"]
       }
@@ -265,11 +269,11 @@
       },
       {
         "from": "web-features",
-        "allow": ["web-api", "web-shared", "web-ui", "web-layout"]
+        "allow": ["web-api", "web-shared", "web-ui", "web-layout", "web-topic"]
       },
       {
         "from": "web-api",
-        "allow": ["web-shared", "api-entry", "chat-domain"]
+        "allow": ["web-shared", "api-entry", "chat-domain", "library-domain"]
       },
       {
         "from": "web-shared",
@@ -284,8 +288,12 @@
         "allow": ["web-ui", "web-shared"]
       },
       {
+        "from": "web-topic",
+        "allow": ["web-api", "web-shared"]
+      },
+      {
         "from": "web-tests",
-        "allow": ["web-api", "web-shared", "web-features"]
+        "allow": ["web-api", "web-shared", "web-features", "web-topic"]
       }
     ],
     "coverage": {

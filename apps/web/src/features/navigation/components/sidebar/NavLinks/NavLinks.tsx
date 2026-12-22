@@ -18,6 +18,7 @@ export function NavLinks({ activePath, onNavigate }: INavLinksProps) {
             <SidebarMenuButton
               tooltip={label}
               isActive={activePath === to}
+              className="data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground"
               render={<Link to={to} />}
               onClick={onNavigate}
             >

@@ -54,7 +54,7 @@ export function LibraryContainer() {
           }
           return (
             <>
-              <ItemList items={items} />
+              <ItemList items={items} hasMatches={filters.q !== undefined} />
               <PageControls {...pages} onPageChange={(page) => handleChange({ page })} />
             </>
           );

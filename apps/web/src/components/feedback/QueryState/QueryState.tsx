@@ -1,4 +1,4 @@
-import { ListSkeleton } from "@/components/feedback/ListSkeleton/index.ts";
+import { CardSkeleton } from "@/components/feedback/CardSkeleton/index.ts";
 import { LoadError } from "@/components/feedback/LoadError/index.ts";
 import type { IQueryStateProps } from "@/components/feedback/QueryState/QueryState.interfaces.ts";
 import { apiErrorMessage } from "@/shared/http/http.helpers.ts";
@@ -15,7 +15,7 @@ export function QueryState<TData>({ query, errorTitle, children }: IQueryStatePr
           onRetry={() => void refetch()}
         />
       )}
-      {isPending && <ListSkeleton />}
+      {isPending && <CardSkeleton />}
       {data && children(data)}
     </>
   );

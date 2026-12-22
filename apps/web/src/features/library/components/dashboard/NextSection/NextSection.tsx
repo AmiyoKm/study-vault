@@ -1,5 +1,6 @@
+import { CardGrid } from "@/components/layout/CardGrid/index.ts";
 import { Section } from "@/components/layout/Section/index.ts";
-import { ItemLink } from "@/features/library/components/dashboard/ItemLink/index.ts";
+import { CoverCard } from "@/features/library/components/card/CoverCard/index.ts";
 import type { INextSectionProps } from "@/features/library/components/dashboard/NextSection/NextSection.interfaces.ts";
 import { formatAge } from "@/shared/date/date.helpers.ts";
 
@@ -9,18 +10,21 @@ export function NextSection({ nextItems, reviewItems }: INextSectionProps) {
   }
   return (
     <Section title="Up next">
-      <ul className="divide-y border-y">
-        {nextItems.map((item) => (
-          <ItemLink key={item.slug} item={item} note="Not opened" />
+      <CardGrid>
+        {nextItems.map(({ slug, title, topic }) => (
+          <CoverCard key={slug} slug={slug} topic={topic} seed={slug} title={title} note={topic} />
         ))}
-        {reviewItems.map((item) => (
-          <ItemLink
-            key={item.slug}
-            item={item}
-            note={`Review, last opened ${formatAge(item.lastOpenedAt ?? 0)}`}
+        {reviewItems.map(({ slug, title, topic, lastOpenedAt }) => (
+          <CoverCard
+            key={slug}
+            slug={slug}
+            topic={topic}
+            seed={slug}
+            title={title}
+            note={`Review, opened ${formatAge(lastOpenedAt ?? 0)}`}
           />
         ))}
-      </ul>
+      </CardGrid>
     </Section>
   );
 }
