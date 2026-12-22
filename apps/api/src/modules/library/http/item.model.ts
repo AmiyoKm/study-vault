@@ -2,7 +2,6 @@ import { t } from "elysia";
 
 import {
   CHAPTER_SIZE_MAX,
-  ITEM_DAY_MAX,
   ITEM_LABELS_MAX,
   ITEM_PAGE_MAX,
   ITEM_PAGE_SIZE_DEFAULT,
@@ -15,7 +14,6 @@ import {
 } from "#api/modules/library/http/item.constants";
 
 const itemText = t.String({ maxLength: ITEM_TEXT_MAX_LENGTH, pattern: TEXT_PATTERN });
-const itemDay = t.Integer({ minimum: 1, maximum: ITEM_DAY_MAX });
 const itemLabel = t.String({ maxLength: LABEL_MAX_LENGTH, pattern: LABEL_PATTERN });
 
 const searchMatch = t.Object({
@@ -45,14 +43,12 @@ export const itemListQuery = t.Object({
   q: t.Optional(t.String({ maxLength: ITEM_TEXT_MAX_LENGTH })),
   label: t.Optional(itemLabel),
   topic: t.Optional(itemText),
-  day: t.Optional(itemDay),
 });
 
 export const itemUploadBody = t.Object({
   html: t.File({ maxSize: CHAPTER_SIZE_MAX }),
   title: itemText,
   topic: itemText,
-  day: t.Optional(itemDay),
   labels: t.Optional(t.ArrayQuery(itemLabel, { maxItems: ITEM_LABELS_MAX })),
 });
 
@@ -60,7 +56,6 @@ export const itemChangesBody = t.Object(
   {
     title: t.Optional(itemText),
     topic: t.Optional(itemText),
-    day: t.Optional(t.Nullable(itemDay)),
     labels: t.Optional(t.Array(itemLabel, { maxItems: ITEM_LABELS_MAX })),
   },
   { minProperties: 1 },
@@ -71,7 +66,6 @@ export const itemResponse = t.Object({
   slug: t.String({ maxLength: ITEM_TEXT_MAX_LENGTH }),
   title: t.String({ maxLength: ITEM_TEXT_MAX_LENGTH }),
   topic: t.String({ maxLength: ITEM_TEXT_MAX_LENGTH }),
-  day: t.Nullable(t.Integer()),
   labels: t.Array(t.String({ maxLength: LABEL_MAX_LENGTH })),
 });
 
@@ -85,5 +79,4 @@ export const itemListResponse = t.Object({
 export const itemFacetsResponse = t.Object({
   labels: t.Array(t.String({ maxLength: LABEL_MAX_LENGTH })),
   topics: t.Array(t.String({ maxLength: ITEM_TEXT_MAX_LENGTH })),
-  days: t.Array(t.Integer()),
 });

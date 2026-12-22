@@ -6,13 +6,12 @@ import type { ILibrary } from "#api/modules/library/domain/library.interfaces";
 export async function updateItem(
   { items }: ILibrary,
   slug: string,
-  { title, topic, day, labels }: IItemChanges,
+  { title, topic, labels }: IItemChanges,
 ): Promise<IItem> {
   await getItem({ items }, slug);
   await items.update(slug, {
     title: title?.trim(),
     topic: topic?.trim(),
-    day,
     labels: labels && normalizeLabels(labels),
   });
   return getItem({ items }, slug);

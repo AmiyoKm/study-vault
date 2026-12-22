@@ -20,21 +20,19 @@ async function uploadMedia(slug: string, file: File): Promise<void> {
   }
 }
 
-export function toItemQuery({ q, topic, label, day, page = 1 }: IItemFilters) {
+export function toItemQuery({ q, topic, label, page = 1 }: IItemFilters) {
   return {
     page,
     pageSize: ITEM_PAGE_SIZE,
     ...(q && { q }),
     ...(topic && { topic }),
     ...(label && { label }),
-    ...(day && { day }),
   };
 }
 
 export async function uploadItem({ html, media, fields, onFileStart }: IItemUpload): Promise<void> {
-  const { day, ...rest } = fields;
   onFileStart(1);
-  const { slug } = await ensureOk(api.items.post({ html, ...rest, ...(day && { day }) }));
+  const { slug } = await ensureOk(api.items.post({ html, ...fields }));
   let fileNumber = 1;
   for (const file of media) {
     fileNumber += 1;
@@ -45,8 +43,8 @@ export async function uploadItem({ html, media, fields, onFileStart }: IItemUplo
 }
 
 export function updateItem({ slug, fields }: IItemUpdate): Promise<void> {
-  const { title, topic, day, labels } = fields;
-  return ensureDone(api.items({ slug }).patch({ title, topic, day, labels }));
+  const { title, topic, labels } = fields;
+  return ensureDone(api.items({ slug }).patch({ title, topic, labels }));
 }
 
 export function deleteItem(slug: string): Promise<void> {

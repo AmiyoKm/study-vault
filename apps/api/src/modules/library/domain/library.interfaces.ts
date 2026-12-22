@@ -19,7 +19,6 @@ export interface IItemRecord {
   slug: string;
   title: string;
   topic: string;
-  day: number | null;
   labels: string[] | undefined;
   sections: IChapterSection[];
   videoNames: string[];

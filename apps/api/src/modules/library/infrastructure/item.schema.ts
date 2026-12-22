@@ -9,14 +9,12 @@ export const items = sqliteTable(
     slug: text("slug").notNull().unique(),
     title: text("title").notNull(),
     topic: text("topic").notNull(),
-    day: integer("day"),
     createdAt: integer("created_at").notNull().default(sql`(unixepoch())`),
     updatedAt: integer("updated_at").notNull().default(sql`(unixepoch())`),
   },
   (table) => [
     index("items_created_at_id_idx").on(table.createdAt, table.id),
     index("items_topic_idx").on(table.topic),
-    index("items_day_idx").on(table.day),
   ],
 );
 

@@ -1,15 +1,4 @@
-import {
-  and,
-  asc,
-  desc,
-  eq,
-  inArray,
-  isNotNull,
-  isNull,
-  notInArray,
-  type SQL,
-  sql,
-} from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull, notInArray, type SQL, sql } from "drizzle-orm";
 
 import type { IChapterSection } from "#api/modules/library/domain/chapter.interfaces";
 import type { IItemSelection } from "#api/modules/library/domain/item.interfaces";
@@ -23,7 +12,6 @@ const itemColumns = {
   slug: items.slug,
   title: items.title,
   topic: items.topic,
-  day: items.day,
 };
 
 function itemIdOf(slug: string): SQL {
@@ -46,7 +34,7 @@ function itemIdsWithLabel(label: string) {
     .where(eq(labels.name, label));
 }
 
-function whereSelected({ expression, label, topic, day }: IItemSelection): SQL | undefined {
+function whereSelected({ expression, label, topic }: IItemSelection): SQL | undefined {
   const conditions: SQL[] = [];
   if (expression) {
     conditions.push(sql`${items.id} in ${itemIdsMatching(expression)}`);
@@ -56,9 +44,6 @@ function whereSelected({ expression, label, topic, day }: IItemSelection): SQL |
   }
   if (topic !== undefined) {
     conditions.push(eq(items.topic, topic));
-  }
-  if (day !== undefined) {
-    conditions.push(eq(items.day, day));
   }
   return and(...conditions);
 }
@@ -188,29 +173,23 @@ export const itemRepository: IItemRepository = {
     return item;
   },
   findFacets: async () => {
-    const [labelRows, topicRows, dayRows] = await db.batch([
+    const [labelRows, topicRows] = await db.batch([
       db.select({ name: labels.name }).from(labels).orderBy(asc(labels.name)),
       db.selectDistinct({ topic: items.topic }).from(items).orderBy(asc(items.topic)),
-      db
-        .selectDistinct({ day: sql<number>`${items.day}` })
-        .from(items)
-        .where(isNotNull(items.day))
-        .orderBy(asc(items.day)),
     ]);
     return {
       labels: labelRows.map((row) => row.name),
       topics: topicRows.map((row) => row.topic),
-      days: dayRows.map((row) => row.day),
     };
   },
-  save: async ({ slug, title, topic, day, labels: labelNames, sections, videoNames }) => {
+  save: async ({ slug, title, topic, labels: labelNames, sections, videoNames }) => {
     await db.batch([
       db
         .insert(items)
-        .values({ slug, title, topic, day })
+        .values({ slug, title, topic })
         .onConflictDoUpdate({
           target: items.slug,
-          set: { title, topic, day, updatedAt: sql`(unixepoch())` },
+          set: { title, topic, updatedAt: sql`(unixepoch())` },
         }),
       ...replaceVideos(slug, videoNames),
       ...replaceSections(slug, sections),
@@ -218,11 +197,11 @@ export const itemRepository: IItemRepository = {
       ...replaceLabels(slug, labelNames),
     ]);
   },
-  update: async (slug, { title, topic, day, labels: labelNames }) => {
+  update: async (slug, { title, topic, labels: labelNames }) => {
     await db.batch([
       db
         .update(items)
-        .set({ title, topic, day, updatedAt: sql`(unixepoch())` })
+        .set({ title, topic, updatedAt: sql`(unixepoch())` })
         .where(eq(items.slug, slug)),
       ...replaceTitle(slug, title),
       ...replaceLabels(slug, labelNames),

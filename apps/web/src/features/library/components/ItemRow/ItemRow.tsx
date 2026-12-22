@@ -11,7 +11,7 @@ import {
 import type { IItemRowProps } from "@/features/library/components/ItemRow/ItemRow.interfaces.ts";
 import { MatchLink } from "@/features/library/components/MatchLink/index.ts";
 
-export function ItemRow({ item: { slug, title, topic, day, labels, matches } }: IItemRowProps) {
+export function ItemRow({ item: { slug, title, topic, labels, matches } }: IItemRowProps) {
   return (
     <li className="flex flex-col gap-1 py-2">
       <Item render={<Link to="/items/$slug" params={{ slug }} />}>
@@ -25,9 +25,6 @@ export function ItemRow({ item: { slug, title, topic, day, labels, matches } }: 
               {label}
             </Badge>
           ))}
-          {day !== null && (
-            <span className="text-muted-foreground text-sm tabular-nums">Day {day}</span>
-          )}
         </ItemActions>
       </Item>
       {matches.map((match) => (

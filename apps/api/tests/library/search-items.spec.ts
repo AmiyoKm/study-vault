@@ -8,7 +8,7 @@ import {
   uploadFile,
 } from "#api-tests/library/library.fixtures";
 
-function search(query: { q?: string; label?: string; topic?: string; day?: number }) {
+function search(query: { q?: string; label?: string; topic?: string }) {
   return client.api.items.get({ query: { page: 1, pageSize: 10, ...query } });
 }
 
@@ -20,12 +20,11 @@ async function slugsFor(query: Parameters<typeof search>[0]) {
 describe("GET /api/items with a search", () => {
   beforeEach(async () => {
     await resetLibrary();
-    await uploadChapter({ day: 6, labels: ["redis"] });
+    await uploadChapter({ labels: ["redis"] });
     await uploadChapter({
       name: "indexes.html",
       title: "Indexes",
       topic: "SQL",
-      day: 1,
       labels: ["postgres"],
       body: "<h1>Indexes</h1><p>A receipt table needs an index.</p>",
     });
@@ -102,7 +101,6 @@ describe("GET /api/items with a search", () => {
   test.each([
     [{ label: "redis" }, ["queues"]],
     [{ topic: "SQL" }, ["indexes"]],
-    [{ day: 6 }, ["queues"]],
     [{ label: "redis", topic: "SQL" }, []],
     [{ q: "receipt", label: "redis" }, []],
     [{ q: "receipt", label: "postgres" }, ["indexes"]],

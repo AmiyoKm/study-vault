@@ -7,7 +7,7 @@ import type { ILibrary } from "#api/modules/library/domain/library.interfaces";
 
 export async function saveItem(
   { items, videos, files, parser }: ILibrary,
-  { html, title, topic, day, labels }: IItemUpload,
+  { html, title, topic, labels }: IItemUpload,
 ): Promise<IItem> {
   const slug = toSlug(html.name);
   if (!(slug && isHtmlFileName(html.name))) {
@@ -23,7 +23,6 @@ export async function saveItem(
     slug,
     title: title.trim(),
     topic: topic.trim(),
-    day: day ?? null,
     labels: labels && normalizeLabels(labels),
     sections: chapter.sections,
     videoNames: chapter.videoNames,

@@ -7,18 +7,18 @@ import {
 
 describe("toLibrarySearch", () => {
   test("keeps valid filters", () => {
-    const search = { q: "group commit", topic: "Kafka", label: "queues", day: 6, page: 2 };
+    const search = { q: "group commit", topic: "Kafka", label: "queues", page: 2 };
 
     expect(toLibrarySearch(search)).toEqual(search);
+  });
+
+  test.each([0, -1, 1.5, 10_001, "6", null, {}])("drops the page %p", (page) => {
+    expect(toLibrarySearch({ page }).page).toBeUndefined();
   });
 
   test("reads a number or a boolean in the search text as text", () => {
     expect(toLibrarySearch({ q: 206 }).q).toBe("206");
     expect(toLibrarySearch({ q: true }).q).toBe("true");
-  });
-
-  test.each([0, -1, 1.5, 1001, "6", null, {}])("drops the day %p", (day) => {
-    expect(toLibrarySearch({ day }).day).toBeUndefined();
   });
 
   test.each([[""], ["   "], [null], [["a"]], [{ a: 1 }]])("drops the text %p", (q) => {
@@ -36,6 +36,6 @@ describe("hasFilters", () => {
   });
 
   test("is true when one filter is set", () => {
-    expect(hasFilters({ day: 6 })).toBe(true);
+    expect(hasFilters({ topic: "Kafka" })).toBe(true);
   });
 });

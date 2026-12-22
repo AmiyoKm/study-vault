@@ -13,21 +13,21 @@ describe("/api/items/:slug", () => {
   beforeEach(resetLibrary);
 
   test("returns one item", async () => {
-    await uploadChapter({ day: 5 });
+    await uploadChapter();
 
     const { data } = await api.items({ slug: "queues" }).get();
 
-    expect(data).toMatchObject({ slug: "queues", title: "Queues", day: 5, labels: [] });
+    expect(data).toMatchObject({ slug: "queues", title: "Queues", labels: [] });
   });
 
   test("changes only the given fields", async () => {
-    await uploadChapter({ day: 5, labels: ["redis"] });
+    await uploadChapter({ labels: ["redis"] });
 
     const renamed = await api.items({ slug: "queues" }).patch({ title: "Job queues" });
-    const cleared = await api.items({ slug: "queues" }).patch({ day: null, labels: [] });
+    const cleared = await api.items({ slug: "queues" }).patch({ labels: [] });
 
-    expect(renamed.data).toMatchObject({ title: "Job queues", day: 5, labels: ["redis"] });
-    expect(cleared.data).toMatchObject({ title: "Job queues", day: null, labels: [] });
+    expect(renamed.data).toMatchObject({ title: "Job queues", labels: ["redis"] });
+    expect(cleared.data).toMatchObject({ title: "Job queues", labels: [] });
   });
 
   test("refuses an empty change", async () => {
@@ -46,7 +46,7 @@ describe("/api/items/:slug", () => {
     expect((await api.items({ slug: "queues" }).get()).status).toBe(404);
     expect((await c({ slug: "queues" }).get()).status).toBe(404);
     expect((await media({ name: "queues-ch1.mp4" }).get()).status).toBe(404);
-    expect((await api.facets.get()).data).toEqual({ labels: [], topics: [], days: [] });
+    expect((await api.facets.get()).data).toEqual({ labels: [], topics: [] });
   });
 
   test("returns 404 for an unknown item", async () => {
@@ -62,12 +62,12 @@ describe("GET /api/facets", () => {
   beforeEach(resetLibrary);
 
   test("lists the values that items use, sorted", async () => {
-    await uploadChapter({ topic: "Queues", day: 6, labels: ["redis", "bullmq"] });
-    await uploadChapter({ name: "sql.html", body: "<h1>SQL</h1>", topic: "SQL", day: 2 });
+    await uploadChapter({ topic: "Queues", labels: ["redis", "bullmq"] });
+    await uploadChapter({ name: "sql.html", body: "<h1>SQL</h1>", topic: "SQL" });
     await api.items({ slug: "queues" }).patch({ labels: ["bullmq"] });
 
     const { data } = await api.facets.get();
 
-    expect(data).toEqual({ labels: ["bullmq"], topics: ["Queues", "SQL"], days: [2, 6] });
+    expect(data).toEqual({ labels: ["bullmq"], topics: ["Queues", "SQL"] });
   });
 });

@@ -5,7 +5,6 @@ export interface IItem {
   slug: string;
   title: string;
   topic: string;
-  day: number | null;
   labels: string[];
 }
 
@@ -16,7 +15,6 @@ export interface IItemResult extends IItem {
 export interface IItemFilters {
   label?: string | undefined;
   topic?: string | undefined;
-  day?: number | undefined;
 }
 
 export interface IItemListRequest extends IItemFilters {
@@ -44,13 +42,11 @@ export interface IItemPage {
 export interface IItemFacets {
   labels: string[];
   topics: string[];
-  days: number[];
 }
 
 export interface IItemChanges {
   title?: string | undefined;
   topic?: string | undefined;
-  day?: number | null | undefined;
   labels?: string[] | undefined;
 }
 
@@ -58,6 +54,5 @@ export interface IItemUpload {
   html: File;
   title: string;
   topic: string;
-  day?: number | undefined;
   labels?: string[] | undefined;
 }

@@ -21,13 +21,12 @@ export async function resetLibrary(): Promise<void> {
 }
 
 export async function insertItems(count: number): Promise<void> {
-  const days = Array.from({ length: count }, (_, index) => index + 1);
-  await Array.fromAsync(days, (day) =>
+  const numbers = Array.from({ length: count }, (_, index) => index + 1);
+  await Array.fromAsync(numbers, (number) =>
     uploadChapter({
-      name: `chapter-${day}.html`,
-      title: `Chapter ${day}`,
+      name: `chapter-${number}.html`,
+      title: `Chapter ${number}`,
       topic: "SQL",
-      day,
       body: "",
     }),
   );
@@ -37,7 +36,6 @@ export function uploadChapter({
   name = "queues.html",
   title = "Queues",
   topic = "Queues",
-  day,
   labels,
   body = CHAPTER_BODY,
 }: IChapterInput = {}) {
@@ -45,7 +43,6 @@ export function uploadChapter({
     html: new File([`<html><head></head><body>${body}</body></html>`], name),
     title,
     topic,
-    ...(day !== undefined && { day }),
     ...(labels && { labels }),
   });
 }

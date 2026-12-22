@@ -17,7 +17,6 @@ describe("POST /api/items", () => {
     const { data } = await uploadChapter({
       name: "Day 05_Post Commit.HTML",
       title: "  Post commit ",
-      day: 5,
       labels: [" Redis", "queues", "redis"],
     });
 
@@ -26,7 +25,6 @@ describe("POST /api/items", () => {
       slug: "day-05-post-commit",
       title: "Post commit",
       topic: "Queues",
-      day: 5,
       labels: ["queues", "redis"],
     });
   });
@@ -84,12 +82,10 @@ describe("POST /api/items", () => {
     expect((await uploadChapter({ body: "a".repeat(1_100_000) })).status).toBe(422);
   });
 
-  test.each<IChapterInput>([
-    { title: "   " },
-    { topic: "a\0b" },
-    { day: 0 },
-    { labels: ["a".repeat(41)] },
-  ])("refuses the invalid field %p", async (input) => {
-    expect((await uploadChapter(input)).status).toBe(422);
-  });
+  test.each<IChapterInput>([{ title: "   " }, { topic: "a\0b" }, { labels: ["a".repeat(41)] }])(
+    "refuses the invalid field %p",
+    async (input) => {
+      expect((await uploadChapter(input)).status).toBe(422);
+    },
+  );
 });
