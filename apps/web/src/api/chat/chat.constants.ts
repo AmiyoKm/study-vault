@@ -5,6 +5,7 @@ import { ETools } from "@study-vault/api/chat/tools";
 import type { IChatTool } from "@/api/chat/chat.interfaces.ts";
 
 export const CHAT_AGENT = "ChatAgent";
+export const CHAT_AGENT_PATH = "chat-agent";
 export const QUESTION_MAX_LENGTH = 4000;
 
 export const CHAT_LIMITS = {

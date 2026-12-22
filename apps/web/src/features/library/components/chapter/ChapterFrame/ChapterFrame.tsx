@@ -4,6 +4,8 @@ import {
   applyTheme,
   chapterUrl,
   followTheme,
+  isChapterDocument,
+  showSection,
   showVideo,
   trackVideos,
 } from "@/features/library/components/chapter/ChapterFrame/ChapterFrame.helpers.ts";
@@ -16,29 +18,49 @@ export function ChapterFrame({
   hash,
   video,
   time,
+  navigationKey,
   onLoad,
   onVideoProgress,
 }: IChapterFrameProps) {
   const frame = useRef<HTMLIFrameElement>(null);
   const theme = useTheme();
-  const url = chapterUrl(slug, hash);
+  const url = chapterUrl(slug);
 
   useEffect(() => applyTheme(frame.current?.contentDocument ?? null, theme), [theme]);
+
+  useEffect(() => {
+    const chapter = frame.current?.contentDocument ?? null;
+    if (!isChapterDocument(chapter) || (navigationKey === "" && !hash && !video)) {
+      return;
+    }
+    if (!video) {
+      showSection(chapter, hash);
+      return;
+    }
+    showVideo(chapter, { video, time });
+  }, [hash, video, time, navigationKey]);
 
   return (
     // biome-ignore lint/security/useIframeSandbox: chapters are the owner's own files and need scripts and local storage
     // biome-ignore lint/a11y/noNoninteractiveElementInteractions: load is not a user interaction
     <iframe
       ref={frame}
-      key={`${url}?${video}&${time}`}
+      key={slug}
       src={url}
       title={title}
       allow="fullscreen"
       className="bg-background size-full"
       onLoad={({ currentTarget: { contentDocument } }) => {
-        showVideo(contentDocument, { video, time });
-        trackVideos(contentDocument, onVideoProgress);
-        followTheme(contentDocument);
+        if (isChapterDocument(contentDocument)) {
+          if (video) {
+            showVideo(contentDocument, { video, time });
+          }
+          if (!video && hash) {
+            showSection(contentDocument, hash);
+          }
+          trackVideos(contentDocument, onVideoProgress);
+          followTheme(contentDocument);
+        }
         onLoad(contentDocument);
       }}
     />

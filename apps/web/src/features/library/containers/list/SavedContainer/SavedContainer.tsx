@@ -23,7 +23,9 @@ export function SavedContainer() {
               <ItemList items={items} hasMatches={false} />
               <PageControls
                 {...pages}
-                onPageChange={(next) => void navigate({ search: { page: next } })}
+                onPageChange={(next, replace = false) =>
+                  void navigate({ search: { page: next }, replace })
+                }
               />
             </>
           );

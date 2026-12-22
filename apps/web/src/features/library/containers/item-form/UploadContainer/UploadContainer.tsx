@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { useUploadItem } from "@/api/items/items.mutations.ts";
 import { useFacets } from "@/api/items/items.queries.ts";
@@ -20,25 +20,39 @@ import { apiErrorMessage } from "@/shared/http/http.helpers.ts";
 
 export function UploadContainer({ onClose }: IUploadContainerProps) {
   const id = useId();
+  const isSubmitting = useRef(false);
   const [fields, setFields] = useState(EMPTY_FIELDS);
   const [files, setFiles] = useState<File[]>([]);
   const [problem, setProblem] = useState<string | null>(null);
   const [fileNumber, setFileNumber] = useState(1);
   const { data: facets } = useFacets();
-  const { mutate, isPending, error } = useUploadItem();
+  const { mutate, reset, isPending, error } = useUploadItem();
 
   function handleFiles(list: FileList | null) {
     const chosen = Array.from(list ?? []);
+    reset();
     setFiles(chosen);
     setProblem(findUploadProblem(chosen));
   }
 
   function handleSubmit() {
+    if (isPending || isSubmitting.current) {
+      return;
+    }
     const { html, media } = splitUploadFiles(files);
     if (problem || !html) {
       return;
     }
-    mutate({ html, media, fields, onFileStart: setFileNumber }, { onSuccess: onClose });
+    isSubmitting.current = true;
+    mutate(
+      { html, media, fields, onFileStart: setFileNumber },
+      {
+        onSuccess: onClose,
+        onSettled: () => {
+          isSubmitting.current = false;
+        },
+      },
+    );
   }
 
   return (

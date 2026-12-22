@@ -6,10 +6,11 @@ import { EChapterDialog } from "@/features/library/containers/chapter/ActionsCon
 import type { IActionsContainerProps } from "@/features/library/containers/chapter/ActionsContainer/ActionsContainer.interfaces.ts";
 import { DeleteContainer } from "@/features/library/containers/chapter/DeleteContainer/index.ts";
 import { EditContainer } from "@/features/library/containers/item-form/EditContainer/index.ts";
+import { apiErrorMessage } from "@/shared/http/http.helpers.ts";
 
 export function ActionsContainer({ item, isChatOpen, onChatToggle }: IActionsContainerProps) {
   const [dialog, setDialog] = useState<EChapterDialog | null>(null);
-  const { mutate: save, isPending, variables } = useSaveItem();
+  const { mutate: save, isPending, variables, error } = useSaveItem();
   const { slug, title } = item;
   const isSaved = (isPending && variables.isSaved) || (!isPending && item.isSaved);
 
@@ -19,6 +20,11 @@ export function ActionsContainer({ item, isChatOpen, onChatToggle }: IActionsCon
 
   return (
     <>
+      {error && (
+        <output role="alert" className="text-destructive text-xs">
+          {apiErrorMessage(error)}
+        </output>
+      )}
       <ChapterActions
         isSaved={isSaved}
         isChatOpen={isChatOpen}

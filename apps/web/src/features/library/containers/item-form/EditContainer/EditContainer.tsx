@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { useUpdateItem } from "@/api/items/items.mutations.ts";
 import { useFacets } from "@/api/items/items.queries.ts";
@@ -8,9 +8,26 @@ import type { IEditContainerProps } from "@/features/library/containers/item-for
 import { apiErrorMessage } from "@/shared/http/http.helpers.ts";
 
 export function EditContainer({ slug, fields: savedFields, onClose }: IEditContainerProps) {
+  const isSubmitting = useRef(false);
   const [fields, setFields] = useState(savedFields);
   const { data: facets } = useFacets();
   const { mutate, isPending, error } = useUpdateItem();
+
+  function handleSubmit() {
+    if (isPending || isSubmitting.current) {
+      return;
+    }
+    isSubmitting.current = true;
+    mutate(
+      { slug, fields },
+      {
+        onSuccess: onClose,
+        onSettled: () => {
+          isSubmitting.current = false;
+        },
+      },
+    );
+  }
 
   return (
     <FormDialog
@@ -19,7 +36,7 @@ export function EditContainer({ slug, fields: savedFields, onClose }: IEditConta
       error={error && apiErrorMessage(error)}
       isDirty={fields !== savedFields}
       isBusy={isPending}
-      onSubmit={() => mutate({ slug, fields }, { onSuccess: onClose })}
+      onSubmit={handleSubmit}
       onClose={onClose}
     >
       <ItemFields value={fields} labelOptions={facets?.labels ?? []} onChange={setFields} />

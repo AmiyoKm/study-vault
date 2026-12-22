@@ -11,14 +11,26 @@ import {
   ComboboxList,
   useComboboxAnchor,
 } from "@/components/ui/combobox.tsx";
-import { Field, FieldLabel } from "@/components/ui/field.tsx";
-import { withNewLabel } from "@/features/library/components/item-form/LabelsField/LabelsField.helpers.ts";
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field.tsx";
+import {
+  appendPendingLabel,
+  withNewLabel,
+} from "@/features/library/components/item-form/LabelsField/LabelsField.helpers.ts";
 import type { ILabelsFieldProps } from "@/features/library/components/item-form/LabelsField/LabelsField.interfaces.ts";
 
 export function LabelsField({ value, options, onChange }: ILabelsFieldProps) {
   const [text, setText] = useState("");
   const id = useId();
   const anchor = useComboboxAnchor();
+  const isAtLimit = value.length >= ITEM_LABELS_MAX;
+
+  function commitPending() {
+    const next = appendPendingLabel(value, text, ITEM_LABELS_MAX);
+    if (next !== value) {
+      onChange(next);
+    }
+    setText("");
+  }
 
   return (
     <Field>
@@ -34,11 +46,16 @@ export function LabelsField({ value, options, onChange }: ILabelsFieldProps) {
       >
         <ComboboxChips ref={anchor}>
           {value.map((label) => (
-            <ComboboxChip key={label} aria-label={label}>
+            <ComboboxChip key={label} aria-label={label} removeLabel={`Remove ${label}`}>
               {label}
             </ComboboxChip>
           ))}
-          <ComboboxChipsInput id={id} maxLength={LABEL_MAX_LENGTH} />
+          <ComboboxChipsInput
+            id={id}
+            maxLength={LABEL_MAX_LENGTH}
+            disabled={isAtLimit}
+            onBlur={commitPending}
+          />
         </ComboboxChips>
         <ComboboxContent anchor={anchor}>
           <ComboboxList>
@@ -51,6 +68,7 @@ export function LabelsField({ value, options, onChange }: ILabelsFieldProps) {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
+      {isAtLimit && <FieldDescription>Up to {ITEM_LABELS_MAX} labels.</FieldDescription>}
     </Field>
   );
 }

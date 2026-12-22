@@ -1,5 +1,4 @@
 import { ArrowUpIcon, SquareIcon } from "lucide-react";
-import { useState } from "react";
 
 import { QUESTION_MAX_LENGTH } from "@/api/chat/chat.constants.ts";
 import {
@@ -13,14 +12,15 @@ import type { IChatComposerProps } from "@/features/chat/components/composer/Cha
 import { ModelSelect } from "@/features/chat/components/composer/ModelSelect/index.ts";
 
 export function ChatComposer({
+  draft,
   model,
   isBusy,
   isDisabled,
+  onDraftChange,
   onModelChange,
   onSend,
   onStop,
 }: IChatComposerProps) {
-  const [draft, setDraft] = useState("");
   const question = draft.trim();
   const canSend = question !== "" && !isBusy && !isDisabled;
 
@@ -29,7 +29,7 @@ export function ChatComposer({
       return;
     }
     onSend(question);
-    setDraft("");
+    onDraftChange("");
   }
 
   return (
@@ -40,7 +40,7 @@ export function ChatComposer({
         placeholder="Ask a question"
         maxLength={QUESTION_MAX_LENGTH}
         className="max-h-40"
-        onChange={({ target }) => setDraft(target.value)}
+        onChange={({ target }) => onDraftChange(target.value)}
         onKeyDown={(event) => {
           if (isSendKey(event.nativeEvent)) {
             event.preventDefault();

@@ -21,10 +21,10 @@ export function LibraryContainer() {
   const { data: facets } = useFacets();
   const query = useItems(filters);
 
-  function handleChange(changes: IItemFilters) {
+  function handleChange(changes: IItemFilters, replace = false) {
     void navigate({
       search: (previous) => ({ ...previous, page: undefined, ...changes }),
-      replace: "q" in changes,
+      replace: replace || "q" in changes,
     });
   }
 
@@ -55,7 +55,10 @@ export function LibraryContainer() {
           return (
             <>
               <ItemList items={items} hasMatches={filters.q !== undefined} />
-              <PageControls {...pages} onPageChange={(page) => handleChange({ page })} />
+              <PageControls
+                {...pages}
+                onPageChange={(page, replace) => handleChange({ page }, replace)}
+              />
             </>
           );
         }}

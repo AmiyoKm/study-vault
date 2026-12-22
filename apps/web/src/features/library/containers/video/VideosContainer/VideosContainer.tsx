@@ -39,7 +39,9 @@ export function VideosContainer() {
               </CardGrid>
               <PageControls
                 {...pages}
-                onPageChange={(next) => void navigate({ search: { q, page: next } })}
+                onPageChange={(next, replace = false) =>
+                  void navigate({ search: { q, page: next }, replace })
+                }
               />
             </>
           );

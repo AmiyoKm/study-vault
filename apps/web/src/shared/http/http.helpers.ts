@@ -32,6 +32,9 @@ export function apiErrorMessage(error: unknown): string {
   if (!(error instanceof ApiError)) {
     return EHttpMessages.REQUEST_FAILED;
   }
+  if (isSessionExpired(error)) {
+    return EHttpMessages.SESSION_EXPIRED;
+  }
   return error.message;
 }
 

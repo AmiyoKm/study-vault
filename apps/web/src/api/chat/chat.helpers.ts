@@ -24,7 +24,7 @@ function useIsDisconnected(agent: ISocketStatus): boolean {
 export function useChatSession({ slug, initialMessages, readContext }: IChatSessionOptions) {
   const agent = useAgent({ agent: CHAT_AGENT, name: slug });
   const isDisconnected = useIsDisconnected(agent);
-  const { messages, sendMessage, stop, error, isStreaming, isRecovering } = useAgentChat({
+  const { messages, sendMessage, stop, error, status, isStreaming, isRecovering } = useAgentChat({
     agent,
     getInitialMessages: null,
     messages: initialMessages,
@@ -42,7 +42,7 @@ export function useChatSession({ slug, initialMessages, readContext }: IChatSess
     messages,
     error,
     isDisconnected,
-    isBusy: isStreaming || isRecovering,
+    isBusy: status === "submitted" || isStreaming || isRecovering,
     ask: (text: string) => void sendMessage({ text }),
     stop: () => void stop(),
   };

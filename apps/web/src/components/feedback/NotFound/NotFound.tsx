@@ -11,7 +11,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty.tsx";
 
-export function NotFoundContainer() {
+export function NotFound() {
   return (
     <AppPage title="Not found">
       <Empty>
