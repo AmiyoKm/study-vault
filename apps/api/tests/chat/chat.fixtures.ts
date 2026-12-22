@@ -52,11 +52,18 @@ export function lastToolResult(calls: IModelCall[]): string {
   return String(result?.content);
 }
 
-export function answerWebSearch(response: Response | Error): IWebRequest[] {
+export function answerWeb(
+  response: Response | Error,
+  pages: Record<string, string> = {},
+): IWebRequest[] {
   const requests: IWebRequest[] = [];
   const send = globalThis.fetch;
   async function answer(input: string | URL | Request, init?: RequestInit): Promise<Response> {
     const request = new Request(String(input), init);
+    const page = pages[request.url];
+    if (page) {
+      return new Response(page, { headers: { "content-type": "text/plain" } });
+    }
     if (request.url !== "https://api.tavily.com/search") {
       return send(request);
     }

@@ -3,7 +3,10 @@ import { getToolName, isTextUIPart, isToolUIPart, type UIMessage } from "ai";
 import { CHAT_TOOLS } from "@/api/chat/chat.constants.ts";
 import { EActivityStates } from "@/features/chat/components/message/ChatActivity/ChatActivity.enums.ts";
 import type { IChatActivityProps } from "@/features/chat/components/message/ChatActivity/ChatActivity.interfaces.ts";
-import { LAST_SLASH_PATTERN } from "@/features/chat/components/message/ChatMessage/ChatMessage.constants.ts";
+import {
+  FAILED_STATUS_MIN,
+  LAST_SLASH_PATTERN,
+} from "@/features/chat/components/message/ChatMessage/ChatMessage.constants.ts";
 import type { IMessageBlock } from "@/features/chat/components/message/ChatMessage/ChatMessage.interfaces.ts";
 import type { TMessagePart } from "@/features/chat/components/message/ChatMessage/ChatMessage.types.ts";
 
@@ -48,11 +51,20 @@ function toPartText(part: TMessagePart): string {
   return part.text;
 }
 
+function isFailedPage(output: unknown): boolean {
+  return Object.entries(output ?? {}).some(
+    ([name, value]) => name === "status" && Number(value) >= FAILED_STATUS_MIN,
+  );
+}
+
 function readWebUrls(part: TMessagePart): string[] {
   if (!isToolUIPart(part) || part.state !== "output-available") {
     return [];
   }
-  return [part.input, part.output].flat().map((value) => readDetail(value, "url"));
+  return [part.output]
+    .flat()
+    .filter((page) => !isFailedPage(page))
+    .flatMap((page) => [readDetail(page, "url"), readDetail(page, "finalUrl")]);
 }
 
 export function toSourceKey(href: string): string {

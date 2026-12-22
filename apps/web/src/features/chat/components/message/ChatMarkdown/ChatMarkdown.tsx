@@ -1,6 +1,7 @@
 import { Streamdown } from "streamdown";
 
 import {
+  HIDDEN_ELEMENTS,
   MARKDOWN_COMPONENTS,
   MARKDOWN_CONTROLS,
   MARKDOWN_LINK_SAFETY,
@@ -14,6 +15,7 @@ export function ChatMarkdown({ text, sources, isStreaming }: IChatMarkdownProps)
       components={MARKDOWN_COMPONENTS}
       controls={MARKDOWN_CONTROLS}
       linkSafety={MARKDOWN_LINK_SAFETY}
+      disallowedElements={HIDDEN_ELEMENTS}
       urlTransform={createLinkFilter(sources)}
       isAnimating={isStreaming}
     >

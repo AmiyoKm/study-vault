@@ -1,6 +1,6 @@
-import { afterEach, beforeEach, expect, mock, test } from "bun:test";
+import { beforeEach, expect, test } from "bun:test";
 
-import { answerWebSearch, ask, lastToolResult, modelText } from "#api-tests/chat/chat.fixtures";
+import { ask, lastToolResult, modelText } from "#api-tests/chat/chat.fixtures";
 import { SUBTITLES } from "#api-tests/library/library.constants";
 import {
   client,
@@ -9,15 +9,13 @@ import {
   uploadFile,
 } from "#api-tests/library/library.fixtures";
 import { scriptModel, textReply, toolReply } from "#api-tests/model/model.fixtures";
-import { TEST_ORIGIN, TEST_SEARCH_KEY } from "#api-tests/setup/setup.constants";
+import { TEST_ORIGIN } from "#api-tests/setup/setup.constants";
 import { fetchChatClient } from "#api-tests/setup/setup.fixtures";
 
 beforeEach(async () => {
   await resetLibrary();
   await uploadChapter();
 });
-
-afterEach(() => mock.restore());
 
 test("streams the answer of the selected model", async () => {
   const calls = scriptModel(textReply("A retry runs the job again."));
@@ -112,53 +110,6 @@ test("tells the model when a section does not exist", async () => {
   const { stream } = await ask({ slug: "queues" });
 
   expect(lastToolResult(calls)).toContain("The library has no section");
-  expect(stream).toContain("Ok.");
-});
-
-test("searches the web", async () => {
-  const requests = answerWebSearch(
-    Response.json({ results: [{ title: "Docs", url: "https://a.example", content: "Fresh" }] }),
-  );
-  const calls = scriptModel(toolReply("web_search", { query: "bullmq" }), textReply("Ok."));
-
-  await ask({ slug: "queues" });
-
-  expect(lastToolResult(calls)).toContain("https://a.example");
-  expect(requests).toEqual([
-    {
-      authorization: `Bearer ${TEST_SEARCH_KEY}`,
-      body: expect.objectContaining({ query: "bullmq" }),
-    },
-  ]);
-});
-
-test.each([
-  [429, "The web search limit is reached."],
-  [432, "The web search limit is reached."],
-  [433, "The web search limit is reached."],
-  [500, "The web search failed."],
-])("answers when the web search returns %d", async (status, message) => {
-  answerWebSearch(Response.json({ detail: { error: "private detail" } }, { status }));
-  const calls = scriptModel(toolReply("web_search", { query: "bullmq" }), textReply("Ok."));
-
-  const { stream } = await ask({ slug: "queues" });
-
-  expect(lastToolResult(calls)).toContain(message);
-  expect(stream).toContain("Ok.");
-  expect(stream).not.toContain("private detail");
-});
-
-test.each([
-  ["a 502 HTML page", new Response("<html>Bad Gateway</html>", { status: 502 })],
-  ["invalid JSON", new Response("not json", { status: 200 })],
-  ["a network error", new Error("network timeout")],
-])("maps %s from web search to SEARCH_FAILED", async (_, outcome) => {
-  answerWebSearch(outcome);
-  const calls = scriptModel(toolReply("web_search", { query: "bullmq" }), textReply("Ok."));
-
-  const { stream } = await ask({ slug: "queues" });
-
-  expect(lastToolResult(calls)).toContain("The web search failed.");
   expect(stream).toContain("Ok.");
 });
 

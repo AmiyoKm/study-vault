@@ -13,6 +13,8 @@ export const MARKDOWN_COMPONENTS: StreamdownProps["components"] = {
   h6: ChatHeading,
 };
 
+export const HIDDEN_ELEMENTS = ["img"];
+
 export const MARKDOWN_CONTROLS: StreamdownProps["controls"] = {
   table: false,
   code: { copy: true, download: false },

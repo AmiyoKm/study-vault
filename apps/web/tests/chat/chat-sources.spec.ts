@@ -22,7 +22,25 @@ const MESSAGES: UIMessage[] = [
         toolCallId: "2",
         state: "output-available",
         input: { url: "https://redis.io/docs?page=2" },
-        output: {},
+        output: { url: "https://redis.io/docs?page=2", status: 200 },
+      },
+      {
+        type: "tool-web_fetch",
+        toolCallId: "4",
+        state: "output-available",
+        input: { url: "https://old.example/docs" },
+        output: {
+          url: "https://old.example/docs",
+          finalUrl: "https://new.example/docs",
+          status: 200,
+        },
+      },
+      {
+        type: "tool-web_fetch",
+        toolCallId: "5",
+        state: "output-available",
+        input: { url: "https://gone.example/docs" },
+        output: { url: "https://gone.example/docs", status: 404 },
       },
       {
         type: "tool-web_fetch",
@@ -46,6 +64,8 @@ describe("createLinkFilter", () => {
     "https://kafka.apache.org/docs",
     "https://kafka.apache.org/docs/#intro",
     "https://redis.io/docs?page=2",
+    "https://old.example/docs",
+    "https://new.example/docs",
   ])("keeps %p", (url) => {
     expect(filterLink(url)).toBe(url);
   });
@@ -53,6 +73,7 @@ describe("createLinkFilter", () => {
   test.each([
     "https://redis.io/docs?page=3",
     "https://missing.example",
+    "https://gone.example/docs",
     "https://cdn.example/items/postgres-indexes",
     "https://kafka.apache.org",
   ])("drops %p, which no tool returned", (url) => {

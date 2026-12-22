@@ -29,8 +29,8 @@ A private online library for one user at `learn.amiyokumar.xyz`. It holds HTML c
 | Google login method in Cloudflare  | Done, tested                                                                 |
 | Tavily key in `apps/api/.dev.vars` | Done                                                                         |
 | Access application, policy, token  | Not started                                                                  |
-| R2                                 | Blocked. The owner must select "Activate R2" in the Cloudflare dashboard     |
-| Zero Trust plan                    | Blocked. The owner must select "Zero Trust Free" in the dashboard            |
+| R2                                 | Blocked. The owner must add a payment method and select "Activate R2"        |
+| Zero Trust plan                    | Blocked. The owner must add a payment method and select "Zero Trust Free"    |
 | D1 `study-vault`                   | Done. The migrations are applied                                             |
 | Secrets, domain                    | Not started                                                                  |
 | GitHub repository                  | Not created. The owner must confirm a private repository                     |
@@ -42,15 +42,15 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [x] Workspace, lint rules and Git hooks
 - [x] Upload, library, search, videos, dashboard, topics and Ask AI
 - [x] Code review and local QA, round 1
-- [x] Fixes from review and QA, rounds 1 and 2
-- [ ] Final QA of the fixes and third review
+- [x] Fixes from review and QA, rounds 1 to 3
+- [x] Second opinion on the fixes from a different model
 - [ ] Production deploy
 - [ ] 11 chapters and 39 videos in production
 - [ ] Production checks: login, range requests, CPU time, Ask AI
 
 ## Deploy steps
 
-Two dashboard steps are subscriptions, so the owner does them: activate R2 (`/r2/overview`) and select the Zero Trust Free plan (`/one/settings/account/plan`). Then do these steps in order:
+The owner does two steps in the dashboard first: activate R2 (`/r2/overview`) and select the Zero Trust Free plan (`/one/settings/account/plan`). Both cost $0 today, but Cloudflare asks for a card or PayPal. Cloudflare can charge that payment method for use above the free limits. Then do these steps in order:
 
 1. Create the R2 bucket: `bunx wrangler r2 bucket create study-vault --location apac`.
 2. In the dashboard, open Access controls. Create one service token. Store it in a file with mode 600.

@@ -1,7 +1,7 @@
 import type { Static, TSchema } from "@sinclair/typebox";
 import { Value } from "@sinclair/typebox/value";
-import { webFetchTool } from "agents/webfetch/ai-sdk";
-import { jsonSchema, tool } from "ai";
+import { type WebFetchToolInput, webFetchTool } from "agents/webfetch/ai-sdk";
+import { jsonSchema, type ToolExecutionOptions, tool } from "ai";
 
 import { EChatErrors } from "#api/modules/chat/domain/chat/chat.enums";
 import { ChatError } from "#api/modules/chat/domain/chat/chat.errors";
@@ -9,7 +9,9 @@ import { SECTION_TEXT_MAX } from "#api/modules/chat/domain/library/library.const
 import type { IChatLibrary } from "#api/modules/chat/domain/library/library.interfaces";
 import { ETools } from "#api/modules/chat/domain/tool/tool.enums";
 import { WEB_PAGE_CHARS } from "#api/modules/chat/domain/web/web.constants";
+import { isKnownUrl } from "#api/modules/chat/domain/web/web.helpers";
 import type { IWebSearch } from "#api/modules/chat/domain/web/web.interfaces";
+import { readKnownTexts } from "#api/modules/chat/infrastructure/tool/tool.parser";
 import { searchInput, sectionInput } from "#api/modules/chat/infrastructure/tool/tool.schema";
 import { bindings } from "#api/shared/bindings/bindings.client";
 
@@ -25,6 +27,7 @@ function toolInput<T extends TSchema>(schema: T) {
 }
 
 export function createChatTools(library: IChatLibrary, web: IWebSearch) {
+  const webFetch = webFetchTool({ binding: bindings.AI, pageChars: WEB_PAGE_CHARS });
   return {
     [ETools.SEARCH_LIBRARY]: tool({
       description:
@@ -49,6 +52,14 @@ export function createChatTools(library: IChatLibrary, web: IWebSearch) {
       inputSchema: toolInput(searchInput),
       execute: ({ query }) => web.search(query),
     }),
-    [ETools.WEB_FETCH]: webFetchTool({ binding: bindings.AI, pageChars: WEB_PAGE_CHARS }),
+    [ETools.WEB_FETCH]: {
+      ...webFetch,
+      execute: async (input: WebFetchToolInput, options: ToolExecutionOptions<unknown>) => {
+        if (!isKnownUrl(input.url, readKnownTexts(options.messages))) {
+          throw new ChatError(EChatErrors.UNKNOWN_URL);
+        }
+        return await webFetch.execute(input, options);
+      },
+    },
   };
 }

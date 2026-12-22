@@ -68,8 +68,9 @@ Days 4 to 10 and ClickHouse basics have timed narration in `career-os`. The load
 - The default model is `@cf/zai-org/glm-4.7-flash`. The picker also offers `@cf/openai/gpt-oss-120b`, which follows the tutor rules better.
 - The model gets the text that the reader selects. With no selection, it gets the section in view. It also gets the current time.
 - The tools are `search_library`, `read_item`, `web_search` (Tavily) and `web_fetch`. No tool can write data.
+- `web_fetch` opens only a URL that `web_search` returned or that the owner wrote. A web page thus cannot make the model send chat text to a different site.
 - One answer uses five steps at most. The last step has no tools, so the model must write an answer.
-- The panel shows a link only if it points to a chapter or if a tool returned its URL. It shows other links and images as plain text.
+- The panel shows a link only if it points to a chapter or if a tool returned its URL. It shows other links as plain text. It shows no images, because an image address can carry chat text to a different site.
 - The app stays on the Workers Free plan, so Workers AI stops at 10,000 neurons each day. The panel then shows "Daily AI limit reached. Resets at 00:00 UTC."
 
 The system prompt makes the model a tutor. It explains directly, gives a hint before the answer of an exercise, cites sources, and writes about 80% of its sentences in Simplified Technical English.
