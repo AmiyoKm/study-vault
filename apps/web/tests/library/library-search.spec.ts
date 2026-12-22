@@ -3,7 +3,7 @@ import { describe, expect, test } from "bun:test";
 import {
   hasFilters,
   toLibrarySearch,
-} from "@/features/library/containers/LibraryContainer/LibraryContainer.helpers.ts";
+} from "@/features/library/containers/list/LibraryContainer/LibraryContainer.helpers.ts";
 
 describe("toLibrarySearch", () => {
   test("keeps valid filters", () => {

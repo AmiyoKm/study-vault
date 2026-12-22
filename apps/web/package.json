@@ -7,7 +7,7 @@
     "build": "bun run routes && bun scripts/build.ts",
     "routes": "tsr generate",
     "test": "bun test",
-    "typecheck": "bun run routes && tsc --noEmit"
+    "typecheck": "bun run routes && tsc --noEmit && tsc --noEmit --project scripts"
   },
   "dependencies": {
     "@ai-sdk/react": "4.0.212",
@@ -15,6 +15,8 @@
     "@cloudflare/ai-chat": "0.13.0",
     "@elysia/eden": "catalog:",
     "@fontsource-variable/geist": "5.3.1",
+    "@shadcn/react": "0.3.1",
+    "@study-vault/api": "workspace:*",
     "@tanstack/react-query": "5.108.9",
     "@tanstack/react-router": "1.171.0",
     "agents": "0.37.1",
@@ -29,7 +31,6 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@study-vault/api": "workspace:*",
     "@tanstack/router-cli": "1.168.2",
     "@types/bun": "catalog:",
     "@types/react": "19.2.18",

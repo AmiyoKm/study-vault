@@ -1,0 +1,10 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+or {
+  JsxOpeningElement(name=$name),
+  JsxSelfClosingElement(name=$name)
+} where {
+  $name <: r"^(?:select|option|optgroup|datalist|NativeSelect.*)$",
+  register_diagnostic(span=$name, message="The browser draws this menu, so it ignores the theme. Use Select or Combobox from @/components/ui.")
+}

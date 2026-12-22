@@ -10,6 +10,9 @@ pre-commit:
     comments:
       glob: "*.{js,jsx,ts,tsx}"
       run: bun run lint:comments
+    slices:
+      glob: "*.{ts,tsx}"
+      run: bun run lint:slices
 
 commit-msg:
   commands:

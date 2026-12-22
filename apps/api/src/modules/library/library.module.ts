@@ -1,16 +1,17 @@
 import { Elysia } from "elysia";
 
-import { createReader } from "#api/modules/library/application/create-reader.use-case";
-import { LibraryError } from "#api/modules/library/domain/library.errors";
-import type { ILibrary, ILibraryReader } from "#api/modules/library/domain/library.interfaces";
-import { createFileController } from "#api/modules/library/http/file.controller";
-import { createItemController } from "#api/modules/library/http/item.controller";
-import { LIBRARY_ERROR_STATUS } from "#api/modules/library/http/library.constants";
-import { chapterParser } from "#api/modules/library/infrastructure/chapter.parser";
-import { fileStorage } from "#api/modules/library/infrastructure/file.storage";
-import { itemRepository } from "#api/modules/library/infrastructure/item.repository";
-import { searchRepository } from "#api/modules/library/infrastructure/search.repository";
-import { videoRepository } from "#api/modules/library/infrastructure/video.repository";
+import { createReader } from "#api/modules/library/application/reader/create-reader.use-case";
+import { LibraryError } from "#api/modules/library/domain/library/library.errors";
+import type { ILibrary } from "#api/modules/library/domain/library/library.interfaces";
+import type { ILibraryReader } from "#api/modules/library/domain/reader/reader.interfaces";
+import { createFileController } from "#api/modules/library/http/file/file.controller";
+import { createItemController } from "#api/modules/library/http/item/item.controller";
+import { LIBRARY_ERROR_STATUS } from "#api/modules/library/http/library/library.constants";
+import { chapterParser } from "#api/modules/library/infrastructure/chapter/chapter.parser";
+import { fileStorage } from "#api/modules/library/infrastructure/file/file.storage";
+import { itemRepository } from "#api/modules/library/infrastructure/item/item.repository";
+import { searchRepository } from "#api/modules/library/infrastructure/search/search.repository";
+import { videoRepository } from "#api/modules/library/infrastructure/video/video.repository";
 import type { TErrorBody } from "#api/shared/http/http.types";
 
 const library: ILibrary = {

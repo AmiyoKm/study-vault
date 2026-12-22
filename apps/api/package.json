@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/app.types.ts"
+    ".": "./src/app.types.ts",
+    "./chat/constants": "./src/modules/chat/domain/chat/chat.constants.ts",
+    "./chat/enums": "./src/modules/chat/domain/chat/chat.enums.ts"
   },
   "imports": {
     "#api/*": "./src/*.ts",
@@ -19,7 +21,6 @@
     "db:migrate:local": "wrangler d1 migrations apply DB --local"
   },
   "dependencies": {
-    "@ai-sdk/provider": "4.0.43",
     "@cloudflare/ai-chat": "0.13.0",
     "@sinclair/typebox": "0.34.52",
     "agents": "0.37.1",

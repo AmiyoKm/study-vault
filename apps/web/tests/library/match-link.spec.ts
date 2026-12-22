@@ -4,7 +4,7 @@ import {
   formatClock,
   toMatchTarget,
   toMatchTitle,
-} from "@/features/library/components/MatchLink/MatchLink.helpers.ts";
+} from "@/features/library/components/search/MatchLink/MatchLink.helpers.ts";
 
 describe("formatClock", () => {
   test.each([

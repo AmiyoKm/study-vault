@@ -1,0 +1,78 @@
+import type { IChapterSection } from "#api/modules/library/domain/chapter/chapter.interfaces";
+import type { ISearchMatch } from "#api/modules/library/domain/search/search.interfaces";
+
+export interface IItem {
+  id: number;
+  slug: string;
+  title: string;
+  topic: string;
+  labels: string[];
+}
+
+export interface IItemResult extends IItem {
+  matches: ISearchMatch[];
+}
+
+export interface IItemFilters {
+  label?: string | undefined;
+  topic?: string | undefined;
+}
+
+export interface IItemListRequest extends IItemFilters {
+  page: number;
+  pageSize: number;
+  q?: string | undefined;
+}
+
+export interface IItemSelection extends IItemFilters {
+  expression: string;
+}
+
+export interface IItemPageRequest extends IItemSelection {
+  page: number;
+  pageSize: number;
+}
+
+export interface IItemPage {
+  items: IItemResult[];
+  page: number;
+  pageSize: number;
+  total: number;
+}
+
+export interface IItemFacets {
+  labels: string[];
+  topics: string[];
+}
+
+export interface IItemChanges {
+  title?: string | undefined;
+  topic?: string | undefined;
+  labels?: string[] | undefined;
+}
+
+export interface IItemUpload {
+  html: File;
+  title: string;
+  topic: string;
+  labels?: string[] | undefined;
+}
+
+export interface IItemRecord {
+  slug: string;
+  title: string;
+  topic: string;
+  labels: string[] | undefined;
+  sections: IChapterSection[];
+  videoNames: string[];
+}
+
+export interface IItemRepository {
+  findPage: (request: IItemPageRequest) => Promise<IItem[]>;
+  count: (selection: IItemSelection) => Promise<number>;
+  findBySlug: (slug: string) => Promise<IItem | undefined>;
+  findFacets: () => Promise<IItemFacets>;
+  save: (record: IItemRecord) => Promise<void>;
+  update: (slug: string, changes: IItemChanges) => Promise<void>;
+  remove: (slug: string) => Promise<void>;
+}

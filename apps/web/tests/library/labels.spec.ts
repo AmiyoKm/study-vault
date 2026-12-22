@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { withNewLabel } from "@/features/library/components/LabelsField/LabelsField.helpers.ts";
+import { withNewLabel } from "@/features/library/components/item-form/LabelsField/LabelsField.helpers.ts";
 
 describe("withNewLabel", () => {
   test("offers the typed text as a new label", () => {

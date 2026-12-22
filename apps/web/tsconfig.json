@@ -8,5 +8,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "scripts", "tests"]
+  "include": ["src", "tests"]
 }

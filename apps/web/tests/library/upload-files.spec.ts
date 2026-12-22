@@ -3,7 +3,7 @@ import { describe, expect, test } from "bun:test";
 import {
   findUploadProblem,
   splitUploadFiles,
-} from "@/features/library/containers/UploadContainer/UploadContainer.helpers.ts";
+} from "@/features/library/containers/item-form/UploadContainer/UploadContainer.helpers.ts";
 
 function fileOf(name: string, size = 1): File {
   return Object.defineProperty(new File([], name), "size", { value: size });

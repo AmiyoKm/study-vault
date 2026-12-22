@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { toChapterSearch } from "@/features/library/containers/ChapterContainer/ChapterContainer.helpers.ts";
-import { ChapterContainer } from "@/features/library/containers/ChapterContainer/index.ts";
+import { ChapterContainer } from "@/features/library/containers/chapter/ChapterContainer/index.ts";
+import { toVideoTarget } from "@/shared/video/video.helpers.ts";
 
 export const Route = createFileRoute("/items/$slug")({
-  validateSearch: toChapterSearch,
+  validateSearch: toVideoTarget,
   component: ChapterContainer,
 });

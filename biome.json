@@ -392,6 +392,8 @@
       "includes": [
         "**/apps/web/src/features/**/components/*.tsx",
         "**/apps/web/src/features/**/containers/*.tsx",
+        "**/apps/web/src/features/*/components/*/*.tsx",
+        "**/apps/web/src/features/*/containers/*/*.tsx",
         "**/apps/web/src/features/*.tsx",
         "**/apps/web/src/features/*/*.tsx",
         "**/apps/web/src/components/layout/*.tsx"
@@ -419,6 +421,10 @@
         "!**/apps/web/src/components/ui/**",
         "!**/routeTree.gen.ts"
       ]
+    },
+    {
+      "path": "./tooling/biome-plugins/react/no-native-select.grit",
+      "includes": ["**/apps/web/src/**/*.tsx"]
     },
     {
       "path": "./tooling/biome-plugins/react/no-off-scale-spacing.grit",
@@ -1422,7 +1428,7 @@
                   },
                   {
                     "group": ["@/features/*/components/**", "@/components/**", "@/api/**"],
-                    "message": "Routes stay thin. Import one container from @/features/<feature>/containers/<Name>Container."
+                    "message": "Routes stay thin. Import one container from @/features/<feature>/containers/<group>/<Name>Container."
                   },
                   {
                     "group": ["@/api/client/**"],

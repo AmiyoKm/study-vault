@@ -25,9 +25,10 @@
     "lint": "biome ci --error-on-warnings .",
     "lint:files": "ls-lint",
     "lint:comments": "bun scripts/lint-comments.ts",
+    "lint:slices": "bun scripts/lint-slices.ts",
     "lint:fallow": "fallow --fail-on-issues",
     "format": "biome check --write .",
-    "check": "bun run --parallel lint lint:files lint:comments lint:fallow typecheck test && bun run build",
+    "check": "bun run --parallel lint lint:files lint:comments lint:slices lint:fallow typecheck test && bun run build",
     "prepare": "lefthook install"
   },
   "devDependencies": {

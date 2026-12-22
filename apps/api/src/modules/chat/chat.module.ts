@@ -2,14 +2,14 @@ import { AIChatAgent, type OnChatMessageOptions } from "@cloudflare/ai-chat";
 import { Value } from "@sinclair/typebox/value";
 import { createAI } from "agents/models/ai-sdk";
 
-import { answerQuestion } from "#api/modules/chat/application/answer-question.use-case";
-import { STORED_MESSAGES_MAX } from "#api/modules/chat/domain/chat.constants";
-import { EChatErrors } from "#api/modules/chat/domain/chat.enums";
-import { ChatError } from "#api/modules/chat/domain/chat.errors";
-import { chatRequest } from "#api/modules/chat/infrastructure/chat.schema";
-import { createChatTools } from "#api/modules/chat/infrastructure/chat.tools";
-import { chatLibrary } from "#api/modules/chat/infrastructure/library.client";
-import { tavilySearch } from "#api/modules/chat/infrastructure/tavily.client";
+import { answerQuestion } from "#api/modules/chat/application/answer/answer-question.use-case";
+import { STORED_MESSAGES_MAX } from "#api/modules/chat/domain/chat/chat.constants";
+import { EChatErrors } from "#api/modules/chat/domain/chat/chat.enums";
+import { ChatError } from "#api/modules/chat/domain/chat/chat.errors";
+import { chatRequest } from "#api/modules/chat/infrastructure/chat/chat.schema";
+import { createChatTools } from "#api/modules/chat/infrastructure/chat/chat.tools";
+import { chatLibrary } from "#api/modules/chat/infrastructure/library/library.client";
+import { tavilySearch } from "#api/modules/chat/infrastructure/web/web.client";
 
 const tools = createChatTools(chatLibrary, tavilySearch);
 
