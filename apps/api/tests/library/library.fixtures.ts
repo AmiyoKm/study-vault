@@ -42,7 +42,7 @@ export function uploadChapter({
   body = CHAPTER_BODY,
 }: IChapterInput = {}) {
   return client.api.items.post({
-    html: new File([`<html><body>${body}</body></html>`], name),
+    html: new File([`<html><head></head><body>${body}</body></html>`], name),
     title,
     topic,
     ...(day !== undefined && { day }),
