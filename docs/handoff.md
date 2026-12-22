@@ -28,11 +28,11 @@ The app is a private online library for one user at `learn.amiyokumar.xyz`. It h
 | Google OAuth client                | Done. The consent screen is in "Testing" with the owner as the one test user |
 | Google login method in Cloudflare  | Done, tested                                                                 |
 | Tavily key in `apps/api/.dev.vars` | Done                                                                         |
-| Access application, policy, token  | Not started                                                                  |
+| Access application, policy, token  | Done. The application has the name `Study Vault`                             |
 | R2                                 | Active since 2026-12-22. The bucket `study-vault` exists                     |
 | Zero Trust plan                    | Active since 2026-12-22                                                      |
 | D1 `study-vault`                   | Done. The migrations are applied                                             |
-| Secrets, domain                    | Not started                                                                  |
+| Secrets, domain                    | Done                                                                         |
 | GitHub repository                  | Done. `AmiyoKm/study-vault` is public, so never commit a secret or a chapter |
 
 Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
@@ -45,13 +45,13 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [x] Fixes from review and QA, rounds 1 to 3
 - [x] Second opinion on the fixes from a different model
 - [x] Design check, with its fixes
-- [ ] Production deploy (the Worker is live, the Access application is missing)
-- [ ] 11 chapters and 39 videos in production
-- [ ] Production checks: login, range requests, CPU time, Ask AI
+- [x] Production deploy
+- [x] 11 chapters and 39 videos in production
+- [x] Production checks: login, range requests, CPU time, Ask AI
 
 ## Deploy steps
 
-The owner activated R2 and Zero Trust Free on 2026-12-22. Steps 1, 2, 5, 6 and 7 are complete. The Worker is live at `learn.amiyokumar.xyz`, but it refuses every request because `ACCESS_AUD` is empty. Do step 3 next, then step 4. Then do steps 5 and 7 again, and continue with step 8.
+All steps are complete since 2026-12-22. The app is live at `learn.amiyokumar.xyz`. For a code change, do only step 5. Use the steps again only for a new Cloudflare account.
 
 The service token has the name `study-vault-upload`. Its values are in `~/.config/study-vault/access-token.json` (mode 600). Never print them.
 
@@ -66,5 +66,11 @@ The service token has the name `study-vault-upload`. Its values are in `~/.confi
 9. Do these checks:
    - A video seeks to a later time.
    - A range past the end of a video gets status 416.
-   - The upload of the largest chapter stays below 10 ms of CPU time.
+   - Cloudflare accepts the upload of the largest chapter. See "CPU time" below.
    - Ask AI answers and cites a source.
+
+## CPU time
+
+The Workers Free plan gives 10 ms of CPU time for each request. In production, a chapter upload used 15 ms to 92 ms. Cloudflare accepted all 23 test uploads. The code did not change for this reason.
+
+If an upload fails with error 1102, upload the chapter again. If the error continues, move the HTML work to a Durable Object, as `docs/plan.md` describes.

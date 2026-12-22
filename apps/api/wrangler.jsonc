@@ -18,7 +18,7 @@
   },
   "vars": {
     "ACCESS_TEAM_DOMAIN": "https://amiyo.cloudflareaccess.com",
-    "ACCESS_AUD": ""
+    "ACCESS_AUD": "eb3c333396aa4fb271c9fa87183e8321867c551f71768f3e6bff5d09dcd34d5e"
   },
   "d1_databases": [
     {

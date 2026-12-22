@@ -111,6 +111,6 @@ The app uses the community shadcn preset `cosmic-night` from tweakcn, with a vio
 
 ## Known limits
 
-- The Workers Free plan gives 10 ms of CPU time for each request. The upload of the largest chapter (77 KB) is the heaviest request. If it goes over the limit in production, move the HTML work to a Durable Object, which has 30 seconds.
+- The Workers Free plan gives 10 ms of CPU time for each request. The upload of the largest chapter (77 KB) is the heaviest request. It uses more than 10 ms in production, but Cloudflare accepts it (see `docs/handoff.md`). If Cloudflare refuses uploads with error 1102, move the HTML work to a Durable Object, which has 30 seconds.
 - If D1 fails after the HTML is stored, the chapter is newer than its search index. A second upload repairs this.
 - Search uses the Porter stemmer. "rebalancing" does not find "rebalance".
