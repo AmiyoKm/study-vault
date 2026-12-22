@@ -23,7 +23,7 @@ file(body=$program) where {
       not $filename <: r".*[/.](?:constants|keys)\.ts"
     },
     contains exported_literal() as $constant where {
-      not $filename <: r".*[/.](?:constants|keys|repository|client)\.ts"
+      not $filename <: r".*[/.](?:constants|keys|repository|client|storage|parser)\.ts"
     }
   },
   register_diagnostic(span=$constant, message="Constants must be declared only in .constants.ts files (query keys in .keys.ts).")

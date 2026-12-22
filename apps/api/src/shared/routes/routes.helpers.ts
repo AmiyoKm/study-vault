@@ -1,5 +1,11 @@
 import { ROUTES } from "#api/shared/routes/routes.constants";
 
-export function isApiPath(pathname: string): boolean {
-  return pathname === ROUTES.API_PREFIX || pathname.startsWith(`${ROUTES.API_PREFIX}/`);
+export function isAppPath(pathname: string): boolean {
+  return [ROUTES.API, ROUTES.CHAPTERS, ROUTES.MEDIA].some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
+export function itemPagePath(slug: string): string {
+  return `${ROUTES.ITEM_PAGE}/${slug}`;
 }

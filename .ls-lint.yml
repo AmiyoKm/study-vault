@@ -58,6 +58,7 @@ ls:
     .enums.ts: kebab-case
     .constants.ts: kebab-case
     .helpers.ts: kebab-case
+    .errors.ts: kebab-case
 
   apps/api/src/modules/*/application:
     .dir: regex:application
@@ -71,6 +72,9 @@ ls:
     .*.ts: regex:not-allowed-here
     .schema.ts: kebab-case
     .repository.ts: kebab-case
+    .storage.ts: kebab-case
+    .parser.ts: kebab-case
+    .table.ts: kebab-case
 
   apps/api/src/modules/*/http:
     .dir: regex:http

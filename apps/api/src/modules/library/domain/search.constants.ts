@@ -1,0 +1,2 @@
+export const SEARCH_MATCHES_PER_ITEM = 3;
+export const SEARCH_SNIPPET_TOKENS = 24;

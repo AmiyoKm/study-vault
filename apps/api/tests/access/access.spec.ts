@@ -1,40 +1,45 @@
 import { describe, expect, test } from "bun:test";
 
+import { createRemoteJWKSet } from "jose";
+
 import { hasValidAccessToken } from "#api/shared/access/access.helpers";
-import { requestWithToken, testAccessConfig } from "#api-tests/access/access.fixtures";
+import { TEST_ORIGIN } from "#api-tests/setup/setup.constants";
+import { accessTeamDomain, createToken, fetchWorker } from "#api-tests/setup/setup.fixtures";
 
-describe("hasValidAccessToken", () => {
+async function getStatus(token: string): Promise<number> {
+  const { status } = await fetchWorker(new URL("/api/items", TEST_ORIGIN), {
+    headers: { "Cf-Access-Jwt-Assertion": token },
+  });
+  return status;
+}
+
+describe("Cloudflare Access token", () => {
   test("accepts a token that the team signed for this application", async () => {
-    expect(await hasValidAccessToken(await requestWithToken(), testAccessConfig)).toBe(true);
+    expect(await getStatus(await createToken())).toBe(200);
   });
 
-  test("refuses a request with no token", async () => {
-    const request = new Request("https://vault.example.com/");
-
-    expect(await hasValidAccessToken(request, testAccessConfig)).toBe(false);
+  test.each([
+    ["a different application", { audience: "other" }],
+    ["a different team", { issuer: "https://other.example.com" }],
+    ["a session that ended", { expiresAt: "-1h" }],
+  ])("refuses a token for %s", async (_, claims) => {
+    expect(await getStatus(await createToken(claims))).toBe(403);
   });
 
-  test("refuses a token for a different application", async () => {
-    const request = await requestWithToken({ audience: "other" });
+  test("refuses a token with a changed signature", async () => {
+    const [header, payload] = (await createToken()).split(".");
+    const [, , signature] = (await createToken({ audience: "other" })).split(".");
 
-    expect(await hasValidAccessToken(request, testAccessConfig)).toBe(false);
-  });
-
-  test("refuses a token from a different team", async () => {
-    const request = await requestWithToken({ issuer: "https://other.example.com" });
-
-    expect(await hasValidAccessToken(request, testAccessConfig)).toBe(false);
-  });
-
-  test("refuses an expired token", async () => {
-    const request = await requestWithToken({ expiresAt: "-1h" });
-
-    expect(await hasValidAccessToken(request, testAccessConfig)).toBe(false);
+    expect(await getStatus([header, payload, signature].join("."))).toBe(403);
   });
 
   test("refuses a valid token when the audience setting is empty", async () => {
-    const config = { ...testAccessConfig, audience: "" };
+    const request = new Request(TEST_ORIGIN, {
+      headers: { "Cf-Access-Jwt-Assertion": await createToken() },
+    });
+    const getKey = createRemoteJWKSet(new URL("/cdn-cgi/access/certs", accessTeamDomain));
+    const config = { teamDomain: accessTeamDomain, audience: "", getKey };
 
-    expect(await hasValidAccessToken(await requestWithToken(), config)).toBe(false);
+    expect(await hasValidAccessToken(request, config)).toBe(false);
   });
 });

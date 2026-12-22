@@ -8,6 +8,20 @@
       "when": 1797936176641,
       "tag": "0000_create-items",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797937390508,
+      "tag": "0001_create-videos-and-labels",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797937390885,
+      "tag": "0002_create-search",
+      "breakpoints": true
     }
   ]
 }

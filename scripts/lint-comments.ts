@@ -1,5 +1,6 @@
 import { file, spawnSync } from "bun";
 
+import { existsSync } from "node:fs";
 import process from "node:process";
 
 import { parseSync } from "oxc-parser";
@@ -32,7 +33,7 @@ function listSourceFiles(): string[] {
   return result.stdout
     .toString()
     .split("\n")
-    .filter((path) => SOURCE_FILE.test(path))
+    .filter((path) => SOURCE_FILE.test(path) && existsSync(path))
     .filter((path) => !IGNORED_PREFIXES.some((prefix) => path.startsWith(prefix)));
 }
 

@@ -1,0 +1,6 @@
+engine biome(1.0)
+language js(typescript, jsx)
+
+`db.run($query)` where {
+  register_diagnostic(span=$query, message="Use a query builder (db.insert, db.update, db.delete). In db.batch, Drizzle cannot bind the parameters of db.run on D1, and the batch fails at run time.")
+}

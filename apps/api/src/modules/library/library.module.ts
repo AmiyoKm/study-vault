@@ -1,8 +1,36 @@
 import { Elysia } from "elysia";
 
+import { LibraryError } from "#api/modules/library/domain/library.errors";
+import type { ILibrary } from "#api/modules/library/domain/library.interfaces";
+import { createFileController } from "#api/modules/library/http/file.controller";
 import { createItemController } from "#api/modules/library/http/item.controller";
+import { LIBRARY_ERROR_STATUS } from "#api/modules/library/http/library.constants";
+import { chapterParser } from "#api/modules/library/infrastructure/chapter.parser";
+import { fileStorage } from "#api/modules/library/infrastructure/file.storage";
 import { itemRepository } from "#api/modules/library/infrastructure/item.repository";
+import { searchRepository } from "#api/modules/library/infrastructure/search.repository";
+import { videoRepository } from "#api/modules/library/infrastructure/video.repository";
+import type { TErrorBody } from "#api/shared/http/http.types";
 
-export const libraryModule = new Elysia({ name: "library" }).use(
-  createItemController(itemRepository),
-);
+const library: ILibrary = {
+  items: itemRepository,
+  videos: videoRepository,
+  search: searchRepository,
+  files: fileStorage,
+  parser: chapterParser,
+};
+
+export const libraryErrors = new Elysia({ name: "library.errors" })
+  .error({ LIBRARY: LibraryError })
+  .onError({ as: "scoped" }, ({ code, error, status }) => {
+    if (code !== "LIBRARY") {
+      return undefined;
+    }
+    return status(LIBRARY_ERROR_STATUS[error.reason], {
+      message: error.reason,
+    } satisfies TErrorBody);
+  });
+
+export const libraryModule = new Elysia({ name: "library" })
+  .use(createItemController(library))
+  .use(createFileController(library));

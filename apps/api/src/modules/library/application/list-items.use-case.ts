@@ -1,16 +1,27 @@
-import type {
-  IItemPage,
-  IItemPageRequest,
-  IItemRepository,
-} from "#api/modules/library/domain/item.interfaces";
+import { toSearchExpression } from "#api/modules/library/domain/item.helpers";
+import type { IItemListRequest, IItemPage } from "#api/modules/library/domain/item.interfaces";
+import type { ILibrary } from "#api/modules/library/domain/library.interfaces";
 
 export async function listItems(
-  repository: IItemRepository,
-  { page, pageSize }: IItemPageRequest,
+  { items, search }: ILibrary,
+  { page, pageSize, q = "", ...filters }: IItemListRequest,
 ): Promise<IItemPage> {
-  const [items, total] = await Promise.all([
-    repository.findPage({ page, pageSize }),
-    repository.count(),
+  const expression = toSearchExpression(q);
+  if (q.trim() && !expression) {
+    return { items: [], page, pageSize, total: 0 };
+  }
+  const [found, total] = await Promise.all([
+    items.findPage({ ...filters, expression, page, pageSize }),
+    items.count({ ...filters, expression }),
   ]);
-  return { items, page, pageSize, total };
+  const matches = await search.findMatches(
+    expression,
+    found.map((item) => item.id),
+  );
+  return {
+    items: found.map((item) => ({ ...item, matches: matches.get(item.id) ?? [] })),
+    page,
+    pageSize,
+    total,
+  };
 }

@@ -33,7 +33,7 @@
       "arrowParentheses": "always",
       "bracketSpacing": true
     },
-    "globals": ["IS_LOCAL"]
+    "globals": ["IS_LOCAL", "HTMLRewriter"]
   },
   "css": {
     "parser": {
@@ -606,6 +606,10 @@
       "includes": ["**/apps/api/src/**/*.ts", "!**/*.d.ts"]
     },
     {
+      "path": "./tooling/biome-plugins/api/no-raw-db-run.grit",
+      "includes": ["**/apps/api/src/**/*.ts", "!**/*.d.ts"]
+    },
+    {
       "path": "./tooling/biome-plugins/api/no-disabled-aot.grit",
       "includes": ["**/apps/api/src/**/*.ts", "!**/*.d.ts"]
     },
@@ -661,6 +665,7 @@
       "preset": "all",
       "complexity": {
         "noStaticOnlyClass": "off",
+        "noUselessUndefined": "off",
         "noExcessiveCognitiveComplexity": {
           "level": "error",
           "options": {
@@ -962,6 +967,12 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["**/apps/*/tests/**"],
+      "linter": {
+        "rules": { "complexity": { "noExcessiveLinesPerFunction": "off" } }
+      }
+    },
     {
       "includes": ["**/apps/*/src/**"],
       "linter": {

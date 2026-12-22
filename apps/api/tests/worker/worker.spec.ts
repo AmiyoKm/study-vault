@@ -1,20 +1,33 @@
 import { describe, expect, test } from "bun:test";
 
-import { env } from "cloudflare:workers";
+import { TEST_ORIGIN } from "#api-tests/setup/setup.constants";
+import { createToken, fetchWorker } from "#api-tests/setup/setup.fixtures";
 
-import worker from "#api/worker";
-import { requestWithToken } from "#api-tests/access/access.fixtures";
+async function get(path: string): Promise<Response> {
+  return fetchWorker(new URL(path, TEST_ORIGIN), {
+    headers: { "Cf-Access-Jwt-Assertion": await createToken() },
+  });
+}
 
 describe("worker", () => {
-  test.each(["/", "/api/items", "/assets/index.js"])("denies %s without a token", async (path) => {
-    const response = await worker.fetch(new Request(`https://vault.example.com${path}`), env);
+  test.each(["/", "/api/items", "/assets/index.js", "/c/queues/", "/media/queues-ch1.mp4"])(
+    "denies %s without a token",
+    async (path) => {
+      expect((await fetchWorker(new URL(path, TEST_ORIGIN))).status).toBe(403);
+    },
+  );
 
-    expect(response.status).toBe(403);
+  test.each(["/", "/items/queues"])("sends the web app for %s", async (path) => {
+    const response = await get(path);
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toContain("text/html");
   });
 
-  test("denies a token that Cloudflare Access did not sign", async () => {
-    const response = await worker.fetch(await requestWithToken(), env);
+  test("returns a JSON error for an unknown API path", async () => {
+    const response = await get("/api/unknown");
 
-    expect(response.status).toBe(403);
+    expect(response.status).toBe(404);
+    expect(await response.json()).toEqual({ message: "Not found" });
   });
 });

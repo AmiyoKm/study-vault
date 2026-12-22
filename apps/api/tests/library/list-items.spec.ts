@@ -1,14 +1,11 @@
 import { beforeEach, describe, expect, test } from "bun:test";
 
-import { treaty } from "@elysia/eden";
+import { client, insertItems, resetLibrary } from "#api-tests/library/library.fixtures";
 
-import { createApp } from "#api/app";
-import { insertItems, resetItems } from "#api-tests/library/library.fixtures";
-
-const { api } = treaty(createApp(), { parseDate: false });
+const { api } = client;
 
 describe("GET /api/items", () => {
-  beforeEach(resetItems);
+  beforeEach(resetLibrary);
 
   test("returns an empty page when the library is empty", async () => {
     const { data } = await api.items.get({ query: { page: 1, pageSize: 50 } });
@@ -27,7 +24,7 @@ describe("GET /api/items", () => {
     expect(second.data?.total).toBe(3);
   });
 
-  test("does not return the storage key", async () => {
+  test("returns only the public fields", async () => {
     await insertItems(1);
 
     const { data } = await api.items.get({ query: { page: 1, pageSize: 1 } });
@@ -38,6 +35,8 @@ describe("GET /api/items", () => {
       title: "Chapter 1",
       topic: "SQL",
       day: 1,
+      labels: [],
+      matches: [],
     });
   });
 
