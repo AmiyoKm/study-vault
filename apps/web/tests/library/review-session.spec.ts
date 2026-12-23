@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { ignoreAnswered } from "@/api/cards/cards.helpers.ts";
+import { ignoreAnswered, toCardQuery } from "@/api/cards/cards.helpers.ts";
 import { toTrapNote } from "@/features/library/components/review/CardTile/CardTile.helpers.ts";
 import { toReviewSteps } from "@/features/library/components/review/ReviewSteps/ReviewSteps.helpers.ts";
 import { toReviewLabel } from "@/features/library/containers/dashboard/DashboardContainer/DashboardContainer.helpers.ts";
@@ -39,5 +39,7 @@ test("shows the days that a trap still needs", () => {
 
 test("reads the trap filter and drops unknown values", () => {
   expect(toCardSearch({ isTrap: true, page: 2 })).toEqual({ isTrap: true, page: 2 });
+  expect(toCardQuery({ isTrap: true, page: 2 })).toEqual({ isTrap: true, page: 2, pageSize: 50 });
+  expect(toCardQuery({})).toEqual({ page: 1, pageSize: 50 });
   expect(toCardSearch({ isTrap: "yes" })).toEqual({ isTrap: undefined, page: undefined });
 });

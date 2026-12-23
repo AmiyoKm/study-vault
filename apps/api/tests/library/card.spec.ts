@@ -108,6 +108,29 @@ describe("/api/cards", () => {
     expect((await api.cards.due.get()).data?.total).toBe(12);
   });
 
+  test("leaves the least late card for the next session", async () => {
+    const ids = await Array.fromAsync(
+      Array.from({ length: 11 }, (_, index) => index + 1),
+      (number) => createCard(`Q${number}`),
+    );
+    await Promise.all(ids.map((id) => answerCard(id, false, false)));
+    const [leastLate = 0, ...others] = ids;
+    await setDaysSinceReview(leastLate, 1);
+    await Promise.all(others.map((id) => setDaysSinceReview(id, 2)));
+
+    expect(await listDuePrompts()).not.toContain("Q1");
+  });
+
+  test("lists the traps or the other cards", async () => {
+    const trap = await createCard("trap");
+    await createCard("other");
+    await answerCard(trap, true, false);
+
+    const others = await api.cards.get({ query: { page: 1, pageSize: 50, isTrap: false } });
+    expect(await listTraps()).toMatchObject({ cards: [{ prompt: "trap" }], total: 1 });
+    expect(others.data).toMatchObject({ cards: [{ prompt: "other" }], total: 1 });
+  });
+
   test("mixes the new cards in each session", async () => {
     for (const number of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
       await createCard(`Q${number}`);
