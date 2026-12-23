@@ -8,6 +8,7 @@ import { ReviewEnd } from "@/features/library/components/review/ReviewEnd/index.
 import { ReviewSteps } from "@/features/library/components/review/ReviewSteps/index.ts";
 import type { ISessionContainerProps } from "@/features/library/containers/review/SessionContainer/SessionContainer.interfaces.ts";
 import { apiErrorMessage } from "@/shared/http/http.helpers.ts";
+import { useSingleSubmit } from "@/shared/query/query.helpers.ts";
 
 export function SessionContainer({
   queue: { cards, total },
@@ -17,6 +18,10 @@ export function SessionContainer({
   const [results, setResults] = useState<boolean[]>([]);
   const [isSure, setIsSure] = useState<boolean | null>(null);
   const { mutate, isPending, error } = useAnswerCard();
+  const submit = useSingleSubmit(mutate, ({ isCorrect }) => {
+    setResults([...results, isCorrect]);
+    setIsSure(null);
+  });
 
   const card = cards[results.length];
   if (!card) {
@@ -35,15 +40,7 @@ export function SessionContainer({
     if (!card || isSure === null) {
       return;
     }
-    mutate(
-      { id: card.id, isSure, isCorrect },
-      {
-        onSuccess: () => {
-          setResults([...results, isCorrect]);
-          setIsSure(null);
-        },
-      },
-    );
+    submit({ id: card.id, isSure, isCorrect });
   }
 
   return (

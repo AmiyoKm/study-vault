@@ -23,7 +23,7 @@ export function createQueryClient(): QueryClient {
 
 export function useSingleSubmit<TData, TVariables, TContext>(
   mutate: UseMutateFunction<TData, Error, TVariables, TContext>,
-  onSuccess: () => void,
+  onSuccess: (variables: TVariables) => void,
 ): (variables: TVariables) => void {
   const isSubmitting = useRef<boolean>(false);
 
@@ -36,6 +36,6 @@ export function useSingleSubmit<TData, TVariables, TContext>(
       return;
     }
     isSubmitting.current = true;
-    mutate(variables, { onSuccess, onSettled: handleSettled });
+    mutate(variables, { onSuccess: () => onSuccess(variables), onSettled: handleSettled });
   };
 }
