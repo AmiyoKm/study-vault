@@ -31,7 +31,7 @@ export function ReviewEnd({
       </EmptyHeader>
       {hasMore && (
         <EmptyContent>
-          <Button variant="outline" disabled={isLoading} onClick={onContinue}>
+          <Button variant="outline" className="h-11" disabled={isLoading} onClick={onContinue}>
             {isLoading && <Spinner data-icon="inline-start" />}
             Continue
           </Button>
