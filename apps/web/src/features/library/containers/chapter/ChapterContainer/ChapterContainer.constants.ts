@@ -3,4 +3,5 @@ import { EChapterPanel } from "@/features/library/containers/chapter/ChapterCont
 export const PANEL_TITLE: Record<EChapterPanel, string> = {
   [EChapterPanel.CHAT]: "Ask AI",
   [EChapterPanel.NOTES]: "Notes",
+  [EChapterPanel.TRANSCRIPT]: "Transcript",
 };

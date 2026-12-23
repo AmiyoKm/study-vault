@@ -19,3 +19,20 @@ export function useVideos({ q, page = 1 }: IVideoFilters) {
     placeholderData: keepPreviousData,
   });
 }
+
+export function useItemVideos(slug: string) {
+  return useQuery({
+    queryKey: videoKeys.byItem(slug),
+    queryFn: ({ signal }) => ensureOk(api.items({ slug }).videos.get({ fetch: { signal } })),
+    enabled: slug.length > 0,
+  });
+}
+
+export function useVideoSubtitles(fileName: string) {
+  return useQuery({
+    queryKey: videoKeys.subtitles(fileName),
+    queryFn: ({ signal }) =>
+      ensureOk(api.videos({ name: fileName }).subtitles.get({ fetch: { signal } })),
+    enabled: fileName.length > 0,
+  });
+}

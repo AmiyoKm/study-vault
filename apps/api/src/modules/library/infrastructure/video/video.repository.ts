@@ -1,4 +1,4 @@
-import { and, asc, count, eq, inArray, ne, or, type SQL, sql } from "drizzle-orm";
+import { and, asc, count, eq, inArray, isNotNull, ne, or, type SQL, sql } from "drizzle-orm";
 
 import type {
   IVideoPageRequest,
@@ -54,6 +54,50 @@ export const videoRepository: IVideoRepository = {
     ]);
     return { videos: rows, page, pageSize, total: totals?.total ?? 0 };
   },
+  findByItemSlug: async (slug) => {
+    const [[item], rows] = await db.batch([
+      db.select({ id: items.id }).from(items).where(eq(items.slug, slug)).limit(1),
+      db
+        .select({
+          fileName: videos.fileName,
+          title: videos.title,
+          position: videos.position,
+          resumeSeconds: videos.resumeSeconds,
+          isWatched: videos.isWatched,
+          hasSubtitles: sql<number>`exists (
+            select 1 from search
+            where search.video_id = ${videos.id} and search.start_seconds is not null
+          )`,
+        })
+        .from(videos)
+        .innerJoin(items, eq(items.id, videos.itemId))
+        .where(eq(items.slug, slug))
+        .orderBy(asc(videos.position), asc(videos.id)),
+    ]);
+    if (!item) {
+      return null;
+    }
+    return rows.map((row) => ({ ...row, hasSubtitles: Boolean(row.hasSubtitles) }));
+  },
+  findSubtitles: async (name) => {
+    const [video] = await db
+      .select({ id: videos.id, fileName: videos.fileName, title: videos.title })
+      .from(videos)
+      .where(eq(videos.fileName, name))
+      .limit(1);
+    if (!video) {
+      return null;
+    }
+    const rows = await db
+      .select({ startSeconds: search.startSeconds, text: search.body })
+      .from(search)
+      .where(and(eq(search.videoId, video.id), isNotNull(search.startSeconds)))
+      .orderBy(asc(search.startSeconds), asc(sql`rowid`));
+    const cues = rows
+      .filter((row): row is { startSeconds: number; text: string } => row.startSeconds !== null)
+      .map((row) => ({ startSeconds: Number(row.startSeconds), text: row.text }));
+    return { fileName: video.fileName, title: video.title, cues };
+  },
   saveProgress: async (name, progress, isNearEnd) => {
     const rows = await db
       .update(videos)
@@ -67,13 +111,8 @@ export const videoRepository: IVideoRepository = {
     return rows.length > 0;
   },
   findNames: async (slug) => {
-    const rows = await db
-      .select({ fileName: videos.fileName })
-      .from(videos)
-      .innerJoin(items, eq(items.id, videos.itemId))
-      .where(eq(items.slug, slug))
-      .orderBy(asc(videos.position));
-    return rows.map((row) => row.fileName);
+    const rows = await videoRepository.findByItemSlug(slug);
+    return rows?.map((row) => row.fileName) ?? [];
   },
   isUsedElsewhere: async (slug, names) => {
     const rows = await db

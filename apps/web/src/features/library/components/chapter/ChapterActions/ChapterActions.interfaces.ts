@@ -4,6 +4,7 @@ export interface IChapterActionsProps {
   isSaved: boolean;
   isCompleted: boolean;
   hasHeadings: boolean;
+  hasVideos: boolean;
   isOutlineOpen: boolean;
   outlineId: string;
   activePanel: EChapterPanel | null;

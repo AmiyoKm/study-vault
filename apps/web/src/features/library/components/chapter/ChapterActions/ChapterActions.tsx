@@ -1,6 +1,7 @@
 import {
   BookmarkCheckIcon,
   BookmarkIcon,
+  CaptionsIcon,
   CircleCheckBigIcon,
   CircleIcon,
   ListIcon,
@@ -9,24 +10,17 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button.tsx";
+import {
+  ACTIVE_PANEL_CLASS,
+  ACTIVE_TOGGLE_CLASS,
+} from "@/features/library/components/chapter/ChapterActions/ChapterActions.constants.ts";
 import type { IChapterActionsProps } from "@/features/library/components/chapter/ChapterActions/ChapterActions.interfaces.ts";
 import { ChapterMenu } from "@/features/library/components/chapter/ChapterMenu/index.ts";
 import { EChapterPanel } from "@/features/library/containers/chapter/ChapterContainer/ChapterContainer.enums.ts";
 
-export function ChapterActions({
-  isSaved,
-  isCompleted,
-  hasHeadings,
-  isOutlineOpen,
-  outlineId,
-  activePanel,
-  onSaveToggle,
-  onCompleteToggle,
-  onOutlineToggle,
-  onPanelToggle,
-  onEdit,
-  onDelete,
-}: IChapterActionsProps) {
+export function ChapterActions(props: IChapterActionsProps) {
+  const { isSaved, isCompleted, hasHeadings, hasVideos, isOutlineOpen, outlineId, activePanel } =
+    props;
   return (
     <>
       {hasHeadings && (
@@ -36,9 +30,21 @@ export function ChapterActions({
           aria-label="Contents"
           aria-expanded={isOutlineOpen}
           {...(isOutlineOpen && { "aria-controls": outlineId })}
-          onClick={onOutlineToggle}
+          onClick={props.onOutlineToggle}
         >
           <ListIcon />
+        </Button>
+      )}
+      {hasVideos && (
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Transcript"
+          aria-expanded={activePanel === EChapterPanel.TRANSCRIPT}
+          className={ACTIVE_PANEL_CLASS}
+          onClick={() => props.onPanelToggle(EChapterPanel.TRANSCRIPT)}
+        >
+          <CaptionsIcon />
         </Button>
       )}
       <Button
@@ -46,8 +52,8 @@ export function ChapterActions({
         size="icon"
         aria-label="Notes"
         aria-expanded={activePanel === EChapterPanel.NOTES}
-        className="aria-expanded:bg-secondary aria-expanded:text-secondary-foreground"
-        onClick={() => onPanelToggle(EChapterPanel.NOTES)}
+        className={ACTIVE_PANEL_CLASS}
+        onClick={() => props.onPanelToggle(EChapterPanel.NOTES)}
       >
         <StickyNoteIcon />
       </Button>
@@ -55,8 +61,8 @@ export function ChapterActions({
         variant="ghost"
         aria-label="Ask AI"
         aria-expanded={activePanel === EChapterPanel.CHAT}
-        className="aria-expanded:bg-secondary aria-expanded:text-secondary-foreground"
-        onClick={() => onPanelToggle(EChapterPanel.CHAT)}
+        className={ACTIVE_PANEL_CLASS}
+        onClick={() => props.onPanelToggle(EChapterPanel.CHAT)}
       >
         <MessageCircleIcon data-icon="inline-start" />
         <span className="hidden sm:inline">Ask AI</span>
@@ -66,8 +72,8 @@ export function ChapterActions({
         size="icon"
         aria-label="Mark complete"
         aria-pressed={isCompleted}
-        className="aria-pressed:bg-secondary aria-pressed:text-secondary-foreground hidden sm:inline-flex"
-        onClick={onCompleteToggle}
+        className={ACTIVE_TOGGLE_CLASS}
+        onClick={props.onCompleteToggle}
       >
         {isCompleted && <CircleCheckBigIcon />}
         {!isCompleted && <CircleIcon />}
@@ -77,20 +83,13 @@ export function ChapterActions({
         size="icon"
         aria-label="Save"
         aria-pressed={isSaved}
-        className="aria-pressed:bg-secondary aria-pressed:text-secondary-foreground hidden sm:inline-flex"
-        onClick={onSaveToggle}
+        className={ACTIVE_TOGGLE_CLASS}
+        onClick={props.onSaveToggle}
       >
         {isSaved && <BookmarkCheckIcon />}
         {!isSaved && <BookmarkIcon />}
       </Button>
-      <ChapterMenu
-        isSaved={isSaved}
-        isCompleted={isCompleted}
-        onSaveToggle={onSaveToggle}
-        onCompleteToggle={onCompleteToggle}
-        onEdit={onEdit}
-        onDelete={onDelete}
-      />
+      <ChapterMenu {...props} />
     </>
   );
 }

@@ -52,8 +52,30 @@ export interface IVideoPage {
   total: number;
 }
 
+export interface IVideoSubtitleCue {
+  startSeconds: number;
+  text: string;
+}
+
+export interface IVideoSubtitles {
+  fileName: string;
+  title: string;
+  cues: IVideoSubtitleCue[];
+}
+
+export interface IItemVideo {
+  fileName: string;
+  title: string;
+  position: number;
+  resumeSeconds: number;
+  isWatched: boolean;
+  hasSubtitles: boolean;
+}
+
 export interface IVideoRepository {
   findPage: (request: IVideoPageRequest) => Promise<IVideoPage>;
+  findByItemSlug: (slug: string) => Promise<IItemVideo[] | null>;
+  findSubtitles: (name: string) => Promise<IVideoSubtitles | null>;
   saveProgress: (name: string, progress: IVideoProgress, isNearEnd: boolean) => Promise<boolean>;
   findNames: (slug: string) => Promise<string[]>;
   isUsedElsewhere: (slug: string, names: string[]) => Promise<boolean>;

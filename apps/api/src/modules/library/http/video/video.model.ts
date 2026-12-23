@@ -40,3 +40,27 @@ export const videoListResponse = t.Object({
   pageSize: t.Integer(),
   total: t.Integer(),
 });
+
+export const itemVideosResponse = t.Object({
+  videos: t.Array(
+    t.Object({
+      fileName: t.String({ maxLength: Number.MAX_SAFE_INTEGER }),
+      title: t.String({ maxLength: Number.MAX_SAFE_INTEGER }),
+      position: t.Integer(),
+      resumeSeconds: t.Integer(),
+      isWatched: t.Boolean(),
+      hasSubtitles: t.Boolean(),
+    }),
+  ),
+});
+
+export const videoSubtitlesResponse = t.Object({
+  fileName: t.String({ maxLength: Number.MAX_SAFE_INTEGER }),
+  title: t.String({ maxLength: Number.MAX_SAFE_INTEGER }),
+  cues: t.Array(
+    t.Object({
+      startSeconds: t.Number(),
+      text: t.String({ maxLength: Number.MAX_SAFE_INTEGER }),
+    }),
+  ),
+});

@@ -54,7 +54,9 @@ R2 keys come from the server: `items/<slug>.html` and `media/<file name>`. The s
 | `POST /api/items/:slug/annotations` | Create a highlight or video bookmark for an item                                    |
 | `PATCH /api/annotations/:id`        | Update the note text of an annotation                                               |
 | `DELETE /api/annotations/:id`       | Delete an annotation                                                                |
+| `GET /api/items/:slug/videos`       | List videos of an item with subtitle availability                                   |
 | `GET /api/videos`                   | List videos, with pages. Query: `page`, `pageSize`, `q`                             |
+| `GET /api/videos/:name/subtitles`   | List ordered subtitle cues for one video                                            |
 | `PUT /api/videos/:name/progress`    | Save the resume time. At 90% the video counts as watched                            |
 | `GET /api/dashboard`                | Get the videos in progress, suggestions, topics and recent items                    |
 | `GET /api/facets`                   | List topics with their icons, and labels                                            |

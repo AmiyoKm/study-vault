@@ -11,6 +11,7 @@ import { apiErrorMessage } from "@/shared/http/http.helpers.ts";
 export function ActionsContainer({
   item,
   hasHeadings,
+  hasVideos,
   isOutlineOpen,
   outlineId,
   activePanel,
@@ -47,6 +48,7 @@ export function ActionsContainer({
         isSaved={isSaved}
         isCompleted={isCompleted}
         hasHeadings={hasHeadings}
+        hasVideos={hasVideos}
         isOutlineOpen={isOutlineOpen}
         outlineId={outlineId}
         activePanel={activePanel}

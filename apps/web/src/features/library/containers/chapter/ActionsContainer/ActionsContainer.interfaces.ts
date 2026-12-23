@@ -4,6 +4,7 @@ import type { EChapterPanel } from "@/features/library/containers/chapter/Chapte
 export interface IActionsContainerProps {
   item: Pick<TItem, "slug" | "title" | "topic" | "labels" | "isSaved" | "isCompleted">;
   hasHeadings: boolean;
+  hasVideos: boolean;
   isOutlineOpen: boolean;
   outlineId: string;
   activePanel: EChapterPanel | null;
