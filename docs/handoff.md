@@ -55,14 +55,14 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [x] Trap list: a wrong and sure card returns until it is right on 3 days
 - [x] Cards with each chapter: `PUT /api/items/:slug/cards`
 - [x] Mastery by topic: the score on each topic tile of the dashboard
-- [x] Weekly plan and job tasks: `/plan`, `/jobs`, the evening cron, email and notifications. Built on branch `feature/weekly-plan`. QA, the 3-pass review and QA of the fixes are done. Not committed and not deployed
+- [x] Weekly plan and job tasks: `/plan`, `/jobs`, the evening cron, email and notifications. QA, the 3-pass review and QA of the fixes are done. Deployed on 2026-12-23
 - [x] `plan-week` and `short-lesson` skills in `career-os`, tested against the local app
+- [x] Sunday schedule of the agent: 10:00 Dhaka time, first run on 2026-12-27
 - [ ] Production setup of the weekly plan (next section)
-- [ ] Sunday schedule of the agent, after the deploy
 
 ## Production setup of the weekly plan
 
-Do these steps in order. Steps 1 and 2 need the owner.
+Steps 3, 4, 5 and 8 are complete since 2026-12-23. Steps 1, 2 and 6 need the owner. Step 7 is open.
 
 1. In the Cloudflare dashboard, add `amiyokumar.xyz` as a sending domain of Email Service. Then add the address of the owner as a destination address, and confirm it from the email that arrives. The Free plan sends only to confirmed addresses.
 2. Sign in to the personal Google account for the calendar. The steps are in "Setup" of the `plan-week` skill.
