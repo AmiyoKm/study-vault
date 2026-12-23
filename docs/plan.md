@@ -95,6 +95,7 @@ The chapters come from the `career-os` repository. The chapters for days 4 to 10
 - The FSRS-6 model of `ts-fsrs` gives the next day of the card. Wrong is the grade Again, right but not sure is Hard, and right and sure is Good.
 - A card returns after 1 to 14 days, so that each card returns before the interviews.
 - A wrong and sure answer makes the card a trap. A trap returns each day until the owner is right on 3 different days.
+- Mastery is the share of the cards of a topic whose last answer was right and sure. A card with no answer is not mastered. Pages read do not change the score.
 - A study day starts at 04:00 in Dhaka.
 - The server refuses an answer for a card that is not due. A second tap thus changes nothing.
 
@@ -120,7 +121,7 @@ The system prompt makes the model a tutor:
 The app uses the community shadcn preset `cosmic-night` from tweakcn, with a violet accent and the Plus Jakarta Sans typeface. The owner found the earlier black and white preset too plain.
 
 - A sidebar holds the pages and the topics. On a phone it is a sheet.
-- The dashboard shows the video to continue, suggestions, progress for each topic and recent items.
+- The dashboard shows the video to continue, suggestions, progress and mastery for each topic, and recent items.
 - Each topic has a color and an icon. The owner can change the icon from the sidebar.
 - Chapters have no images, so the app draws a cover in SVG. The topic sets the motif and the slug sets the variation.
 - A review shows one card at a time, in the color of its topic.

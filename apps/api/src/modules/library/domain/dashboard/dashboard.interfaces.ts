@@ -18,6 +18,8 @@ export interface ITopicProgress {
   itemCount: number;
   openedItemCount: number;
   completedItemCount: number;
+  cardCount: number;
+  masteredCardCount: number;
 }
 
 export interface IDashboard {

@@ -20,6 +20,8 @@ const topicProgress = t.Object({
   itemCount: t.Integer(),
   openedItemCount: t.Integer(),
   completedItemCount: t.Integer(),
+  cardCount: t.Integer(),
+  masteredCardCount: t.Integer(),
 });
 
 export const dashboardResponse = t.Object({

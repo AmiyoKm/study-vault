@@ -54,7 +54,7 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [x] Daily review: `/review`, `/cards` and the dashboard button, on branch `daily-review`
 - [x] Trap list: a wrong and sure card returns until it is right on 3 days, on branch `trap-list`
 - [x] Cards with each chapter: `PUT /api/items/:slug/cards`, on branch `chapter-cards`
-- [ ] Mastery by topic
+- [x] Mastery by topic: the score on each topic tile of the dashboard, on branch `topic-mastery`
 
 ## Deploy steps
 

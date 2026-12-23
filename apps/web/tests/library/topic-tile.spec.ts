@@ -1,6 +1,9 @@
 import { describe, expect, test } from "bun:test";
 
-import { toSteps } from "@/features/library/components/dashboard/TopicTile/TopicTile.helpers.ts";
+import {
+  toMasteryPercent,
+  toSteps,
+} from "@/features/library/components/dashboard/TopicTile/TopicTile.helpers.ts";
 
 describe("toSteps", () => {
   test("maps completed, opened, and unopened counts to ordered step statuses", () => {
@@ -11,6 +14,8 @@ describe("toSteps", () => {
         itemCount: 4,
         openedItemCount: 3,
         completedItemCount: 1,
+        cardCount: 0,
+        masteredCardCount: 0,
       }),
     ).toEqual([
       { number: 1, status: "completed" },
@@ -28,7 +33,20 @@ describe("toSteps", () => {
         itemCount: 0,
         openedItemCount: 0,
         completedItemCount: 0,
+        cardCount: 0,
+        masteredCardCount: 0,
       }),
     ).toEqual([]);
+  });
+});
+
+describe("toMasteryPercent", () => {
+  test.each([
+    [0, 8, 0],
+    [3, 8, 37],
+    [199, 200, 99],
+    [8, 8, 100],
+  ])("shows %i mastered of %i cards as %i percent", (masteredCardCount, cardCount, percent) => {
+    expect(toMasteryPercent({ cardCount, masteredCardCount })).toBe(percent);
   });
 });

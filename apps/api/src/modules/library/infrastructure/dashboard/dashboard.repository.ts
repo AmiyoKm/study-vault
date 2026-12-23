@@ -9,7 +9,7 @@ import {
   STARTED_VIDEOS_MAX,
 } from "#api/modules/library/domain/dashboard/dashboard.constants";
 import type { IDashboardRepository } from "#api/modules/library/domain/dashboard/dashboard.interfaces";
-import { cards } from "#api/modules/library/infrastructure/card/card.schema";
+import { cards, cardTopic } from "#api/modules/library/infrastructure/card/card.schema";
 import { items } from "#api/modules/library/infrastructure/item/item.schema";
 import { topics } from "#api/modules/library/infrastructure/topic/topic.schema";
 import { videoColumns } from "#api/modules/library/infrastructure/video/video.repository";
@@ -74,18 +74,44 @@ function selectStartedVideos() {
 }
 
 function countTopics() {
-  return db
+  const itemCounts = db
     .select({
       topic: items.topic,
-      icon: topics.icon,
-      itemCount: count(),
-      openedItemCount: sql<number>`count(*) filter (where ${items.lastOpenedAt} is not null or ${items.isCompleted})`,
-      completedItemCount: sql<number>`count(*) filter (where ${items.isCompleted})`,
+      total: count().as("item_total"),
+      opened:
+        sql<number>`count(*) filter (where ${items.lastOpenedAt} is not null or ${items.isCompleted})`.as(
+          "opened",
+        ),
+      completed: sql<number>`count(*) filter (where ${items.isCompleted})`.as("completed"),
     })
     .from(items)
-    .leftJoin(topics, eq(topics.name, items.topic))
     .groupBy(items.topic)
-    .orderBy(asc(items.topic));
+    .as("item_counts");
+  const cardCounts = db
+    .select({
+      topic: sql<string>`${cardTopic}`.as("card_topic"),
+      total: count().as("card_total"),
+      mastered: sql<number>`count(*) filter (where ${cards.isMastered})`.as("mastered"),
+    })
+    .from(cards)
+    .leftJoin(items, eq(items.id, cards.itemId))
+    .groupBy(cardTopic)
+    .as("card_counts");
+  const topic = sql<string>`coalesce(${itemCounts.topic}, ${cardCounts.topic})`;
+  return db
+    .select({
+      topic,
+      icon: topics.icon,
+      itemCount: sql<number>`coalesce(${itemCounts.total}, 0)`,
+      openedItemCount: sql<number>`coalesce(${itemCounts.opened}, 0)`,
+      completedItemCount: sql<number>`coalesce(${itemCounts.completed}, 0)`,
+      cardCount: sql<number>`coalesce(${cardCounts.total}, 0)`,
+      masteredCardCount: sql<number>`coalesce(${cardCounts.mastered}, 0)`,
+    })
+    .from(itemCounts)
+    .fullJoin(cardCounts, eq(cardCounts.topic, itemCounts.topic))
+    .leftJoin(topics, eq(topics.name, topic))
+    .orderBy(asc(topic));
 }
 
 function countVideos() {

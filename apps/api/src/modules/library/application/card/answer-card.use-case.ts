@@ -8,7 +8,7 @@ import { ELibraryErrors } from "#api/modules/library/domain/library/library.enum
 import { LibraryError } from "#api/modules/library/domain/library/library.errors";
 
 export function answerCard(dependencies: {
-  cards: Pick<ICardRepository, "findSchedule" | "saveSchedule">;
+  cards: Pick<ICardRepository, "findSchedule" | "saveReview">;
   scheduler: ICardScheduler;
 }) {
   return async (id: number, today: number, answer: ICardAnswer): Promise<void> => {
@@ -22,11 +22,12 @@ export function answerCard(dependencies: {
       grade: toGrade(answer),
     });
     const trapDaysLeft = countTrapDays(schedule.trapDaysLeft, answer);
-    const isSaved = await dependencies.cards.saveSchedule(id, today, {
+    const isSaved = await dependencies.cards.saveReview(id, today, {
       ...memory,
       reviewedDay: today,
       dueDay: toDueDay(today, intervalDays, trapDaysLeft),
       trapDaysLeft,
+      isMastered: answer.isSure && answer.isCorrect,
     });
     if (!isSaved) {
       throw new LibraryError(ELibraryErrors.CARD_NOT_DUE);

@@ -57,6 +57,10 @@ export interface ICardSchedule extends ICardMemory {
   trapDaysLeft: number;
 }
 
+export interface ICardReviewRecord extends ICardSchedule {
+  isMastered: boolean;
+}
+
 export interface ICardReview {
   memory: ICardMemory;
   elapsedDays: number;
@@ -76,7 +80,7 @@ export interface ICardRepository {
   findPage: (request: ICardListRequest) => Promise<ICardPage>;
   findDue: (day: number) => Promise<ICardQueue>;
   findSchedule: (id: number) => Promise<ICardSchedule | null>;
-  saveSchedule: (id: number, day: number, schedule: ICardSchedule) => Promise<boolean>;
+  saveReview: (id: number, day: number, record: ICardReviewRecord) => Promise<boolean>;
   create: (input: ICardCreate) => Promise<ICard | null>;
   replaceAll: (itemId: number, texts: ICardText[]) => Promise<void>;
   update: (id: number, input: ICardText) => Promise<TCardUpdateResult>;

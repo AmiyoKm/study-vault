@@ -6,6 +6,8 @@ import {
   createCard,
   insertItems,
   resetLibrary,
+  saveChapterCards,
+  setDaysSinceReview,
   setDaysSinceVisit,
   uploadChapter,
 } from "#api-tests/library/library.fixtures";
@@ -22,6 +24,11 @@ async function getDashboard() {
 
 function slugsOf(items: { slug: string }[]) {
   return items.map((item) => item.slug);
+}
+
+async function getMasteredCardCount() {
+  const { topics } = await getDashboard();
+  return topics[0]?.masteredCardCount;
 }
 
 describe("GET /api/dashboard", () => {
@@ -112,6 +119,35 @@ describe("GET /api/dashboard", () => {
     expect((await getDashboard()).dueCardCount).toBe(1);
   });
 
+  test("counts a card as mastered only while its last answer is right and sure", async () => {
+    const id = await createCard("Q1");
+
+    expect(await getMasteredCardCount()).toBe(0);
+    await answerCard(id, true, true);
+    expect(await getMasteredCardCount()).toBe(1);
+    await setDaysSinceReview(id, 14);
+    await answerCard(id, false, true);
+    expect(await getMasteredCardCount()).toBe(0);
+    await setDaysSinceReview(id, 14);
+    await answerCard(id, true, false);
+    expect(await getMasteredCardCount()).toBe(0);
+  });
+
+  test("adds the chapter cards and the loose cards of a topic, with or without chapters", async () => {
+    await insertItems(2);
+    await saveChapterCards("chapter-1", { Q1: "A", Q2: "A" });
+    await saveChapterCards("chapter-2", { Q1: "A" });
+    await answerCard(await createCard("loose"), true, true);
+    await createCard("Q1", "Algorithms");
+
+    const { topics } = await getDashboard();
+
+    expect(topics).toMatchObject([
+      { topic: "Algorithms", icon: null, itemCount: 0, cardCount: 1, masteredCardCount: 0 },
+      { topic: "SQL", icon: null, itemCount: 2, cardCount: 4, masteredCardCount: 1 },
+    ]);
+  });
+
   test("lists each topic with its icon, opened chapters, and completed chapters", async () => {
     await insertItems(3);
     await uploadChapter();
@@ -124,8 +160,24 @@ describe("GET /api/dashboard", () => {
     const { topics, recentItems } = await getDashboard();
 
     expect(topics).toEqual([
-      { topic: "Queues", icon: null, itemCount: 1, openedItemCount: 1, completedItemCount: 1 },
-      { topic: "SQL", icon: "database", itemCount: 3, openedItemCount: 2, completedItemCount: 1 },
+      {
+        topic: "Queues",
+        icon: null,
+        itemCount: 1,
+        openedItemCount: 1,
+        completedItemCount: 1,
+        cardCount: 0,
+        masteredCardCount: 0,
+      },
+      {
+        topic: "SQL",
+        icon: "database",
+        itemCount: 3,
+        openedItemCount: 2,
+        completedItemCount: 1,
+        cardCount: 0,
+        masteredCardCount: 0,
+      },
     ]);
     expect(recentItems.map((entry) => entry.slug)).toContain("chapter-1");
     expect(recentItems.find((entry) => entry.slug === "chapter-1")).toMatchObject({

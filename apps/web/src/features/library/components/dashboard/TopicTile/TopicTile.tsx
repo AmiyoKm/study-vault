@@ -5,32 +5,44 @@ import {
   Item,
   ItemActions,
   ItemContent,
+  ItemDescription,
   ItemFooter,
   ItemMedia,
   ItemTitle,
 } from "@/components/ui/item.tsx";
-import { toSteps } from "@/features/library/components/dashboard/TopicTile/TopicTile.helpers.ts";
+import {
+  toMasteryPercent,
+  toSteps,
+  toTopicLink,
+} from "@/features/library/components/dashboard/TopicTile/TopicTile.helpers.ts";
 import type { ITopicTileProps } from "@/features/library/components/dashboard/TopicTile/TopicTile.interfaces.ts";
 import { toTopicStyle } from "@/shared/topic/topic.helpers.ts";
 
 export function TopicTile({ progress }: ITopicTileProps) {
-  const { topic, icon, itemCount, completedItemCount } = progress;
+  const { topic, icon, itemCount, completedItemCount, cardCount } = progress;
   return (
     <li data-tone={toTopicStyle(topic).tone}>
       <Item
         variant="outline"
-        className="bg-card"
-        render={<Link to="/library" search={{ topic }} />}
+        className="bg-card h-full"
+        render={<Link {...toTopicLink(progress)} />}
       >
         <ItemMedia variant="icon">
           <TopicIcon topic={topic} icon={icon} />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>{topic}</ItemTitle>
+          {cardCount > 0 && (
+            <ItemDescription className="tabular-nums">
+              {toMasteryPercent(progress)}% mastered
+            </ItemDescription>
+          )}
         </ItemContent>
-        <ItemActions className="text-muted-foreground tabular-nums">
-          {completedItemCount} of {itemCount} done
-        </ItemActions>
+        {itemCount > 0 && (
+          <ItemActions className="text-muted-foreground tabular-nums">
+            {completedItemCount} of {itemCount} done
+          </ItemActions>
+        )}
         <ItemFooter aria-hidden="true" className="gap-1">
           {toSteps(progress).map(({ number, status }) => (
             <span

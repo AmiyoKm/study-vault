@@ -17,12 +17,10 @@ import { alias } from "drizzle-orm/sqlite-core";
 
 import { CARD_SESSION_SIZE } from "#api/modules/library/domain/card/card.constants";
 import type { ICard, ICardRepository } from "#api/modules/library/domain/card/card.interfaces";
-import { cards } from "#api/modules/library/infrastructure/card/card.schema";
+import { cards, cardTopic } from "#api/modules/library/infrastructure/card/card.schema";
 import { items } from "#api/modules/library/infrastructure/item/item.schema";
 import { topics } from "#api/modules/library/infrastructure/topic/topic.schema";
 import { db } from "#api/shared/db/db.client";
-
-const cardTopic = sql<string>`coalesce(${items.topic}, ${cards.topic}, '')`;
 
 const cardColumns = {
   id: cards.id,
@@ -104,10 +102,10 @@ export const cardRepository: ICardRepository = {
       .limit(1);
     return row ?? null;
   },
-  saveSchedule: async (id, day, schedule) => {
+  saveReview: async (id, day, record) => {
     const rows = await db
       .update(cards)
-      .set(schedule)
+      .set(record)
       .where(and(eq(cards.id, id), lte(cards.dueDay, day)))
       .returning({ id: cards.id });
     return rows.length > 0;
@@ -138,7 +136,7 @@ export const cardRepository: ICardRepository = {
         .insert(cards)
         .select(sql`
           select null, ${itemId}, null, value ->> 'prompt', value ->> 'answer',
-            0, null, 0, 0, 0, unixepoch(), unixepoch()
+            0, null, 0, 0, 0, 0, unixepoch(), unixepoch()
           from ${list} where true`)
         .onConflictDoUpdate({
           target: [cards.itemId, cards.prompt],

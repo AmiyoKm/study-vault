@@ -16,6 +16,7 @@ export const cards = sqliteTable(
     stability: real("stability").notNull().default(0),
     difficulty: real("difficulty").notNull().default(0),
     trapDaysLeft: integer("trap_days_left").notNull().default(0),
+    isMastered: integer("is_mastered", { mode: "boolean" }).notNull().default(false),
     createdAt: integer("created_at").notNull().default(sql`(unixepoch())`),
     updatedAt: integer("updated_at").notNull().default(sql`(unixepoch())`),
   },
@@ -25,3 +26,5 @@ export const cards = sqliteTable(
     index("cards_due_day_idx").on(table.dueDay),
   ],
 );
+
+export const cardTopic = sql<string>`coalesce(${items.topic}, ${cards.topic}, '')`;
