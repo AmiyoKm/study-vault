@@ -90,6 +90,11 @@ describe("/api/items/:slug/cards", () => {
     expect(await listCards()).toEqual([]);
   });
 
+  test("refuses two cards with the same question", async () => {
+    expect((await saveChapterCards(slug, { Q1: "A", " Q1 ": "B" })).status).toBe(409);
+    expect(await listCards()).toEqual([]);
+  });
+
   test("returns 404 for a chapter that does not exist", async () => {
     expect((await saveChapterCards("missing", { Q1: "A" })).status).toBe(404);
   });

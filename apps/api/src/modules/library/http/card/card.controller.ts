@@ -52,7 +52,7 @@ export function createCardController(library: Pick<ILibrary, "cards" | "items" |
       {
         params: itemParams,
         body: chapterCardsBody,
-        response: { 404: errorBody, 422: errorBody, 500: errorBody },
+        response: { 404: errorBody, 409: errorBody, 422: errorBody, 500: errorBody },
       },
     )
     .put(
