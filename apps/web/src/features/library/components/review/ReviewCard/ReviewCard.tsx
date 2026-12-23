@@ -37,6 +37,7 @@ export function ReviewCard({
             <Link
               to="/items/$slug"
               params={{ slug: itemSlug }}
+              target="_blank"
               className="text-sm underline underline-offset-4"
             >
               {itemTitle}

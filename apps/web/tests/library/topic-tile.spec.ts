@@ -3,6 +3,7 @@ import { describe, expect, test } from "bun:test";
 import {
   toMasteryPercent,
   toSteps,
+  toTopicLink,
 } from "@/features/library/components/dashboard/TopicTile/TopicTile.helpers.ts";
 
 describe("toSteps", () => {
@@ -48,5 +49,28 @@ describe("toMasteryPercent", () => {
     [8, 8, 100],
   ])("shows %i mastered of %i cards as %i percent", (masteredCardCount, cardCount, percent) => {
     expect(toMasteryPercent({ cardCount, masteredCardCount })).toBe(percent);
+  });
+});
+
+describe("toTopicLink", () => {
+  const cardsOnly = {
+    topic: "Algorithms",
+    icon: null,
+    itemCount: 0,
+    openedItemCount: 0,
+    completedItemCount: 0,
+    cardCount: 6,
+    masteredCardCount: 0,
+  };
+
+  test("opens the chapters of a topic", () => {
+    expect(toTopicLink({ ...cardsOnly, itemCount: 2 })).toEqual({
+      to: "/library",
+      search: { topic: "Algorithms" },
+    });
+  });
+
+  test("opens the cards when a topic has no chapters", () => {
+    expect(toTopicLink(cardsOnly)).toEqual({ to: "/cards" });
   });
 });

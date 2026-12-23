@@ -56,6 +56,14 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [x] Cards with each chapter: `PUT /api/items/:slug/cards`, on branch `chapter-cards`
 - [x] Mastery by topic: the score on each topic tile of the dashboard, on branch `topic-mastery`
 
+## Known problem
+
+`bun run dev` stops in `apps/api`, because wrangler 4.176.2 refuses the remote AI binding under Bun. Until a fix, start the API in `apps/api` with this command:
+
+```sh
+node node_modules/wrangler/bin/wrangler.js dev --define IS_LOCAL:true
+```
+
 ## Deploy steps
 
 All steps are complete since 2026-12-22. The app is live at `learn.amiyokumar.xyz`. For a code change, do only step 5. Use the steps again only for a new Cloudflare account.

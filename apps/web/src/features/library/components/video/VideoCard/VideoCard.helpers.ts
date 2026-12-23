@@ -1,5 +1,5 @@
 import type { TVideo } from "@/api/videos/videos.types.ts";
-import { FULL_PERCENT } from "@/features/library/components/video/VideoCard/VideoCard.constants.ts";
+import { FULL_PERCENT } from "@/shared/percent/percent.constants.ts";
 import type { IVideoTarget } from "@/shared/video/video.interfaces.ts";
 
 export function isStarted({ isWatched, resumeSeconds }: TVideo): boolean {

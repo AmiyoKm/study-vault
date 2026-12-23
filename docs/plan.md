@@ -23,17 +23,17 @@ The Worker also verifies the Access token on each request, before Elysia starts.
 
 ## Data
 
-| Table                       | Content                                                                                                                                |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `items`                     | `id`, `slug` (unique), `title`, `topic`, saved flag, reading anchor, read percent, completed flag, times of visit, creation and update |
-| `videos`                    | `id`, `item_id`, `file_name` (unique), `position`, `title`, resume time, duration and time of the last view                            |
-| `labels`                    | `id`, `name` (unique)                                                                                                                  |
-| `item_labels`               | `item_id`, `label_id`                                                                                                                  |
-| `topics`                    | `name`, `icon`                                                                                                                         |
-| `search` (FTS5)             | `item_id`, `video_id`, `anchor`, `start_seconds`, `heading`, `body`                                                                    |
-| `annotations`               | `id`, `item_id`, `video_id`, `kind`, `anchor`, `timestamp_seconds`, `quote`, `note`, creation and update                               |
-| `annotations_search` (FTS5) | `annotation_id`, `item_id`, `quote`, `note` (keyed by `rowid = annotations.id`)                                                        |
-| `cards`                     | `id`, `item_id`, `topic`, `prompt`, `answer`, due day, day of the last review, memory values, trap days left, creation and update      |
+| Table                       | Content                                                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `items`                     | `id`, `slug` (unique), `title`, `topic`, saved flag, reading anchor, read percent, completed flag, times of visit, creation and update           |
+| `videos`                    | `id`, `item_id`, `file_name` (unique), `position`, `title`, resume time, duration and time of the last view                                      |
+| `labels`                    | `id`, `name` (unique)                                                                                                                            |
+| `item_labels`               | `item_id`, `label_id`                                                                                                                            |
+| `topics`                    | `name`, `icon`                                                                                                                                   |
+| `search` (FTS5)             | `item_id`, `video_id`, `anchor`, `start_seconds`, `heading`, `body`                                                                              |
+| `annotations`               | `id`, `item_id`, `video_id`, `kind`, `anchor`, `timestamp_seconds`, `quote`, `note`, creation and update                                         |
+| `annotations_search` (FTS5) | `annotation_id`, `item_id`, `quote`, `note` (keyed by `rowid = annotations.id`)                                                                  |
+| `cards`                     | `id`, `item_id`, `topic`, `prompt`, `answer`, due day, day of the last review, memory values, trap days left, mastered flag, creation and update |
 
 The `search` table has one row for each `h2` or `h3` section and one row for each subtitle group of 10 to 30 seconds. A result thus opens a section or a video at the correct time.
 

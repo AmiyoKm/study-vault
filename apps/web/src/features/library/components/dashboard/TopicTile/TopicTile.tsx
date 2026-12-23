@@ -43,15 +43,17 @@ export function TopicTile({ progress }: ITopicTileProps) {
             {completedItemCount} of {itemCount} done
           </ItemActions>
         )}
-        <ItemFooter aria-hidden="true" className="gap-1">
-          {toSteps(progress).map(({ number, status }) => (
-            <span
-              key={number}
-              data-status={status}
-              className="bg-tone-field data-[status=completed]:bg-tone data-[status=opened]:border-tone data-[status=opened]:bg-tone/50 h-2 flex-1 rounded-sm data-[status=opened]:border"
-            />
-          ))}
-        </ItemFooter>
+        {itemCount > 0 && (
+          <ItemFooter aria-hidden="true" className="gap-1">
+            {toSteps(progress).map(({ number, status }) => (
+              <span
+                key={number}
+                data-status={status}
+                className="bg-tone-field data-[status=completed]:bg-tone data-[status=opened]:border-tone data-[status=opened]:bg-tone/50 h-2 flex-1 rounded-sm data-[status=opened]:border"
+              />
+            ))}
+          </ItemFooter>
+        )}
       </Item>
     </li>
   );
