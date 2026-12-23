@@ -9,6 +9,7 @@ export const ROUTES = {
   ITEM_PROGRESS: "/api/items/:slug/progress",
   ITEM_FILE: "/api/items/:slug/files/:name",
   ITEM_ANNOTATIONS: "/api/items/:slug/annotations",
+  ITEM_CARDS: "/api/items/:slug/cards",
   ITEM_VIDEOS: "/api/items/:slug/videos",
   ANNOTATIONS: "/api/annotations",
   ANNOTATION: "/api/annotations/:id",

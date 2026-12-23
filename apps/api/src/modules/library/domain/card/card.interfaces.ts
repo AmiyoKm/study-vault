@@ -78,6 +78,7 @@ export interface ICardRepository {
   findSchedule: (id: number) => Promise<ICardSchedule | null>;
   saveSchedule: (id: number, day: number, schedule: ICardSchedule) => Promise<boolean>;
   create: (input: ICardCreate) => Promise<ICard | null>;
+  replaceAll: (itemId: number, texts: ICardText[]) => Promise<void>;
   update: (id: number, input: ICardText) => Promise<TCardUpdateResult>;
   remove: (id: number) => Promise<boolean>;
 }

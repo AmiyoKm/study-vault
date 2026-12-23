@@ -1,4 +1,18 @@
-import { and, asc, count, desc, eq, gt, inArray, isNull, lte, type SQL, sql } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  gt,
+  inArray,
+  isNull,
+  lte,
+  ne,
+  notInArray,
+  type SQL,
+  sql,
+} from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 
 import { CARD_SESSION_SIZE } from "#api/modules/library/domain/card/card.constants";
@@ -108,6 +122,30 @@ export const cardRepository: ICardRepository = {
       return null;
     }
     return findById(created.id);
+  },
+  replaceAll: async (itemId, texts) => {
+    const list = sql`json_each(${JSON.stringify(texts)})`;
+    await db.batch([
+      db
+        .delete(cards)
+        .where(
+          and(
+            eq(cards.itemId, itemId),
+            notInArray(cards.prompt, sql`(select value ->> 'prompt' from ${list})`),
+          ),
+        ),
+      db
+        .insert(cards)
+        .select(sql`
+          select null, ${itemId}, null, value ->> 'prompt', value ->> 'answer',
+            0, null, 0, 0, 0, unixepoch(), unixepoch()
+          from ${list} where true`)
+        .onConflictDoUpdate({
+          target: [cards.itemId, cards.prompt],
+          set: { answer: sql`excluded.answer`, updatedAt: sql`excluded.updated_at` },
+          setWhere: ne(cards.answer, sql`excluded.answer`),
+        }),
+    ]);
   },
   update: async (id, { prompt, answer }) => {
     const twin = alias(cards, "twin");

@@ -4,6 +4,7 @@ export const CARD_PAGE_MAX = 10_000;
 export const CARD_PAGE_SIZE_DEFAULT = 50;
 export const CARD_PAGE_SIZE_MAX = 100;
 export const CARD_SESSION_SIZE = 10;
+export const CARD_CHAPTER_MAX = 20;
 export const CARD_INTERVAL_MIN = 1;
 export const CARD_INTERVAL_MAX = 14;
 export const CARD_RETENTION = 0.9;

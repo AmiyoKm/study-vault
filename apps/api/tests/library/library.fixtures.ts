@@ -75,6 +75,11 @@ export async function createCard(prompt: string, topic = "SQL"): Promise<number>
   return data?.id ?? 0;
 }
 
+export function saveChapterCards(slug: string, answers: Record<string, string>) {
+  const cards = Object.entries(answers).map(([prompt, answer]) => ({ prompt, answer }));
+  return client.api.items({ slug }).cards.put({ cards });
+}
+
 export function answerCard(id: number, isSure: boolean, isCorrect: boolean) {
   return client.api.cards({ id }).answer.put({ isSure, isCorrect });
 }

@@ -53,7 +53,8 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [x] Tier 1 Feature 3: synced video transcript panel, persisted playback speed (`0.75x`–`2x`), A–B loop, cue filter, cue bookmark/Ask AI, and `J`/`K`/`L`/`[`/`]` shortcuts (QA and checks done)
 - [x] Daily review: `/review`, `/cards` and the dashboard button, on branch `daily-review`
 - [x] Trap list: a wrong and sure card returns until it is right on 3 days, on branch `trap-list`
-- [ ] Cards with each chapter, mastery by topic
+- [x] Cards with each chapter: `PUT /api/items/:slug/cards`, on branch `chapter-cards`
+- [ ] Mastery by topic
 
 ## Deploy steps
 

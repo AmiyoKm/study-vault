@@ -62,6 +62,7 @@ R2 keys come from the server: `items/<slug>.html` and `media/<file name>`. The s
 | `GET /api/cards`                    | List cards, with pages. Query: `page`, `pageSize`, `isTrap`                              |
 | `GET /api/cards/due`                | Get the next 10 due cards and the count of all due cards                                 |
 | `POST /api/cards`                   | Create a card from a topic, a question and an answer                                     |
+| `PUT /api/items/:slug/cards`        | Replace the cards of a chapter. A card with the same question keeps its schedule         |
 | `PATCH /api/cards/:id`              | Change the question and the answer                                                       |
 | `DELETE /api/cards/:id`             | Delete a card                                                                            |
 | `PUT /api/cards/:id/answer`         | Record if the owner was sure and correct. This sets the next day of the card             |
@@ -88,6 +89,7 @@ The chapters come from the `career-os` repository. The chapters for days 4 to 10
 
 ## Daily review
 
+- A chapter has its own cards. `career-os` writes them and uploads them with the page. Each card opens its chapter from the answer.
 - A review session has 10 cards. It takes traps first, then late cards, then new cards. The session shows them in random order, so that the order gives no hint.
 - The owner selects Sure or Not sure before the answer shows, and Wrong or Right after it.
 - The FSRS-6 model of `ts-fsrs` gives the next day of the card. Wrong is the grade Again, right but not sure is Hard, and right and sure is Good.

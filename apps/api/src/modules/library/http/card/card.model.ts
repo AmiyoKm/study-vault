@@ -2,6 +2,7 @@ import { t } from "elysia";
 
 import {
   CARD_ANSWER_MAX,
+  CARD_CHAPTER_MAX,
   CARD_PAGE_MAX,
   CARD_PAGE_SIZE_DEFAULT,
   CARD_PAGE_SIZE_MAX,
@@ -30,6 +31,10 @@ export const cardListQuery = t.Object({
 });
 
 export const cardUpdateBody = t.Object({ prompt: promptField, answer: answerField });
+
+export const chapterCardsBody = t.Object({
+  cards: t.Array(cardUpdateBody, { minItems: 1, maxItems: CARD_CHAPTER_MAX }),
+});
 
 export const cardAnswerBody = t.Object({ isSure: t.Boolean(), isCorrect: t.Boolean() });
 
