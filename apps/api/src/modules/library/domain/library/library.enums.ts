@@ -10,4 +10,6 @@ export enum ELibraryErrors {
   INVALID_LABEL = "Invalid label",
   INVALID_RANGE = "Invalid range",
   INVALID_SUBTITLES = "Invalid subtitle file",
+  ANNOTATION_NOT_FOUND = "Annotation not found",
+  INVALID_ANNOTATION = "Invalid annotation",
 }

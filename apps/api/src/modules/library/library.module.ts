@@ -4,12 +4,14 @@ import { createReader } from "#api/modules/library/application/reader/create-rea
 import { LibraryError } from "#api/modules/library/domain/library/library.errors";
 import type { ILibrary } from "#api/modules/library/domain/library/library.interfaces";
 import type { ILibraryReader } from "#api/modules/library/domain/reader/reader.interfaces";
+import { createAnnotationController } from "#api/modules/library/http/annotation/annotation.controller";
 import { createDashboardController } from "#api/modules/library/http/dashboard/dashboard.controller";
 import { createFileController } from "#api/modules/library/http/file/file.controller";
 import { createItemController } from "#api/modules/library/http/item/item.controller";
 import { LIBRARY_ERROR_STATUS } from "#api/modules/library/http/library/library.constants";
 import { createTopicController } from "#api/modules/library/http/topic/topic.controller";
 import { createVideoController } from "#api/modules/library/http/video/video.controller";
+import { annotationRepository } from "#api/modules/library/infrastructure/annotation/annotation.repository";
 import { chapterParser } from "#api/modules/library/infrastructure/chapter/chapter.parser";
 import { chapterRepository } from "#api/modules/library/infrastructure/chapter/chapter.repository";
 import { dashboardRepository } from "#api/modules/library/infrastructure/dashboard/dashboard.repository";
@@ -25,6 +27,7 @@ const library: ILibrary = {
   items: itemRepository,
   videos: videoRepository,
   topics: topicRepository,
+  annotations: annotationRepository,
   search: searchRepository,
   files: createFileStorage(bindings.FILES),
   chapters: chapterRepository,
@@ -50,6 +53,7 @@ export function createLibraryModule(onItemDeleted: (slug: string) => Promise<voi
     .use(createFileController(wiredLibrary))
     .use(createVideoController(wiredLibrary))
     .use(createTopicController(wiredLibrary))
+    .use(createAnnotationController(wiredLibrary))
     .use(createDashboardController(wiredLibrary));
 }
 

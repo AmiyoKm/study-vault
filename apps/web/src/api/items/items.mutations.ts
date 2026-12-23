@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { annotationKeys } from "@/api/annotations/annotations.keys.ts";
 import { ensureDone } from "@/api/client/client.helpers.ts";
 import { api } from "@/api/client/index.ts";
 import { dashboardKeys } from "@/api/dashboard/dashboard.keys.ts";
@@ -42,7 +43,11 @@ export function useUpdateItem() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: updateItem,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: itemKeys.all }),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: itemKeys.all }),
+        queryClient.invalidateQueries({ queryKey: annotationKeys.all }),
+      ]),
   });
 }
 
@@ -120,6 +125,7 @@ export function useDeleteItem() {
       Promise.all([
         queryClient.invalidateQueries({ queryKey: itemKeys.lists }),
         queryClient.invalidateQueries({ queryKey: itemKeys.facets }),
+        queryClient.invalidateQueries({ queryKey: annotationKeys.all }),
       ]),
   });
 }

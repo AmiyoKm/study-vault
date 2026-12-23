@@ -5,11 +5,13 @@ import {
   CircleIcon,
   ListIcon,
   MessageCircleIcon,
+  StickyNoteIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button.tsx";
 import type { IChapterActionsProps } from "@/features/library/components/chapter/ChapterActions/ChapterActions.interfaces.ts";
 import { ChapterMenu } from "@/features/library/components/chapter/ChapterMenu/index.ts";
+import { EChapterPanel } from "@/features/library/containers/chapter/ChapterContainer/ChapterContainer.enums.ts";
 
 export function ChapterActions({
   isSaved,
@@ -17,11 +19,11 @@ export function ChapterActions({
   hasHeadings,
   isOutlineOpen,
   outlineId,
-  isChatOpen,
+  activePanel,
   onSaveToggle,
   onCompleteToggle,
   onOutlineToggle,
-  onChatToggle,
+  onPanelToggle,
   onEdit,
   onDelete,
 }: IChapterActionsProps) {
@@ -39,7 +41,23 @@ export function ChapterActions({
           <ListIcon />
         </Button>
       )}
-      <Button variant="ghost" aria-label="Ask AI" aria-expanded={isChatOpen} onClick={onChatToggle}>
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label="Notes"
+        aria-expanded={activePanel === EChapterPanel.NOTES}
+        className="aria-expanded:bg-secondary aria-expanded:text-secondary-foreground"
+        onClick={() => onPanelToggle(EChapterPanel.NOTES)}
+      >
+        <StickyNoteIcon />
+      </Button>
+      <Button
+        variant="ghost"
+        aria-label="Ask AI"
+        aria-expanded={activePanel === EChapterPanel.CHAT}
+        className="aria-expanded:bg-secondary aria-expanded:text-secondary-foreground"
+        onClick={() => onPanelToggle(EChapterPanel.CHAT)}
+      >
         <MessageCircleIcon data-icon="inline-start" />
         <span className="hidden sm:inline">Ask AI</span>
       </Button>
@@ -48,7 +66,7 @@ export function ChapterActions({
         size="icon"
         aria-label="Mark complete"
         aria-pressed={isCompleted}
-        className="aria-pressed:bg-secondary aria-pressed:text-secondary-foreground"
+        className="aria-pressed:bg-secondary aria-pressed:text-secondary-foreground hidden sm:inline-flex"
         onClick={onCompleteToggle}
       >
         {isCompleted && <CircleCheckBigIcon />}
@@ -59,13 +77,20 @@ export function ChapterActions({
         size="icon"
         aria-label="Save"
         aria-pressed={isSaved}
-        className="aria-pressed:bg-secondary aria-pressed:text-secondary-foreground"
+        className="aria-pressed:bg-secondary aria-pressed:text-secondary-foreground hidden sm:inline-flex"
         onClick={onSaveToggle}
       >
         {isSaved && <BookmarkCheckIcon />}
         {!isSaved && <BookmarkIcon />}
       </Button>
-      <ChapterMenu onEdit={onEdit} onDelete={onDelete} />
+      <ChapterMenu
+        isSaved={isSaved}
+        isCompleted={isCompleted}
+        onSaveToggle={onSaveToggle}
+        onCompleteToggle={onCompleteToggle}
+        onEdit={onEdit}
+        onDelete={onDelete}
+      />
     </>
   );
 }

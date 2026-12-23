@@ -8,6 +8,8 @@
     "./library/items": "./src/modules/library/domain/item/item.constants.ts",
     "./library/item-helpers": "./src/modules/library/domain/item/item.helpers.ts",
     "./library/topics": "./src/modules/library/domain/topic/topic.constants.ts",
+    "./library/annotations": "./src/modules/library/domain/annotation/annotation.enums.ts",
+    "./library/annotation-constants": "./src/modules/library/domain/annotation/annotation.constants.ts",
     "./chat/enums": "./src/modules/chat/domain/chat/chat.enums.ts",
     "./chat/tools": "./src/modules/chat/domain/tool/tool.enums.ts"
   },

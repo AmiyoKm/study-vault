@@ -12,7 +12,13 @@ import type { IChatLayoutProps } from "@/features/chat/components/panel/ChatLayo
 import { ChatSheet } from "@/features/chat/components/panel/ChatSheet/index.ts";
 import { useIsDesktop } from "@/shared/viewport/viewport.helpers.ts";
 
-export function ChatLayout({ chat, isOpen, onClose, children }: IChatLayoutProps) {
+export function ChatLayout({
+  chat,
+  title = "Ask AI",
+  isOpen,
+  onClose,
+  children,
+}: IChatLayoutProps) {
   const isDesktop = useIsDesktop();
   return (
     <>
@@ -26,14 +32,18 @@ export function ChatLayout({ chat, isOpen, onClose, children }: IChatLayoutProps
               groupResizeBehavior="preserve-pixel-size"
               {...CHAT_PANEL_SIZE}
             >
-              <section aria-label="Ask AI" className="size-full">
+              <section aria-label={title} className="size-full">
                 {chat}
               </section>
             </ResizablePanel>
           </>
         )}
       </ResizablePanelGroup>
-      {isOpen && !isDesktop && <ChatSheet onClose={onClose}>{chat}</ChatSheet>}
+      {isOpen && !isDesktop && (
+        <ChatSheet title={title} onClose={onClose}>
+          {chat}
+        </ChatSheet>
+      )}
     </>
   );
 }

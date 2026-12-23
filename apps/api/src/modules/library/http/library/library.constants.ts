@@ -13,4 +13,6 @@ export const LIBRARY_ERROR_STATUS = {
   [ELibraryErrors.INVALID_LABEL]: EHttpStatus.UNPROCESSABLE,
   [ELibraryErrors.INVALID_RANGE]: EHttpStatus.RANGE_NOT_SATISFIABLE,
   [ELibraryErrors.INVALID_SUBTITLES]: EHttpStatus.UNPROCESSABLE,
+  [ELibraryErrors.ANNOTATION_NOT_FOUND]: EHttpStatus.NOT_FOUND,
+  [ELibraryErrors.INVALID_ANNOTATION]: EHttpStatus.UNPROCESSABLE,
 } as const;

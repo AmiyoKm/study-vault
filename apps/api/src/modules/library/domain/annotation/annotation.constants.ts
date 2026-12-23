@@ -1,0 +1,6 @@
+export const ANNOTATION_QUOTE_MAX = 2000;
+export const ANNOTATION_NOTE_MAX = 4000;
+export const ANNOTATION_PAGE_MAX = 10_000;
+export const ANNOTATION_PAGE_SIZE_DEFAULT = 50;
+export const ANNOTATION_PAGE_SIZE_MAX = 100;
+export const ANNOTATION_QUERY_MAX = 200;

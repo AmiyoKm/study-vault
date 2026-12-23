@@ -1,3 +1,4 @@
+import type { IAnnotationRepository } from "#api/modules/library/domain/annotation/annotation.interfaces";
 import type {
   IChapterParser,
   IChapterRepository,
@@ -13,6 +14,7 @@ export interface ILibrary {
   items: IItemRepository;
   videos: IVideoRepository;
   topics: ITopicRepository;
+  annotations: IAnnotationRepository;
   search: ISearchRepository;
   files: IFileStorage;
   chapters: IChapterRepository;

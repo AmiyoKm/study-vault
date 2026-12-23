@@ -1,14 +1,16 @@
+import type { EChapterPanel } from "@/features/library/containers/chapter/ChapterContainer/ChapterContainer.enums.ts";
+
 export interface IChapterActionsProps {
   isSaved: boolean;
   isCompleted: boolean;
   hasHeadings: boolean;
   isOutlineOpen: boolean;
   outlineId: string;
-  isChatOpen: boolean;
+  activePanel: EChapterPanel | null;
   onSaveToggle: () => void;
   onCompleteToggle: () => void;
   onOutlineToggle: () => void;
-  onChatToggle: () => void;
+  onPanelToggle: (panel: EChapterPanel) => void;
   onEdit: () => void;
   onDelete: () => void;
 }

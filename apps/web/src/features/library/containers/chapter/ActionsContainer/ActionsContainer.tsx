@@ -13,9 +13,9 @@ export function ActionsContainer({
   hasHeadings,
   isOutlineOpen,
   outlineId,
-  isChatOpen,
+  activePanel,
   onOutlineToggle,
-  onChatToggle,
+  onPanelToggle,
 }: IActionsContainerProps) {
   const [dialog, setDialog] = useState<EChapterDialog | null>(null);
   const saveMutation = useSaveItem();
@@ -49,11 +49,11 @@ export function ActionsContainer({
         hasHeadings={hasHeadings}
         isOutlineOpen={isOutlineOpen}
         outlineId={outlineId}
-        isChatOpen={isChatOpen}
+        activePanel={activePanel}
         onSaveToggle={() => saveMutation.mutate({ slug, isSaved: !isSaved })}
         onCompleteToggle={() => completeMutation.mutate({ slug, isCompleted: !isCompleted })}
         onOutlineToggle={onOutlineToggle}
-        onChatToggle={onChatToggle}
+        onPanelToggle={onPanelToggle}
         onEdit={() => setDialog(EChapterDialog.EDIT)}
         onDelete={() => setDialog(EChapterDialog.DELETE)}
       />

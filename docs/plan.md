@@ -23,14 +23,16 @@ The Worker also verifies the Access token on each request, before Elysia starts.
 
 ## Data
 
-| Table           | Content                                                                                                     |
-| --------------- | ----------------------------------------------------------------------------------------------------------- |
-| `items`         | `id`, `slug` (unique), `title`, `topic`, saved flag, reading anchor, read percent, completed flag, times of visit, creation and update |
-| `videos`        | `id`, `item_id`, `file_name` (unique), `position`, `title`, resume time, duration and time of the last view |
-| `labels`        | `id`, `name` (unique)                                                                                       |
-| `item_labels`   | `item_id`, `label_id`                                                                                       |
-| `topics`        | `name`, `icon`                                                                                              |
-| `search` (FTS5) | `item_id`, `video_id`, `anchor`, `start_seconds`, `heading`, `body`                                         |
+| Table                       | Content                                                                                                                                |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`                     | `id`, `slug` (unique), `title`, `topic`, saved flag, reading anchor, read percent, completed flag, times of visit, creation and update |
+| `videos`                    | `id`, `item_id`, `file_name` (unique), `position`, `title`, resume time, duration and time of the last view                            |
+| `labels`                    | `id`, `name` (unique)                                                                                                                  |
+| `item_labels`               | `item_id`, `label_id`                                                                                                                  |
+| `topics`                    | `name`, `icon`                                                                                                                         |
+| `search` (FTS5)             | `item_id`, `video_id`, `anchor`, `start_seconds`, `heading`, `body`                                                                    |
+| `annotations`               | `id`, `item_id`, `video_id`, `kind`, `anchor`, `timestamp_seconds`, `quote`, `note`, creation and update                               |
+| `annotations_search` (FTS5) | `annotation_id`, `item_id`, `quote`, `note` (keyed by `rowid = annotations.id`)                                                        |
 
 The `search` table has one row for each `h2` or `h3` section and one row for each subtitle group of 10 to 30 seconds. A result thus opens a section or a video at the correct time.
 
@@ -38,23 +40,27 @@ R2 keys come from the server: `items/<slug>.html` and `media/<file name>`. The s
 
 ## API
 
-| Route                              | Use                                                                                 |
-| ---------------------------------- | ----------------------------------------------------------------------------------- |
-| `GET /api/items`                   | List items, with pages. Query: `page`, `pageSize`, `q`, `label`, `topic`, `isSaved` |
-| `POST /api/items`                  | Create an item from HTML, title, topic and labels. The same slug replaces the HTML  |
-| `GET /api/items/:slug`             | Get one item                                                                        |
-| `PATCH /api/items/:slug`           | Change the title, topic, labels, saved flag or completed flag                       |
-| `DELETE /api/items/:slug`          | Delete the item, its files and its chat                                             |
-| `PUT /api/items/:slug/visit`       | Record that the owner opened the item                                               |
-| `PUT /api/items/:slug/progress`    | Save reading anchor and max percent. Crossing 90% marks the chapter complete        |
-| `PUT /api/items/:slug/files/:name` | Upload one MP4 or VTT file that the chapter uses                                    |
-| `GET /api/videos`                  | List videos, with pages. Query: `page`, `pageSize`, `q`                             |
-| `PUT /api/videos/:name/progress`   | Save the resume time. At 90% the video counts as watched                            |
-| `GET /api/dashboard`               | Get the videos in progress, suggestions, topics and recent items                    |
-| `GET /api/facets`                  | List topics with their icons, and labels                                            |
-| `PATCH /api/topics`                | Change the icon of a topic                                                          |
-| `GET /c/:slug`                     | Serve the chapter HTML                                                              |
-| `GET /media/:name`                 | Serve a video from R2, with range and conditional requests                          |
+| Route                               | Use                                                                                 |
+| ----------------------------------- | ----------------------------------------------------------------------------------- |
+| `GET /api/items`                    | List items, with pages. Query: `page`, `pageSize`, `q`, `label`, `topic`, `isSaved` |
+| `POST /api/items`                   | Create an item from HTML, title, topic and labels. The same slug replaces the HTML  |
+| `GET /api/items/:slug`              | Get one item                                                                        |
+| `PATCH /api/items/:slug`            | Change the title, topic, labels, saved flag or completed flag                       |
+| `DELETE /api/items/:slug`           | Delete the item, its files and its chat                                             |
+| `PUT /api/items/:slug/visit`        | Record that the owner opened the item                                               |
+| `PUT /api/items/:slug/progress`     | Save reading anchor and max percent. Crossing 90% marks the chapter complete        |
+| `PUT /api/items/:slug/files/:name`  | Upload one MP4 or VTT file that the chapter uses                                    |
+| `GET /api/annotations`              | List annotations, with pages. Query: `page`, `pageSize`, `itemSlug`, `kind`, `q`    |
+| `POST /api/items/:slug/annotations` | Create a highlight or video bookmark for an item                                    |
+| `PATCH /api/annotations/:id`        | Update the note text of an annotation                                               |
+| `DELETE /api/annotations/:id`       | Delete an annotation                                                                |
+| `GET /api/videos`                   | List videos, with pages. Query: `page`, `pageSize`, `q`                             |
+| `PUT /api/videos/:name/progress`    | Save the resume time. At 90% the video counts as watched                            |
+| `GET /api/dashboard`                | Get the videos in progress, suggestions, topics and recent items                    |
+| `GET /api/facets`                   | List topics with their icons, and labels                                            |
+| `PATCH /api/topics`                 | Change the icon of a topic                                                          |
+| `GET /c/:slug`                      | Serve the chapter HTML                                                              |
+| `GET /media/:name`                  | Serve a video from R2, with range and conditional requests                          |
 
 Each video uploads in its own request. Cloudflare limits a request body to 100 MB on the Free plan, and the videos of one chapter can total 106 MB.
 

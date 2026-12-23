@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from "./routes/__root";
 import { Route as IndexRouteImport } from "./routes/index";
 import { Route as LibraryRouteImport } from "./routes/library";
+import { Route as NotesRouteImport } from "./routes/notes";
 import { Route as SavedRouteImport } from "./routes/saved";
 import { Route as VideosRouteImport } from "./routes/videos";
 import { Route as ItemsSlugRouteImport } from "./routes/items.$slug";
@@ -23,6 +24,11 @@ const IndexRoute = IndexRouteImport.update({
 const LibraryRoute = LibraryRouteImport.update({
   id: "/library",
   path: "/library",
+  getParentRoute: () => rootRouteImport,
+} as any);
+const NotesRoute = NotesRouteImport.update({
+  id: "/notes",
+  path: "/notes",
   getParentRoute: () => rootRouteImport,
 } as any);
 const SavedRoute = SavedRouteImport.update({
@@ -44,6 +50,7 @@ const ItemsSlugRoute = ItemsSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   "/": typeof IndexRoute;
   "/library": typeof LibraryRoute;
+  "/notes": typeof NotesRoute;
   "/saved": typeof SavedRoute;
   "/videos": typeof VideosRoute;
   "/items/$slug": typeof ItemsSlugRoute;
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   "/": typeof IndexRoute;
   "/library": typeof LibraryRoute;
+  "/notes": typeof NotesRoute;
   "/saved": typeof SavedRoute;
   "/videos": typeof VideosRoute;
   "/items/$slug": typeof ItemsSlugRoute;
@@ -59,21 +67,31 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   "/": typeof IndexRoute;
   "/library": typeof LibraryRoute;
+  "/notes": typeof NotesRoute;
   "/saved": typeof SavedRoute;
   "/videos": typeof VideosRoute;
   "/items/$slug": typeof ItemsSlugRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: "/" | "/library" | "/saved" | "/videos" | "/items/$slug";
+  fullPaths:
+    "/" | "/library" | "/notes" | "/saved" | "/videos" | "/items/$slug";
   fileRoutesByTo: FileRoutesByTo;
-  to: "/" | "/library" | "/saved" | "/videos" | "/items/$slug";
-  id: "__root__" | "/" | "/library" | "/saved" | "/videos" | "/items/$slug";
+  to: "/" | "/library" | "/notes" | "/saved" | "/videos" | "/items/$slug";
+  id:
+    | "__root__"
+    | "/"
+    | "/library"
+    | "/notes"
+    | "/saved"
+    | "/videos"
+    | "/items/$slug";
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   LibraryRoute: typeof LibraryRoute;
+  NotesRoute: typeof NotesRoute;
   SavedRoute: typeof SavedRoute;
   VideosRoute: typeof VideosRoute;
   ItemsSlugRoute: typeof ItemsSlugRoute;
@@ -93,6 +111,13 @@ declare module "@tanstack/react-router" {
       path: "/library";
       fullPath: "/library";
       preLoaderRoute: typeof LibraryRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/notes": {
+      id: "/notes";
+      path: "/notes";
+      fullPath: "/notes";
+      preLoaderRoute: typeof NotesRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     "/saved": {
@@ -122,6 +147,7 @@ declare module "@tanstack/react-router" {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LibraryRoute: LibraryRoute,
+  NotesRoute: NotesRoute,
   SavedRoute: SavedRoute,
   VideosRoute: VideosRoute,
   ItemsSlugRoute: ItemsSlugRoute,

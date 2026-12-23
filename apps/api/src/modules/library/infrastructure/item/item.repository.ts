@@ -9,6 +9,8 @@ import type {
   IItemRepository,
   IItemSelection,
 } from "#api/modules/library/domain/item/item.interfaces";
+import { annotations } from "#api/modules/library/infrastructure/annotation/annotation.schema";
+import { annotationsSearch } from "#api/modules/library/infrastructure/annotation/annotation.table";
 import { itemLabels, items, labels } from "#api/modules/library/infrastructure/item/item.schema";
 import { search } from "#api/modules/library/infrastructure/search/search.table";
 import { topics } from "#api/modules/library/infrastructure/topic/topic.schema";
@@ -35,7 +37,11 @@ function valuesOf(list: unknown[]): SQL {
 }
 
 function itemIdsMatching(expression: string): SQL {
-  return sql`(select item_id from search where search match ${expression})`;
+  return sql`(
+    select item_id from search where search match ${expression}
+    union
+    select item_id from annotations_search where annotations_search match ${expression}
+  )`;
 }
 
 function itemIdsWithLabel(label: string) {
@@ -69,7 +75,11 @@ function rankedItems(expression: string): SQL {
   }
   return sql`(
     select item_id, min(score) as best_rank
-    from (select item_id, rank as score from search where search match ${expression})
+    from (
+      select item_id, rank - 1000 as score from search where search match ${expression}
+      union all
+      select item_id, rank as score from annotations_search where annotations_search match ${expression}
+    )
     group by item_id
   ) as ranked`;
 }
@@ -150,6 +160,14 @@ function replaceVideos(slug: string, chapterVideos: IChapterVideo[]) {
     db
       .delete(search)
       .where(inArray(search.videoId, db.select({ id: videos.id }).from(videos).where(isUnused))),
+    db.delete(annotationsSearch).where(
+      sql`rowid in (${db
+        .select({ id: annotations.id })
+        .from(annotations)
+        .where(
+          inArray(annotations.videoId, db.select({ id: videos.id }).from(videos).where(isUnused)),
+        )})`,
+    ),
     db.delete(videos).where(isUnused),
     db
       .insert(videos)
@@ -250,6 +268,7 @@ export const itemRepository: IItemRepository = {
   remove: async (slug) => {
     await db.batch([
       db.delete(search).where(eq(search.itemId, itemIdOf(slug))),
+      db.delete(annotationsSearch).where(eq(annotationsSearch.itemId, itemIdOf(slug))),
       db.delete(items).where(eq(items.slug, slug)),
       deleteUnusedLabels(),
     ]);

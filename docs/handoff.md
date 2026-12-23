@@ -49,6 +49,7 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [x] 12 chapters and 44 videos in production
 - [x] Production checks: login, range requests, CPU time, Ask AI
 - [x] Tier 1 Feature 1: chapter reading progress, auto-resume, complete toggle, progress bar, and outline (QA, 3-pass review, and fixes done)
+- [x] Tier 1 Feature 2: chapter highlights, notes, video bookmarks (`b` shortcut), `/notes` search page, and library FTS5 integration (QA, adversarial review, and fixes done)
 
 ## Deploy steps
 

@@ -1,5 +1,5 @@
 import { useLocation, useParams, useRouter, useSearch } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
 import { ITEM_ANCHOR_MAX, ITEM_READ_PERCENT_MAX } from "@/api/items/items.constants.ts";
 import { useSaveItemProgress, useVisitItem } from "@/api/items/items.mutations.ts";
@@ -21,6 +21,7 @@ import {
   trackReading,
 } from "@/features/library/components/chapter/ChapterOutline/ChapterOutline.helpers.ts";
 import type { IReadProgress } from "@/features/library/components/chapter/ChapterOutline/ChapterOutline.interfaces.ts";
+import { EChapterPanel } from "@/features/library/containers/chapter/ChapterContainer/ChapterContainer.enums.ts";
 import type {
   IChapterFrameState,
   IChapterSyncParams,
@@ -225,8 +226,51 @@ function initLoadedDocument(contentDocument: Document | null, options: ILoadDocu
   followTheme(contentDocument, isDark);
 }
 
+function toggleChapterPanel(
+  current: EChapterPanel | null,
+  target: EChapterPanel,
+): EChapterPanel | null {
+  if (current === target) {
+    return null;
+  }
+  return target;
+}
+
+function usePanelState() {
+  const [activePanel, setActivePanel] = useState<EChapterPanel | null>(null);
+  return {
+    activePanel,
+    closePanel: useCallback(() => setActivePanel(null), []),
+    openChat: useCallback(() => setActivePanel(EChapterPanel.CHAT), []),
+    openNotes: useCallback(() => setActivePanel(EChapterPanel.NOTES), []),
+    togglePanel: useCallback(
+      (panel: EChapterPanel) => setActivePanel((current) => toggleChapterPanel(current, panel)),
+      [],
+    ),
+  };
+}
+
+function toStageProps(
+  outlineId: string,
+  displayReadPercent: number,
+  hasItem: boolean,
+  reading: ReturnType<typeof useChapterReading>,
+) {
+  return {
+    outlineId,
+    readPercent: displayReadPercent,
+    showProgressBar: hasItem && displayReadPercent > 0,
+    headings: reading.headings,
+    activeAnchor: reading.activeAnchor,
+    isOutlineOpen: reading.isOutlineOpen,
+    onSelectHeading: reading.handleSelectHeading,
+    onCloseOutline: reading.closeOutline,
+  };
+}
+
 export function useChapterView() {
-  const [isChatOpen, setIsChatOpen] = useState(false);
+  const outlineId = useId();
+  const panel = usePanelState();
   const frameRef = useRef<HTMLIFrameElement>(null);
   const { slug } = useParams({ from: "/items/$slug" });
   const target = useSearch({ from: "/items/$slug" });
@@ -238,16 +282,13 @@ export function useChapterView() {
   const lastAnchor = query.data?.lastAnchor ?? "";
   const readPercent = query.data?.readPercent ?? 0;
   const reading = useChapterReading(slug, frame.chapter, lastAnchor);
+  const syncParams = { slug, hash, navigationCount, lastAnchor, readPercent, ...target };
   const markDarkAtLoad = useChapterSync(frameRef, frame.chapter, {
-    slug,
-    hash,
-    navigationCount,
-    lastAnchor,
-    readPercent,
-    ...target,
+    ...syncParams,
     onProgress: reading.handleReadProgress,
     onAnchor: reading.setActiveAnchor,
   });
+  const displayReadPercent = toDisplayReadPercent(query.data?.isCompleted ?? false, readPercent);
   function handleFrameLoad(contentDocument: Document | null) {
     initLoadedDocument(contentDocument, {
       hash,
@@ -267,16 +308,15 @@ export function useChapterView() {
   }
   const frameError = frame.hasFailed && new ApiError({ status: null, value: null });
   return {
-    isChatOpen,
-    closeChat: useCallback(() => setIsChatOpen(false), []),
-    toggleChat: useCallback(() => setIsChatOpen((open) => !open), []),
+    ...panel,
+    outlineId,
     frameRef,
     slug,
     query,
     frame,
     reading,
     handleFrameLoad,
-    displayReadPercent: toDisplayReadPercent(query.data?.isCompleted ?? false, readPercent),
+    stageProps: toStageProps(outlineId, displayReadPercent, query.data !== undefined, reading),
     bodyError: query.error ?? (frameError || null),
     handleRetry,
   };
