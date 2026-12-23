@@ -18,7 +18,10 @@ export async function resetLibrary(): Promise<void> {
   const { data } = await client.api.items.get({ query: { page: 1, pageSize: 100 } });
   const slugs = data?.items.map((item) => item.slug) ?? [];
   await Promise.all(slugs.map((slug) => client.api.items({ slug }).delete()));
-  await testDatabase.prepare("delete from topics").run();
+  await testDatabase.batch([
+    testDatabase.prepare("delete from topics"),
+    testDatabase.prepare("delete from cards"),
+  ]);
 }
 
 export async function insertItems(count: number): Promise<void> {
@@ -64,5 +67,23 @@ export async function setDaysSinceVisit(slug: string, days: number): Promise<voi
   await testDatabase
     .prepare("update items set last_opened_at = last_opened_at - ? * 86400 where slug = ?")
     .bind(days, slug)
+    .run();
+}
+
+export async function createCard(prompt: string, topic = "SQL"): Promise<number> {
+  const { data } = await client.api.cards.post({ topic, prompt, answer: `Answer of ${prompt}` });
+  return data?.id ?? 0;
+}
+
+export function answerCard(id: number, isSure: boolean, isCorrect: boolean) {
+  return client.api.cards({ id }).answer.put({ isSure, isCorrect });
+}
+
+export async function setDaysSinceReview(id: number, days: number): Promise<void> {
+  await testDatabase
+    .prepare(
+      "update cards set reviewed_day = reviewed_day - ?1, due_day = due_day - ?1 where id = ?2",
+    )
+    .bind(days, id)
     .run();
 }

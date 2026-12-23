@@ -29,8 +29,9 @@ export interface IDashboard {
   topics: ITopicProgress[];
   videoCount: number;
   watchedVideoCount: number;
+  dueCardCount: number;
 }
 
 export interface IDashboardRepository {
-  find: () => Promise<IDashboard>;
+  find: (day: number) => Promise<IDashboard>;
 }

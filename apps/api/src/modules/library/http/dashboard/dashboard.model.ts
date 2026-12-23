@@ -31,4 +31,5 @@ export const dashboardResponse = t.Object({
   topics: t.Array(topicProgress),
   videoCount: t.Integer(),
   watchedVideoCount: t.Integer(),
+  dueCardCount: t.Integer(),
 });

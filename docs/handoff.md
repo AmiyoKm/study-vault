@@ -51,6 +51,8 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [x] Tier 1 Feature 1: chapter reading progress, auto-resume, complete toggle, progress bar, and outline (QA, 3-pass review, and fixes done)
 - [x] Tier 1 Feature 2: chapter highlights, notes, video bookmarks (`b` shortcut), `/notes` search page, and library FTS5 integration (QA, adversarial review, and fixes done)
 - [x] Tier 1 Feature 3: synced video transcript panel, persisted playback speed (`0.75x`–`2x`), A–B loop, cue filter, cue bookmark/Ask AI, and `J`/`K`/`L`/`[`/`]` shortcuts (QA and checks done)
+- [x] Daily review: `/review`, `/cards` and the dashboard button, on branch `daily-review`
+- [ ] Trap list, cards with each chapter, mastery by topic
 
 ## Deploy steps
 

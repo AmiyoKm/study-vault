@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, gt, isNotNull, isNull, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gt, isNotNull, isNull, lte, sql } from "drizzle-orm";
 
 import {
   NEW_ITEMS_MAX,
@@ -9,6 +9,7 @@ import {
   STARTED_VIDEOS_MAX,
 } from "#api/modules/library/domain/dashboard/dashboard.constants";
 import type { IDashboardRepository } from "#api/modules/library/domain/dashboard/dashboard.interfaces";
+import { cards } from "#api/modules/library/infrastructure/card/card.schema";
 import { items } from "#api/modules/library/infrastructure/item/item.schema";
 import { topics } from "#api/modules/library/infrastructure/topic/topic.schema";
 import { videoColumns } from "#api/modules/library/infrastructure/video/video.repository";
@@ -96,10 +97,28 @@ function countVideos() {
     .from(videos);
 }
 
+function countDueCards(day: number) {
+  return db.select({ dueCardCount: count() }).from(cards).where(lte(cards.dueDay, day));
+}
+
 export const dashboardRepository: IDashboardRepository = {
-  find: async () => {
-    const [recentItems, nextItems, reviewItems, newItems, startedVideos, topicList, [totals]] =
-      await db.batch([...selectItemGroups(), selectStartedVideos(), countTopics(), countVideos()]);
+  find: async (day) => {
+    const [
+      recentItems,
+      nextItems,
+      reviewItems,
+      newItems,
+      startedVideos,
+      topicList,
+      [totals],
+      [cardTotals],
+    ] = await db.batch([
+      ...selectItemGroups(),
+      selectStartedVideos(),
+      countTopics(),
+      countVideos(),
+      countDueCards(day),
+    ]);
     return {
       recentItems,
       nextItems,
@@ -109,6 +128,7 @@ export const dashboardRepository: IDashboardRepository = {
       topics: topicList,
       videoCount: totals?.videoCount ?? 0,
       watchedVideoCount: totals?.watchedVideoCount ?? 0,
+      dueCardCount: cardTotals?.dueCardCount ?? 0,
     };
   },
 };

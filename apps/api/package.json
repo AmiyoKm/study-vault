@@ -8,6 +8,7 @@
     "./library/items": "./src/modules/library/domain/item/item.constants.ts",
     "./library/item-helpers": "./src/modules/library/domain/item/item.helpers.ts",
     "./library/topics": "./src/modules/library/domain/topic/topic.constants.ts",
+    "./library/card-constants": "./src/modules/library/domain/card/card.constants.ts",
     "./library/annotations": "./src/modules/library/domain/annotation/annotation.enums.ts",
     "./library/annotation-constants": "./src/modules/library/domain/annotation/annotation.constants.ts",
     "./chat/enums": "./src/modules/chat/domain/chat/chat.enums.ts",
@@ -35,6 +36,7 @@
     "drizzle-orm": "0.45.4",
     "elysia": "catalog:",
     "jose": "6.3.1",
+    "ts-fsrs": "6.0.1",
     "zod": "4.6.7"
   },
   "devDependencies": {

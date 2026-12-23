@@ -5,6 +5,7 @@ import { LibraryError } from "#api/modules/library/domain/library/library.errors
 import type { ILibrary } from "#api/modules/library/domain/library/library.interfaces";
 import type { ILibraryReader } from "#api/modules/library/domain/reader/reader.interfaces";
 import { createAnnotationController } from "#api/modules/library/http/annotation/annotation.controller";
+import { createCardController } from "#api/modules/library/http/card/card.controller";
 import { createDashboardController } from "#api/modules/library/http/dashboard/dashboard.controller";
 import { createFileController } from "#api/modules/library/http/file/file.controller";
 import { createItemController } from "#api/modules/library/http/item/item.controller";
@@ -12,6 +13,8 @@ import { LIBRARY_ERROR_STATUS } from "#api/modules/library/http/library/library.
 import { createTopicController } from "#api/modules/library/http/topic/topic.controller";
 import { createVideoController } from "#api/modules/library/http/video/video.controller";
 import { annotationRepository } from "#api/modules/library/infrastructure/annotation/annotation.repository";
+import { cardScheduler } from "#api/modules/library/infrastructure/card/card.client";
+import { cardRepository } from "#api/modules/library/infrastructure/card/card.repository";
 import { chapterParser } from "#api/modules/library/infrastructure/chapter/chapter.parser";
 import { chapterRepository } from "#api/modules/library/infrastructure/chapter/chapter.repository";
 import { dashboardRepository } from "#api/modules/library/infrastructure/dashboard/dashboard.repository";
@@ -28,6 +31,8 @@ const library: ILibrary = {
   videos: videoRepository,
   topics: topicRepository,
   annotations: annotationRepository,
+  cards: cardRepository,
+  scheduler: cardScheduler,
   search: searchRepository,
   files: createFileStorage(bindings.FILES),
   chapters: chapterRepository,
@@ -54,6 +59,7 @@ export function createLibraryModule(onItemDeleted: (slug: string) => Promise<voi
     .use(createVideoController(wiredLibrary))
     .use(createTopicController(wiredLibrary))
     .use(createAnnotationController(wiredLibrary))
+    .use(createCardController(wiredLibrary))
     .use(createDashboardController(wiredLibrary));
 }
 

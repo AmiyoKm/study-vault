@@ -1,0 +1,114 @@
+import { and, asc, count, desc, eq, isNull, lte, sql } from "drizzle-orm";
+import { alias } from "drizzle-orm/sqlite-core";
+
+import { CARD_SESSION_SIZE } from "#api/modules/library/domain/card/card.constants";
+import type { ICard, ICardRepository } from "#api/modules/library/domain/card/card.interfaces";
+import { cards } from "#api/modules/library/infrastructure/card/card.schema";
+import { items } from "#api/modules/library/infrastructure/item/item.schema";
+import { topics } from "#api/modules/library/infrastructure/topic/topic.schema";
+import { db } from "#api/shared/db/db.client";
+
+const cardTopic = sql<string>`coalesce(${items.topic}, ${cards.topic}, '')`;
+
+const cardColumns = {
+  id: cards.id,
+  topic: cardTopic,
+  icon: topics.icon,
+  itemSlug: items.slug,
+  itemTitle: items.title,
+  prompt: cards.prompt,
+  answer: cards.answer,
+};
+
+function selectCards() {
+  return db
+    .select(cardColumns)
+    .from(cards)
+    .leftJoin(items, eq(items.id, cards.itemId))
+    .leftJoin(topics, eq(topics.name, cardTopic));
+}
+
+async function findById(id: number): Promise<ICard | null> {
+  const [row] = await selectCards().where(eq(cards.id, id)).limit(1);
+  return row ?? null;
+}
+
+export const cardRepository: ICardRepository = {
+  findPage: async ({ page, pageSize }) => {
+    const [rows, [totals]] = await db.batch([
+      selectCards()
+        .orderBy(desc(cards.id))
+        .limit(pageSize)
+        .offset((page - 1) * pageSize),
+      db.select({ total: count() }).from(cards),
+    ]);
+    return { cards: rows, page, pageSize, total: totals?.total ?? 0 };
+  },
+  findDue: async (day) => {
+    const isDue = lte(cards.dueDay, day);
+    const [rows, [totals]] = await db.batch([
+      selectCards()
+        .where(isDue)
+        .orderBy(isNull(cards.reviewedDay), asc(cards.dueDay), sql`random()`)
+        .limit(CARD_SESSION_SIZE),
+      db.select({ total: count() }).from(cards).where(isDue),
+    ]);
+    return { cards: rows, total: totals?.total ?? 0 };
+  },
+  findSchedule: async (id) => {
+    const [row] = await db
+      .select({
+        dueDay: cards.dueDay,
+        reviewedDay: cards.reviewedDay,
+        stability: cards.stability,
+        difficulty: cards.difficulty,
+      })
+      .from(cards)
+      .where(eq(cards.id, id))
+      .limit(1);
+    return row ?? null;
+  },
+  saveSchedule: async (id, day, schedule) => {
+    const rows = await db
+      .update(cards)
+      .set(schedule)
+      .where(and(eq(cards.id, id), lte(cards.dueDay, day)))
+      .returning({ id: cards.id });
+    return rows.length > 0;
+  },
+  create: async (input) => {
+    const [created] = await db
+      .insert(cards)
+      .values(input)
+      .onConflictDoNothing()
+      .returning({ id: cards.id });
+    if (!created) {
+      return null;
+    }
+    return findById(created.id);
+  },
+  update: async (id, { prompt, answer }) => {
+    const twin = alias(cards, "twin");
+    const hasTwin = sql`exists (
+      select 1 from ${cards} ${twin}
+      where ${twin.itemId} is ${cards.itemId} and ${twin.prompt} = ${prompt} and ${twin.id} <> ${id}
+    )`;
+    const [updated] = await db
+      .update(cards)
+      .set({ prompt, answer, updatedAt: sql`(unixepoch())` })
+      .where(and(eq(cards.id, id), sql`not ${hasTwin}`))
+      .returning({ id: cards.id });
+    const card = await findById(id);
+    if (!card) {
+      return { status: "not-found" };
+    }
+    if (!updated) {
+      return { status: "duplicate" };
+    }
+    return { status: "updated", card };
+  },
+  remove: async (id) => {
+    const rows = await db.delete(cards).where(eq(cards.id, id)).returning({ id: cards.id });
+    return rows.length > 0;
+  },
+};

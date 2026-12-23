@@ -54,6 +54,10 @@ export function isNotFound(error: unknown): boolean {
   return error instanceof ApiError && error.status === EHttpStatus.NOT_FOUND;
 }
 
+export function isConflict(error: unknown): boolean {
+  return error instanceof ApiError && error.status === EHttpStatus.CONFLICT;
+}
+
 export function isSessionExpired(error: unknown): boolean {
   return error instanceof ApiError && error.status === EHttpStatus.UNAUTHORIZED;
 }

@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, test } from "bun:test";
 
 import {
+  answerCard,
   client,
+  createCard,
   insertItems,
   resetLibrary,
   setDaysSinceVisit,
@@ -35,6 +37,7 @@ describe("GET /api/dashboard", () => {
       topics: [],
       videoCount: 0,
       watchedVideoCount: 0,
+      dueCardCount: 0,
     });
   });
 
@@ -100,6 +103,13 @@ describe("GET /api/dashboard", () => {
       },
     ]);
     expect({ videoCount, watchedVideoCount }).toEqual({ videoCount: 2, watchedVideoCount: 1 });
+  });
+
+  test("counts the cards that are due", async () => {
+    await createCard("Q1");
+    await answerCard(await createCard("Q2"), true, true);
+
+    expect((await getDashboard()).dueCardCount).toBe(1);
   });
 
   test("lists each topic with its icon, opened chapters, and completed chapters", async () => {

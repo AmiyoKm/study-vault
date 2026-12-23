@@ -1,5 +1,9 @@
 import type { IAnnotationRepository } from "#api/modules/library/domain/annotation/annotation.interfaces";
 import type {
+  ICardRepository,
+  ICardScheduler,
+} from "#api/modules/library/domain/card/card.interfaces";
+import type {
   IChapterParser,
   IChapterRepository,
 } from "#api/modules/library/domain/chapter/chapter.interfaces";
@@ -15,6 +19,8 @@ export interface ILibrary {
   videos: IVideoRepository;
   topics: ITopicRepository;
   annotations: IAnnotationRepository;
+  cards: ICardRepository;
+  scheduler: ICardScheduler;
   search: ISearchRepository;
   files: IFileStorage;
   chapters: IChapterRepository;

@@ -11,5 +11,8 @@ export enum ELibraryErrors {
   INVALID_RANGE = "Invalid range",
   INVALID_SUBTITLES = "Invalid subtitle file",
   ANNOTATION_NOT_FOUND = "Annotation not found",
+  CARD_NOT_FOUND = "Card not found",
+  CARD_NOT_DUE = "This card is not due",
+  DUPLICATE_CARD = "A card with this question exists",
   INVALID_ANNOTATION = "Invalid annotation",
 }

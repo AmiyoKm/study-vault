@@ -26,6 +26,7 @@ test("the new list has only chapters that are not opened and not in the next lis
     topics: [],
     videoCount: 0,
     watchedVideoCount: 0,
+    dueCardCount: 0,
   };
 
   expect(findNewItems(dashboard)).toEqual([toItem("day-06")]);
