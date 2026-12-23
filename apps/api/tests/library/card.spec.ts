@@ -15,6 +15,11 @@ async function listDuePrompts(): Promise<string[]> {
   return data?.cards.map((card) => card.prompt) ?? [];
 }
 
+async function listTraps() {
+  const { data } = await api.cards.get({ query: { page: 1, pageSize: 50, isTrap: true } });
+  return data;
+}
+
 describe("/api/cards", () => {
   beforeEach(resetLibrary);
 
@@ -99,7 +104,7 @@ describe("/api/cards", () => {
 
     const prompts = await listDuePrompts();
     expect(prompts).toHaveLength(10);
-    expect(prompts.slice(0, 2)).toEqual(["Q2", "Q1"]);
+    expect(prompts).toEqual(expect.arrayContaining(["Q1", "Q2"]));
     expect((await api.cards.due.get()).data?.total).toBe(12);
   });
 
@@ -112,6 +117,54 @@ describe("/api/cards", () => {
     const second = await listDuePrompts();
     expect(second).not.toEqual(first);
     expect(new Set(second)).toEqual(new Set(first));
+  });
+
+  test("brings a trap back each day until it is right on three days", async () => {
+    const id = await createCard("Q1");
+    await answerCard(id, true, false);
+    expect((await listTraps())?.cards).toMatchObject([{ prompt: "Q1", trapDaysLeft: 3 }]);
+
+    for (const daysLeft of [2, 1]) {
+      await setDaysSinceReview(id, 1);
+      expect(await listDuePrompts()).toEqual(["Q1"]);
+      await answerCard(id, true, true);
+      expect((await listTraps())?.cards).toMatchObject([{ trapDaysLeft: daysLeft }]);
+    }
+
+    await setDaysSinceReview(id, 1);
+    await answerCard(id, true, true);
+    expect(await listTraps()).toMatchObject({ cards: [], total: 0 });
+    await setDaysSinceReview(id, 1);
+    expect(await listDuePrompts()).toEqual([]);
+  });
+
+  test("starts the trap again only after a wrong and sure answer", async () => {
+    const id = await createCard("Q1");
+    await answerCard(id, true, false);
+    await setDaysSinceReview(id, 1);
+    await answerCard(id, false, true);
+
+    await setDaysSinceReview(id, 1);
+    await answerCard(id, false, false);
+    expect((await listTraps())?.cards).toMatchObject([{ trapDaysLeft: 2 }]);
+
+    await setDaysSinceReview(id, 1);
+    await answerCard(id, true, false);
+    expect((await listTraps())?.cards).toMatchObject([{ trapDaysLeft: 3 }]);
+  });
+
+  test("gives the traps a place in the session before older late cards", async () => {
+    const trap = await createCard("trap");
+    const late = await Array.fromAsync(
+      Array.from({ length: 10 }, (_, index) => index),
+      (number) => createCard(`late ${number}`),
+    );
+    await answerCard(trap, true, false);
+    await Promise.all(late.map((id) => answerCard(id, false, false)));
+    await Promise.all(late.map((id) => setDaysSinceReview(id, 9)));
+    await setDaysSinceReview(trap, 1);
+
+    expect(await listDuePrompts()).toContain("trap");
   });
 
   test("lists, edits and deletes cards", async () => {

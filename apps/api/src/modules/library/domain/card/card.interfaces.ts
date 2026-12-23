@@ -10,6 +10,7 @@ export interface ICard {
   itemTitle: string | null;
   prompt: string;
   answer: string;
+  trapDaysLeft: number;
 }
 
 export interface ICardText {
@@ -31,6 +32,10 @@ export interface ICardPageRequest {
   pageSize: number;
 }
 
+export interface ICardListRequest extends ICardPageRequest {
+  isTrap?: boolean | undefined;
+}
+
 export interface ICardPage extends ICardPageRequest {
   cards: ICard[];
   total: number;
@@ -49,6 +54,7 @@ export interface ICardMemory {
 export interface ICardSchedule extends ICardMemory {
   dueDay: number;
   reviewedDay: number | null;
+  trapDaysLeft: number;
 }
 
 export interface ICardReview {
@@ -67,7 +73,7 @@ export interface ICardScheduler {
 }
 
 export interface ICardRepository {
-  findPage: (request: ICardPageRequest) => Promise<ICardPage>;
+  findPage: (request: ICardListRequest) => Promise<ICardPage>;
   findDue: (day: number) => Promise<ICardQueue>;
   findSchedule: (id: number) => Promise<ICardSchedule | null>;
   saveSchedule: (id: number, day: number, schedule: ICardSchedule) => Promise<boolean>;

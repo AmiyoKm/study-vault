@@ -1,4 +1,4 @@
-import { toGrade } from "#api/modules/library/domain/card/card.helpers";
+import { countTrapDays, toDueDay, toGrade } from "#api/modules/library/domain/card/card.helpers";
 import type {
   ICardAnswer,
   ICardRepository,
@@ -21,10 +21,12 @@ export function answerCard(dependencies: {
       elapsedDays: Math.max(today - (schedule.reviewedDay ?? today), 0),
       grade: toGrade(answer),
     });
+    const trapDaysLeft = countTrapDays(schedule.trapDaysLeft, answer);
     const isSaved = await dependencies.cards.saveSchedule(id, today, {
       ...memory,
       reviewedDay: today,
-      dueDay: today + intervalDays,
+      dueDay: toDueDay(today, intervalDays, trapDaysLeft),
+      trapDaysLeft,
     });
     if (!isSaved) {
       throw new LibraryError(ELibraryErrors.CARD_NOT_DUE);

@@ -1,8 +1,10 @@
 import { describe, expect, test } from "bun:test";
 
 import { ignoreAnswered } from "@/api/cards/cards.helpers.ts";
+import { toTrapNote } from "@/features/library/components/review/CardTile/CardTile.helpers.ts";
 import { toReviewSteps } from "@/features/library/components/review/ReviewSteps/ReviewSteps.helpers.ts";
 import { toReviewLabel } from "@/features/library/containers/dashboard/DashboardContainer/DashboardContainer.helpers.ts";
+import { toCardSearch } from "@/features/library/containers/review/CardsContainer/CardsContainer.helpers.ts";
 import { ApiError } from "@/shared/http/http.helpers.ts";
 
 describe("ignoreAnswered", () => {
@@ -28,4 +30,14 @@ test("marks the answered cards as completed", () => {
 test("the review button shows the cards of the next session", () => {
   expect(toReviewLabel(3)).toBe("Review 3");
   expect(toReviewLabel(48)).toBe("Review 10");
+});
+
+test("shows the days that a trap still needs", () => {
+  expect(toTrapNote(3)).toBe("Trap · 3 days left");
+  expect(toTrapNote(1)).toBe("Trap · 1 day left");
+});
+
+test("reads the trap filter and drops unknown values", () => {
+  expect(toCardSearch({ isTrap: true, page: 2 })).toEqual({ isTrap: true, page: 2 });
+  expect(toCardSearch({ isTrap: "yes" })).toEqual({ isTrap: undefined, page: undefined });
 });

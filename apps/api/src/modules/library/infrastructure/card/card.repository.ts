@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, isNull, lte, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gt, inArray, isNull, lte, type SQL, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 
 import { CARD_SESSION_SIZE } from "#api/modules/library/domain/card/card.constants";
@@ -18,6 +18,7 @@ const cardColumns = {
   itemTitle: items.title,
   prompt: cards.prompt,
   answer: cards.answer,
+  trapDaysLeft: cards.trapDaysLeft,
 };
 
 function selectCards() {
@@ -28,29 +29,49 @@ function selectCards() {
     .leftJoin(topics, eq(topics.name, cardTopic));
 }
 
+function whereListed(isTrap: boolean | undefined): SQL | undefined {
+  if (isTrap === undefined) {
+    return undefined;
+  }
+  if (isTrap) {
+    return gt(cards.trapDaysLeft, 0);
+  }
+  return eq(cards.trapDaysLeft, 0);
+}
+
 async function findById(id: number): Promise<ICard | null> {
   const [row] = await selectCards().where(eq(cards.id, id)).limit(1);
   return row ?? null;
 }
 
 export const cardRepository: ICardRepository = {
-  findPage: async ({ page, pageSize }) => {
+  findPage: async ({ page, pageSize, isTrap }) => {
+    const isListed = whereListed(isTrap);
     const [rows, [totals]] = await db.batch([
       selectCards()
+        .where(isListed)
         .orderBy(desc(cards.id))
         .limit(pageSize)
         .offset((page - 1) * pageSize),
-      db.select({ total: count() }).from(cards),
+      db.select({ total: count() }).from(cards).where(isListed),
     ]);
     return { cards: rows, page, pageSize, total: totals?.total ?? 0 };
   },
   findDue: async (day) => {
     const isDue = lte(cards.dueDay, day);
+    const sessionIds = db
+      .select({ id: cards.id })
+      .from(cards)
+      .where(isDue)
+      .orderBy(
+        eq(cards.trapDaysLeft, 0),
+        isNull(cards.reviewedDay),
+        asc(cards.dueDay),
+        sql`random()`,
+      )
+      .limit(CARD_SESSION_SIZE);
     const [rows, [totals]] = await db.batch([
-      selectCards()
-        .where(isDue)
-        .orderBy(isNull(cards.reviewedDay), asc(cards.dueDay), sql`random()`)
-        .limit(CARD_SESSION_SIZE),
+      selectCards().where(inArray(cards.id, sessionIds)).orderBy(sql`random()`),
       db.select({ total: count() }).from(cards).where(isDue),
     ]);
     return { cards: rows, total: totals?.total ?? 0 };
@@ -62,6 +83,7 @@ export const cardRepository: ICardRepository = {
         reviewedDay: cards.reviewedDay,
         stability: cards.stability,
         difficulty: cards.difficulty,
+        trapDaysLeft: cards.trapDaysLeft,
       })
       .from(cards)
       .where(eq(cards.id, id))

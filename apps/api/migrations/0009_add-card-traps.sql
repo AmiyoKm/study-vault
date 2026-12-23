@@ -1,0 +1,1 @@
+ALTER TABLE `cards` ADD `trap_days_left` integer DEFAULT 0 NOT NULL;

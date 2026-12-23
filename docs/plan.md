@@ -33,7 +33,7 @@ The Worker also verifies the Access token on each request, before Elysia starts.
 | `search` (FTS5)             | `item_id`, `video_id`, `anchor`, `start_seconds`, `heading`, `body`                                                                    |
 | `annotations`               | `id`, `item_id`, `video_id`, `kind`, `anchor`, `timestamp_seconds`, `quote`, `note`, creation and update                               |
 | `annotations_search` (FTS5) | `annotation_id`, `item_id`, `quote`, `note` (keyed by `rowid = annotations.id`)                                                        |
-| `cards`                     | `id`, `item_id`, `topic`, `prompt`, `answer`, due day, day of the last review, memory values, creation and update                      |
+| `cards`                     | `id`, `item_id`, `topic`, `prompt`, `answer`, due day, day of the last review, memory values, trap days left, creation and update      |
 
 The `search` table has one row for each `h2` or `h3` section and one row for each subtitle group of 10 to 30 seconds. A result thus opens a section or a video at the correct time.
 
@@ -59,7 +59,7 @@ R2 keys come from the server: `items/<slug>.html` and `media/<file name>`. The s
 | `GET /api/videos`                   | List videos, with pages. Query: `page`, `pageSize`, `q`                                  |
 | `GET /api/videos/:name/subtitles`   | List ordered subtitle cues for one video                                                 |
 | `PUT /api/videos/:name/progress`    | Save the resume time. At 90% the video counts as watched                                 |
-| `GET /api/cards`                    | List cards, with pages. Query: `page`, `pageSize`                                        |
+| `GET /api/cards`                    | List cards, with pages. Query: `page`, `pageSize`, `isTrap`                              |
 | `GET /api/cards/due`                | Get the next 10 due cards and the count of all due cards                                 |
 | `POST /api/cards`                   | Create a card from a topic, a question and an answer                                     |
 | `PATCH /api/cards/:id`              | Change the question and the answer                                                       |
@@ -88,10 +88,11 @@ The chapters come from the `career-os` repository. The chapters for days 4 to 10
 
 ## Daily review
 
-- A review session has 10 cards. Late cards come first, then new cards in random order.
+- A review session has 10 cards. It takes traps first, then late cards, then new cards. The session shows them in random order, so that the order gives no hint.
 - The owner selects Sure or Not sure before the answer shows, and Wrong or Right after it.
 - The FSRS-6 model of `ts-fsrs` gives the next day of the card. Wrong is the grade Again, right but not sure is Hard, and right and sure is Good.
 - A card returns after 1 to 14 days, so that each card returns before the interviews.
+- A wrong and sure answer makes the card a trap. A trap returns each day until the owner is right on 3 different days.
 - A study day starts at 04:00 in Dhaka.
 - The server refuses an answer for a card that is not due. A second tap thus changes nothing.
 

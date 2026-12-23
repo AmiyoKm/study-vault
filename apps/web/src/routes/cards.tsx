@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { toCardSearch } from "@/features/library/containers/review/CardsContainer/CardsContainer.helpers.ts";
 import { CardsContainer } from "@/features/library/containers/review/CardsContainer/index.ts";
-import { toPageSearch } from "@/shared/url-params/url-params.helpers.ts";
 
 export const Route = createFileRoute("/cards")({
-  validateSearch: toPageSearch,
+  validateSearch: toCardSearch,
   component: CardsContainer,
 });

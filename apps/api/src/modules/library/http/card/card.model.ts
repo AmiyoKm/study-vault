@@ -26,6 +26,7 @@ export const cardParams = t.Object({
 export const cardListQuery = t.Object({
   page: t.Integer({ minimum: 1, maximum: CARD_PAGE_MAX, default: 1 }),
   pageSize: t.Integer({ minimum: 1, maximum: CARD_PAGE_SIZE_MAX, default: CARD_PAGE_SIZE_DEFAULT }),
+  isTrap: t.Optional(t.Boolean()),
 });
 
 export const cardUpdateBody = t.Object({ prompt: promptField, answer: answerField });
@@ -46,6 +47,7 @@ export const cardResponse = t.Object({
   itemTitle: t.Nullable(t.String({ maxLength: ITEM_TITLE_MAX })),
   prompt: t.String({ maxLength: CARD_PROMPT_MAX }),
   answer: t.String({ maxLength: CARD_ANSWER_MAX }),
+  trapDaysLeft: t.Integer(),
 });
 
 export const cardQueueResponse = t.Object({

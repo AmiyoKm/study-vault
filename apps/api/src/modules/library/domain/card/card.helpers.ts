@@ -1,6 +1,7 @@
 import {
   CARD_INTERVAL_MAX,
   CARD_INTERVAL_MIN,
+  CARD_TRAP_DAYS,
   DAY_MS,
   HOUR_MS,
   STUDY_DAY_START_HOUR,
@@ -21,6 +22,23 @@ export function toGrade({ isSure, isCorrect }: ICardAnswer): ECardGrade {
     return ECardGrade.HARD;
   }
   return ECardGrade.GOOD;
+}
+
+export function countTrapDays(daysLeft: number, { isSure, isCorrect }: ICardAnswer): number {
+  if (isCorrect) {
+    return Math.max(daysLeft - 1, 0);
+  }
+  if (isSure) {
+    return CARD_TRAP_DAYS;
+  }
+  return daysLeft;
+}
+
+export function toDueDay(today: number, intervalDays: number, trapDaysLeft: number): number {
+  if (trapDaysLeft > 0) {
+    return today + CARD_INTERVAL_MIN;
+  }
+  return today + intervalDays;
 }
 
 export function clampInterval(days: number): number {

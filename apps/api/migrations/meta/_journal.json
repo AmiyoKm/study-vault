@@ -64,6 +64,13 @@
       "when": 1798018918394,
       "tag": "0008_add-cards",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1798020434445,
+      "tag": "0009_add-card-traps",
+      "breakpoints": true
     }
   ]
 }

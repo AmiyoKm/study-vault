@@ -8,19 +8,36 @@ import { AppPage } from "@/components/layout/AppPage/index.ts";
 import { ListEmpty } from "@/features/library/components/list/ListEmpty/index.ts";
 import { PageControls } from "@/features/library/components/list/PageControls/index.ts";
 import { CardTile } from "@/features/library/components/review/CardTile/index.ts";
+import { FilterSelect } from "@/features/library/components/search/FilterSelect/index.ts";
+import { TRAP_FILTER } from "@/features/library/containers/review/CardsContainer/CardsContainer.constants.ts";
+import { toFilterValue } from "@/features/library/containers/review/CardsContainer/CardsContainer.helpers.ts";
 import { DeleteCardContainer } from "@/features/library/containers/review/DeleteCardContainer/index.ts";
 import { EditCardContainer } from "@/features/library/containers/review/EditCardContainer/index.ts";
 
 export function CardsContainer() {
-  const { page } = useSearch({ from: "/cards" });
+  const filters = useSearch({ from: "/cards" });
   const navigate = useNavigate({ from: "/cards" });
-  const query = useCards(page);
+  const query = useCards(filters);
   const [editedCard, setEditedCard] = useState<TCard | null>(null);
   const [deletedCard, setDeletedCard] = useState<TCard | null>(null);
   return (
     <AppPage title="Cards">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <FilterSelect
+          label="Cards"
+          allLabel="All cards"
+          value={toFilterValue(filters)}
+          options={[TRAP_FILTER]}
+          onChange={(value) =>
+            void navigate({ search: { isTrap: value === TRAP_FILTER || undefined } })
+          }
+        />
+      </div>
       <QueryState query={query} errorTitle="Could not load the cards">
         {({ cards, ...pages }) => {
+          if (pages.total === 0 && filters.isTrap) {
+            return <ListEmpty title="No traps" onClear={() => void navigate({ search: {} })} />;
+          }
           if (pages.total === 0) {
             return <ListEmpty title="No cards" />;
           }
@@ -40,7 +57,7 @@ export function CardsContainer() {
                 {...pages}
                 isPlaceholderData={query.isPlaceholderData}
                 onPageChange={(next, replace = false) =>
-                  void navigate({ search: { page: next }, replace })
+                  void navigate({ search: { ...filters, page: next }, replace })
                 }
               />
             </>

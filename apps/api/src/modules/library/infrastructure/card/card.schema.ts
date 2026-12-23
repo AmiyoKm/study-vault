@@ -15,6 +15,7 @@ export const cards = sqliteTable(
     reviewedDay: integer("reviewed_day"),
     stability: real("stability").notNull().default(0),
     difficulty: real("difficulty").notNull().default(0),
+    trapDaysLeft: integer("trap_days_left").notNull().default(0),
     createdAt: integer("created_at").notNull().default(sql`(unixepoch())`),
     updatedAt: integer("updated_at").notNull().default(sql`(unixepoch())`),
   },
