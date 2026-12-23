@@ -55,6 +55,30 @@ Browser setup uses `ardia browse ... --profile Service`. Never print a secret.
 - [x] Trap list: a wrong and sure card returns until it is right on 3 days
 - [x] Cards with each chapter: `PUT /api/items/:slug/cards`
 - [x] Mastery by topic: the score on each topic tile of the dashboard
+- [x] Weekly plan and job tasks: `/plan`, `/jobs`, the evening cron, email and notifications. Built on branch `feature/weekly-plan`. QA, the 3-pass review and QA of the fixes are done. Not committed and not deployed
+- [x] `plan-week` and `short-lesson` skills in `career-os`, tested against the local app
+- [ ] Production setup of the weekly plan (next section)
+- [ ] Sunday schedule of the agent, after the deploy
+
+## Production setup of the weekly plan
+
+Do these steps in order. Steps 1 and 2 need the owner.
+
+1. In the Cloudflare dashboard, add `amiyokumar.xyz` as a sending domain of Email Service. Then add the address of the owner as a destination address, and confirm it from the email that arrives. The Free plan sends only to confirmed addresses.
+2. Sign in to the personal Google account for the calendar. The steps are in "Setup" of the `plan-week` skill.
+3. In `apps/api`, make the key for notifications. The command sends the key directly to Cloudflare, so no terminal shows it. If the key is not correct, the app writes an error to the log and sends no notifications. The emails continue.
+
+   ```bash
+   bun -e 'const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]); console.log(JSON.stringify(await crypto.subtle.exportKey("jwk", k.privateKey)))' | bunx wrangler secret put VAPID_PRIVATE_KEY
+   ```
+
+4. Run `wrangler secret put ALERT_RECIPIENT` with the address of the owner.
+5. Save a D1 bookmark with `wrangler d1 time-travel info study-vault`. Then run `bun run deploy`. It applies migration 0011.
+6. On the Plan page, turn on notifications on the computer and on the phone.
+7. On the first evening, look at the cron runs in the Worker logs. Each run must use less than 10 ms of CPU time.
+8. Make the Sunday schedule: a new session in `career-os` with the prompt "Plan my week".
+
+To test the cron on this computer, start the API with `--test-scheduled` and request `/cdn-cgi/handler/scheduled?cron=*/5+14-17+*+*+MON-SAT&time=<milliseconds>`.
 
 ## Known problem
 

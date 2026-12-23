@@ -1,6 +1,6 @@
 # Study vault plan and design
 
-Study vault is a private web app at `learn.amiyokumar.xyz`. It stores HTML study chapters and their videos. The owner can open, label, filter and search them from any device. An Ask AI panel answers questions about the open chapter.
+Study vault is a private web app at `learn.amiyokumar.xyz`. It stores HTML study chapters and their videos. The owner can open, label, filter and search them from any device. An Ask AI panel answers questions about the open chapter. A Plan page holds the study blocks of the week and sends one job task each evening.
 
 ## Scope
 
@@ -14,6 +14,7 @@ Version 1 has one user. It does not include offline use, labs, exams or automati
 - R2 stores HTML, video and subtitle files.
 - One Durable Object for each item stores its chat history. It uses `AIChatAgent` from `@cloudflare/ai-chat`.
 - Workers AI runs the models. Tavily runs web search.
+- A cron trigger runs the evening job task. Cloudflare Email Service sends the emails, and Web Push sends the notifications.
 
 ## Access
 
@@ -34,6 +35,11 @@ The Worker also verifies the Access token on each request, before Elysia starts.
 | `annotations`               | `id`, `item_id`, `video_id`, `kind`, `anchor`, `timestamp_seconds`, `quote`, `note`, creation and update                                         |
 | `annotations_search` (FTS5) | `annotation_id`, `item_id`, `quote`, `note` (keyed by `rowid = annotations.id`)                                                                  |
 | `cards`                     | `id`, `item_id`, `topic`, `prompt`, `answer`, due day, day of the last review, memory values, trap days left, mastered flag, creation and update |
+| `study_blocks`              | `id`, `day`, `title`, `kind`, `minutes`, `slug` of the lesson, `status`, creation and update                                                     |
+| `jobs`                      | `id`, `url` (unique), `company`, `role`, `place`, `salary`, `reason`, `status`, `applied_day`, creation and update                               |
+| `tasks`                     | `id`, `kind`, `status`, `step` of the follow-up, `due_day`, `job_id`, person name, role and link, `reason`, `draft`, creation and update         |
+| `evenings`                  | `day`, the random time of the message, the time when the app sent it                                                                             |
+| `push_subscriptions`        | `endpoint`, `p256dh`, `auth`, creation                                                                                                           |
 
 The `search` table has one row for each `h2` or `h3` section and one row for each subtitle group of 10 to 30 seconds. A result thus opens a section or a video at the correct time.
 
@@ -66,6 +72,17 @@ R2 keys come from the server: `items/<slug>.html` and `media/<file name>`. The s
 | `PATCH /api/cards/:id`              | Change the question and the answer                                                       |
 | `DELETE /api/cards/:id`             | Delete a card                                                                            |
 | `PUT /api/cards/:id/answer`         | Record if the owner was sure and correct. This sets the next day of the card             |
+| `GET /api/weeks/current`            | Get the blocks of the week, with the totals and the days that a block can move to        |
+| `PUT /api/weeks/:weekStart`         | Replace the blocks of a week and send the plan. It refuses a week that has a result      |
+| `PATCH /api/blocks/:id`             | Set the result of a block, or move it to a different day of the week                     |
+| `GET /api/jobs`                     | List jobs, with pages. Query: `page`, `pageSize`, `status`                               |
+| `PUT /api/jobs`                     | Add jobs. The same URL replaces the details and keeps the status                         |
+| `PATCH /api/jobs/:id`               | Change the status of a job                                                               |
+| `GET /api/tasks`                    | List tasks, with pages. Query: `page`, `pageSize`, `status`                              |
+| `POST /api/tasks`                   | Add tasks to the queue. It ignores a job or a person that is already there               |
+| `PATCH /api/tasks/:id`              | Set the result of a task that the app sent                                               |
+| `GET /api/push-subscriptions/key`   | Get the public key for notifications                                                     |
+| `POST /api/push-subscriptions`      | Save the browser that gets the notifications                                             |
 | `GET /api/dashboard`                | Get the videos in progress, suggestions, topics, recent items and the count of due cards |
 | `GET /api/facets`                   | List topics with their icons, and labels                                                 |
 | `PATCH /api/topics`                 | Change the icon of a topic                                                               |
@@ -99,6 +116,64 @@ The chapters come from the `career-os` repository. The chapters for days 4 to 10
 - A study day starts at 04:00 in Dhaka.
 - The server refuses an answer for a card that is not due. A second tap thus changes nothing.
 
+## Weekly plan and job tasks
+
+A Claude agent runs on the computer of the owner each Sunday, with the `plan-week` skill of `career-os`. It reads the results, makes the lessons, finds jobs and people, and sends all of it through the API. The app then works alone for the week.
+
+**Study blocks**
+
+- A week has 1 to 5 blocks, one for each day, from Monday to Saturday. The total is 5 hours at most.
+- Each block opens a chapter of the library. The API refuses a block whose chapter does not exist.
+- The owner selects Done, Later or Skip. Later moves the block to a different day of the same week.
+- On Sunday, the Plan page continues to show the week that ends on that day. It changes to the new week when the next plan arrives. The next plan can include blocks that the owner did not finish.
+
+```mermaid
+stateDiagram-v2
+    state "Planned" as planned
+    state "Later" as later
+    state "Done" as done
+    state "Skipped" as skipped
+    [*] --> planned
+    planned --> later: move to a different day
+    later --> later: move again
+    planned --> done
+    later --> done
+    planned --> skipped
+    later --> skipped
+    done --> planned: Undo
+    skipped --> planned: Undo
+```
+
+**Evening task**
+
+- The app sends one task on each evening from Monday to Saturday, at a random time from 20:00 to 23:50 in Dhaka. A cron trigger runs each 5 minutes until 23:55, so a failed send always gets a second try. The first run of the evening selects the random time and saves it.
+- A task is one job to apply to, or one person to message with a draft. The owner sends it. The app never applies or writes to a person.
+- Before it sends a task, the app opens the job link. If the job is closed, the app marks it Closed and takes the next task.
+- The app makes a follow-up task 3 business days after an application or a message. When the owner finishes this follow-up, the app makes a second and last one for 4 business days later. A follow-up goes out with the task of that evening.
+- A run reserves the evening for 4 minutes. If the email and the notification both fail, or if the run stops, a later cron run tries again.
+- Email goes to one verified address. The address is a secret, because this repository is public.
+
+```mermaid
+stateDiagram-v2
+    state "Queued" as queued
+    state "Sent" as sent
+    state "Done" as done
+    state "Skipped" as skipped
+    [*] --> queued
+    queued --> sent: evening message
+    sent --> done
+    sent --> queued: Later, from the next day
+    sent --> skipped
+    queued --> skipped: job closed
+    queued --> done: job applied
+```
+
+**Jobs**
+
+- A job is Found, Applied, Replied, Interview or Closed. Done on an apply task sets Applied. The owner sets the others on the Jobs page.
+- Replied, Interview and Closed stop the follow-ups of the job.
+- The app holds the live status. The Sunday agent copies it to the company list of `career-os`.
+
 ## Ask AI
 
 - The default model is `@cf/zai-org/glm-4.7-flash`. The picker also offers `@cf/openai/gpt-oss-120b`, which follows the tutor rules better.
@@ -125,6 +200,7 @@ The app uses the community shadcn preset `cosmic-night` from tweakcn, with a vio
 - Each topic has a color and an icon. The owner can change the icon from the sidebar.
 - Chapters have no images, so the app draws a cover in SVG. The topic sets the motif and the slug sets the variation.
 - A review shows one card at a time, in the color of its topic.
+- The Plan page shows the week total, today's block, the week and the open job tasks. Jobs have their own page.
 - The item page has one thin top bar. The chapter fills the rest of the page.
 - On desktop, Ask AI is a side panel that the reader can resize. On a phone it is a full-screen sheet.
 - A switcher offers light, dark and system themes. The chapter follows the app theme.
@@ -141,6 +217,9 @@ The app uses the community shadcn preset `cosmic-night` from tweakcn, with a vio
 
 ## Known limits
 
+- One cron run also has 10 ms of CPU time. If a run stops, the next one continues, because the app saves the state of the evening.
+- An iPhone gets notifications only after the owner adds the app to the home screen. The app did not get a test with an iPhone.
+- Some job sites answer with status 200 for a closed job. The app cannot see that, so the owner can set the job to Closed.
 - The Workers Free plan gives 10 ms of CPU time for each request. The upload of the largest chapter (77 KB) is the heaviest request. It uses more than 10 ms in production, but Cloudflare accepts it (see `docs/handoff.md`). If Cloudflare refuses uploads with error 1102, move the HTML work to a Durable Object, which has 30 seconds.
 - If D1 fails after the HTML is stored, the chapter is newer than its search index. A second upload repairs this.
 - Search uses the Porter stemmer. "rebalancing" does not find "rebalance".
