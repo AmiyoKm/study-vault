@@ -16,10 +16,9 @@ import {
   ITEM_PAGE_SIZE_MAX,
   ITEM_TEXT_MAX_LENGTH,
   LABEL_PATTERN,
-  SLUG_PATTERN,
-  TEXT_PATTERN,
 } from "#api/modules/library/http/item/item.constants";
 import { topicResponse } from "#api/modules/library/http/topic/topic.model";
+import { SLUG_PATTERN, TEXT_PATTERN } from "#api/shared/http/http.constants";
 
 const itemTitle = t.String({ maxLength: ITEM_TITLE_MAX, pattern: TEXT_PATTERN });
 const itemTopic = t.String({ maxLength: ITEM_TOPIC_MAX, pattern: TEXT_PATTERN });

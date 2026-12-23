@@ -15,13 +15,13 @@ import {
   ITEM_TITLE_MAX,
   ITEM_TOPIC_MAX,
 } from "#api/modules/library/domain/item/item.constants";
-import { MULTILINE_TEXT_PATTERN } from "#api/modules/library/http/annotation/annotation.constants";
+import { ITEM_TEXT_MAX_LENGTH } from "#api/modules/library/http/item/item.constants";
+import { VIDEO_SECONDS_MAX } from "#api/modules/library/http/video/video.constants";
 import {
-  ITEM_TEXT_MAX_LENGTH,
+  MULTILINE_TEXT_PATTERN,
   SLUG_PATTERN,
   TEXT_PATTERN,
-} from "#api/modules/library/http/item/item.constants";
-import { VIDEO_SECONDS_MAX } from "#api/modules/library/http/video/video.constants";
+} from "#api/shared/http/http.constants";
 
 const anchorField = t.Union([
   t.Literal(""),

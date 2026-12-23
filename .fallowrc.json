@@ -4,6 +4,7 @@
   "entry": [
     "apps/web/index.html",
     "apps/web/scripts/*.ts",
+    "apps/web/worker/*.ts",
     "apps/web/src/components/ui/*.tsx",
     "apps/api/drizzle.config.ts",
     "apps/api/tests/*/*.mock.ts",
@@ -143,6 +144,30 @@
         "patterns": ["apps/api/src/modules/chat/infrastructure/**"]
       },
       {
+        "name": "plan-module",
+        "patterns": ["apps/api/src/modules/plan/plan.module.ts"]
+      },
+      {
+        "name": "plan-domain",
+        "patterns": ["apps/api/src/modules/plan/domain/**"]
+      },
+      {
+        "name": "plan-application",
+        "patterns": ["apps/api/src/modules/plan/application/**"]
+      },
+      {
+        "name": "plan-infrastructure",
+        "patterns": ["apps/api/src/modules/plan/infrastructure/**"]
+      },
+      {
+        "name": "plan-http",
+        "patterns": ["apps/api/src/modules/plan/http/**"]
+      },
+      {
+        "name": "api-date",
+        "patterns": ["apps/api/src/shared/date/**"]
+      },
+      {
         "name": "api-shared",
         "patterns": ["apps/api/src/shared/**"]
       },
@@ -198,7 +223,7 @@
     "rules": [
       {
         "from": "api-entry",
-        "allow": ["library-module", "chat-module", "api-shared"]
+        "allow": ["library-module", "chat-module", "plan-module", "api-shared", "api-date"]
       },
       {
         "from": "library-module",
@@ -207,7 +232,8 @@
           "library-application",
           "library-infrastructure",
           "library-http",
-          "api-shared"
+          "api-shared",
+          "api-date"
         ]
       },
       {
@@ -220,15 +246,21 @@
       },
       {
         "from": "library-infrastructure",
-        "allow": ["library-domain", "api-shared"]
+        "allow": ["library-domain", "api-shared", "api-date"]
       },
       {
         "from": "library-http",
-        "allow": ["library-application", "library-domain", "api-shared"]
+        "allow": ["library-application", "library-domain", "api-shared", "api-date"]
       },
       {
         "from": "chat-module",
-        "allow": ["chat-domain", "chat-application", "chat-infrastructure", "api-shared"]
+        "allow": [
+          "chat-domain",
+          "chat-application",
+          "chat-infrastructure",
+          "api-shared",
+          "api-date"
+        ]
       },
       {
         "from": "chat-domain",
@@ -240,23 +272,58 @@
       },
       {
         "from": "chat-infrastructure",
-        "allow": ["chat-domain", "library-module", "api-shared"]
+        "allow": ["chat-domain", "library-module", "api-shared", "api-date"]
+      },
+      {
+        "from": "plan-module",
+        "allow": [
+          "plan-domain",
+          "plan-application",
+          "plan-infrastructure",
+          "plan-http",
+          "api-shared",
+          "api-date"
+        ]
+      },
+      {
+        "from": "plan-domain",
+        "allow": ["api-date"]
+      },
+      {
+        "from": "plan-application",
+        "allow": ["plan-domain", "api-date"]
+      },
+      {
+        "from": "plan-infrastructure",
+        "allow": ["plan-domain", "library-module", "api-shared", "api-date"]
+      },
+      {
+        "from": "plan-http",
+        "allow": ["plan-application", "plan-domain", "api-shared", "api-date"]
+      },
+      {
+        "from": "api-date",
+        "allow": []
       },
       {
         "from": "api-shared",
-        "allow": []
+        "allow": ["api-date"]
       },
       {
         "from": "api-tests",
         "allow": [
           "api-entry",
           "chat-domain",
+          "plan-domain",
+          "plan-application",
+          "plan-infrastructure",
           "library-module",
           "library-infrastructure",
           "library-domain",
           "library-http",
           "library-application",
-          "api-shared"
+          "api-shared",
+          "api-date"
         ]
       },
       {
@@ -277,7 +344,14 @@
       },
       {
         "from": "web-api",
-        "allow": ["web-shared", "api-entry", "chat-domain", "library-domain"]
+        "allow": [
+          "web-shared",
+          "api-entry",
+          "api-date",
+          "chat-domain",
+          "library-domain",
+          "plan-domain"
+        ]
       },
       {
         "from": "web-shared",
@@ -307,7 +381,8 @@
         "tooling/**",
         "commitlint.config.ts",
         "apps/api/drizzle.config.ts",
-        "apps/web/scripts/**"
+        "apps/web/scripts/**",
+        "apps/web/worker/**"
       ]
     }
   },

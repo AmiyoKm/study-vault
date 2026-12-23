@@ -7,7 +7,7 @@
     "build": "bun run routes && bun scripts/build.ts",
     "routes": "tsr generate",
     "test": "bun test",
-    "typecheck": "bun run routes && tsc --noEmit && tsc --noEmit --project scripts"
+    "typecheck": "bun run routes && tsc --noEmit && tsc --noEmit --project scripts && tsc --noEmit --project worker"
   },
   "dependencies": {
     "@ai-sdk/react": "4.0.212",

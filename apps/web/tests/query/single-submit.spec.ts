@@ -12,7 +12,7 @@ interface IProbeProps {
 }
 
 function Probe({ mutate, onReady }: IProbeProps) {
-  onReady(useSingleSubmit(mutate, () => undefined));
+  onReady(useSingleSubmit(mutate));
   return null;
 }
 

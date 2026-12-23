@@ -1,10 +1,16 @@
-import { type BunRequest, type Server, type ServerWebSocket, serve } from "bun";
+import { type BunRequest, build, file, type Server, type ServerWebSocket, serve } from "bun";
 
 import app from "../index.html";
 
+const ROOT = `${import.meta.dir}/..`;
 const PORT = 4173;
 const NORMAL_CLOSURE = 1000;
 const API_ORIGIN = "http://localhost:8787";
+
+async function sendWorker(): Promise<Response> {
+  const { outputs } = await build({ entrypoints: [`${ROOT}/worker/push.ts`] });
+  return new Response(outputs[0]);
+}
 
 function proxy(request: BunRequest): Promise<Response> {
   const { pathname, search } = new URL(request.url);
@@ -53,6 +59,9 @@ const server = serve<ISocketData>({
     "/c/*": proxy,
     "/media/*": proxy,
     "/agents/*": proxyAgent,
+    "/push.js": sendWorker,
+    "/icon-192.png": file(`${ROOT}/public/icon-192.png`),
+    "/icon-512.png": file(`${ROOT}/public/icon-512.png`),
     "/*": app,
   },
   websocket: {

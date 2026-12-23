@@ -3,6 +3,7 @@ import { Elysia } from "elysia";
 import { CloudflareAdapter } from "elysia/adapter/cloudflare-worker";
 
 import { createApp } from "#api/app";
+import { sendEvening } from "#api/modules/plan/plan.module";
 import { accessConfig } from "#api/shared/access/access.client";
 import { EAccessMessages } from "#api/shared/access/access.enums";
 import { hasValidAccessToken, isFromOtherSite } from "#api/shared/access/access.helpers";
@@ -31,5 +32,8 @@ export default {
       return env.ASSETS.fetch(request);
     }
     return app.fetch(request);
+  },
+  async scheduled({ scheduledTime }: ScheduledController) {
+    await sendEvening(scheduledTime);
   },
 } satisfies ExportedHandler<Cloudflare.Env>;

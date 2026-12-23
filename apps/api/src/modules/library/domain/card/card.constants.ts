@@ -9,8 +9,3 @@ export const CARD_INTERVAL_MIN = 1;
 export const CARD_INTERVAL_MAX = 14;
 export const CARD_RETENTION = 0.9;
 export const CARD_TRAP_DAYS = 3;
-
-export const STUDY_DAY_UTC_OFFSET_HOURS = 6;
-export const STUDY_DAY_START_HOUR = 4;
-export const HOUR_MS = 3_600_000;
-export const DAY_MS = 24 * HOUR_MS;

@@ -1,11 +1,11 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 
 import { useVideos } from "@/api/videos/videos.queries.ts";
+import { ListEmpty } from "@/components/feedback/ListEmpty/index.ts";
 import { QueryState } from "@/components/feedback/QueryState/index.ts";
 import { AppPage } from "@/components/layout/AppPage/index.ts";
 import { CardGrid } from "@/components/layout/CardGrid/index.ts";
-import { ListEmpty } from "@/features/library/components/list/ListEmpty/index.ts";
-import { PageControls } from "@/features/library/components/list/PageControls/index.ts";
+import { PageControls } from "@/components/layout/PageControls/index.ts";
 import { SearchField } from "@/features/library/components/search/SearchField/index.ts";
 import { VideoCard } from "@/features/library/components/video/VideoCard/index.ts";
 

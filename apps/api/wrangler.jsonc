@@ -17,6 +17,8 @@
     "not_found_handling": "single-page-application"
   },
   "vars": {
+    "APP_ORIGIN": "https://learn.amiyokumar.xyz",
+    "ALERT_SENDER": "plan@amiyokumar.xyz",
     "ACCESS_TEAM_DOMAIN": "https://amiyo.cloudflareaccess.com",
     "ACCESS_AUD": "eb3c333396aa4fb271c9fa87183e8321867c551f71768f3e6bff5d09dcd34d5e"
   },
@@ -29,6 +31,8 @@
     }
   ],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "study-vault" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "triggers": { "crons": ["*/5 14-17 * * MON-SAT"] },
   "ai": { "binding": "AI", "remote": true },
   "durable_objects": { "bindings": [{ "name": "ChatAgent", "class_name": "ChatAgent" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatAgent"] }]

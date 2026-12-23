@@ -2,17 +2,9 @@ import {
   CARD_INTERVAL_MAX,
   CARD_INTERVAL_MIN,
   CARD_TRAP_DAYS,
-  DAY_MS,
-  HOUR_MS,
-  STUDY_DAY_START_HOUR,
-  STUDY_DAY_UTC_OFFSET_HOURS,
 } from "#api/modules/library/domain/card/card.constants";
 import { ECardGrade } from "#api/modules/library/domain/card/card.enums";
 import type { ICardAnswer, ICardText } from "#api/modules/library/domain/card/card.interfaces";
-
-export function toStudyDay(now: number): number {
-  return Math.floor((now + (STUDY_DAY_UTC_OFFSET_HOURS - STUDY_DAY_START_HOUR) * HOUR_MS) / DAY_MS);
-}
 
 export function toGrade({ isSure, isCorrect }: ICardAnswer): ECardGrade {
   if (!isCorrect) {

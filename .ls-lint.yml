@@ -18,6 +18,13 @@ ls:
   apps/web/scripts:
     .ts: regex:build|dev
 
+  apps/web/public:
+    .png: regex:icon-[0-9]+
+    .webmanifest: regex:manifest
+
+  apps/web/worker:
+    .ts: regex:push
+
   apps/*/tests:
     .ts: regex:not-allowed-here
     .*.ts: regex:not-allowed-here

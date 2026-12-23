@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { useDashboard } from "@/api/dashboard/dashboard.queries.ts";
+import { ListEmpty } from "@/components/feedback/ListEmpty/index.ts";
 import { QueryState } from "@/components/feedback/QueryState/index.ts";
 import { AppPage } from "@/components/layout/AppPage/index.ts";
 import { Button } from "@/components/ui/button.tsx";
@@ -9,7 +10,6 @@ import { ItemSection } from "@/features/library/components/dashboard/ItemSection
 import { NextSection } from "@/features/library/components/dashboard/NextSection/index.ts";
 import { TopicSection } from "@/features/library/components/dashboard/TopicSection/index.ts";
 import { WatchSection } from "@/features/library/components/dashboard/WatchSection/index.ts";
-import { ListEmpty } from "@/features/library/components/list/ListEmpty/index.ts";
 import {
   findNewItems,
   toAddedNote,

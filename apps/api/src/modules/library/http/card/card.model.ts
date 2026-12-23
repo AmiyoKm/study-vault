@@ -13,12 +13,17 @@ import {
   ITEM_TITLE_MAX,
   ITEM_TOPIC_MAX,
 } from "#api/modules/library/domain/item/item.constants";
-import { CARD_TEXT_PATTERN } from "#api/modules/library/http/card/card.constants";
-import { TEXT_PATTERN } from "#api/modules/library/http/item/item.constants";
 import { topicResponse } from "#api/modules/library/http/topic/topic.model";
+import { REQUIRED_MULTILINE_TEXT_PATTERN, TEXT_PATTERN } from "#api/shared/http/http.constants";
 
-const promptField = t.String({ maxLength: CARD_PROMPT_MAX, pattern: CARD_TEXT_PATTERN });
-const answerField = t.String({ maxLength: CARD_ANSWER_MAX, pattern: CARD_TEXT_PATTERN });
+const promptField = t.String({
+  maxLength: CARD_PROMPT_MAX,
+  pattern: REQUIRED_MULTILINE_TEXT_PATTERN,
+});
+const answerField = t.String({
+  maxLength: CARD_ANSWER_MAX,
+  pattern: REQUIRED_MULTILINE_TEXT_PATTERN,
+});
 
 export const cardParams = t.Object({
   id: t.Numeric({ minimum: 1, maximum: Number.MAX_SAFE_INTEGER, multipleOf: 1 }),

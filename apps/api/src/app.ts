@@ -2,6 +2,7 @@ import { Elysia } from "elysia";
 
 import { clearChat } from "#api/modules/chat/chat.module";
 import { createLibraryModule, libraryErrors } from "#api/modules/library/library.module";
+import { createPlanModule, planErrors } from "#api/modules/plan/plan.module";
 import { EHttpMessages, EHttpStatus } from "#api/shared/http/http.enums";
 import { logError } from "#api/shared/http/http.helpers";
 import type { TErrorBody } from "#api/shared/http/http.types";
@@ -9,6 +10,7 @@ import type { TErrorBody } from "#api/shared/http/http.types";
 export function createApp() {
   return new Elysia({ name: "app" })
     .use(libraryErrors)
+    .use(planErrors)
     .onError({ as: "global" }, ({ code, error, path, status }) => {
       if (code === "NOT_FOUND") {
         return status(EHttpStatus.NOT_FOUND, {
@@ -30,5 +32,6 @@ export function createApp() {
         message: EHttpMessages.INTERNAL,
       } satisfies TErrorBody);
     })
-    .use(createLibraryModule(clearChat));
+    .use(createLibraryModule(clearChat))
+    .use(createPlanModule());
 }

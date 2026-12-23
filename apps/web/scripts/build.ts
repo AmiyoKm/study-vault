@@ -1,6 +1,6 @@
 import { build } from "bun";
 
-import { rm } from "node:fs/promises";
+import { cp, rm } from "node:fs/promises";
 
 import tailwind from "bun-plugin-tailwind";
 
@@ -20,6 +20,9 @@ const { outputs } = await build({
   define: { "process.env.NODE_ENV": JSON.stringify("production") },
   plugins: [tailwind],
 });
+
+await build({ entrypoints: [`${root}/worker/push.ts`], outdir, minify: true });
+await cp(`${root}/public`, outdir, { recursive: true });
 
 for (const { path, size } of outputs) {
   console.info(`${path} ${size} bytes`);

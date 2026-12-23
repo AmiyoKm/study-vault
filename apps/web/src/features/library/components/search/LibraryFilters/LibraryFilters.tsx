@@ -1,4 +1,4 @@
-import { FilterSelect } from "@/features/library/components/search/FilterSelect/index.ts";
+import { FilterSelect } from "@/components/form/FilterSelect/index.ts";
 import type { ILibraryFiltersProps } from "@/features/library/components/search/LibraryFilters/LibraryFilters.interfaces.ts";
 import { SearchField } from "@/features/library/components/search/SearchField/index.ts";
 

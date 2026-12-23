@@ -1,2 +1,0 @@
-export const CARD_TEXT_PATTERN =
-  "^[^\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]*[^\\s\\x00-\\x1F][^\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]*$";

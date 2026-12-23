@@ -11,6 +11,12 @@
     "./library/card-constants": "./src/modules/library/domain/card/card.constants.ts",
     "./library/annotations": "./src/modules/library/domain/annotation/annotation.enums.ts",
     "./library/annotation-constants": "./src/modules/library/domain/annotation/annotation.constants.ts",
+    "./plan/block-enums": "./src/modules/plan/domain/block/block.enums.ts",
+    "./plan/job-enums": "./src/modules/plan/domain/job/job.enums.ts",
+    "./plan/plan-constants": "./src/modules/plan/domain/plan/plan.constants.ts",
+    "./plan/task-enums": "./src/modules/plan/domain/task/task.enums.ts",
+    "./plan/task-helpers": "./src/modules/plan/domain/task/task.helpers.ts",
+    "./date": "./src/shared/date/date.helpers.ts",
     "./chat/enums": "./src/modules/chat/domain/chat/chat.enums.ts",
     "./chat/tools": "./src/modules/chat/domain/tool/tool.enums.ts"
   },
@@ -30,6 +36,7 @@
   },
   "dependencies": {
     "@cloudflare/ai-chat": "0.13.0",
+    "@pushforge/builder": "2.0.5",
     "@sinclair/typebox": "0.34.52",
     "agents": "0.37.1",
     "ai": "7.1.16",

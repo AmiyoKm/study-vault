@@ -1,7 +1,8 @@
 import { t } from "elysia";
 
 import { TOPIC_ICONS } from "#api/modules/library/domain/topic/topic.constants";
-import { ITEM_TEXT_MAX_LENGTH, TEXT_PATTERN } from "#api/modules/library/http/item/item.constants";
+import { ITEM_TEXT_MAX_LENGTH } from "#api/modules/library/http/item/item.constants";
+import { TEXT_PATTERN } from "#api/shared/http/http.constants";
 
 const topicIcon = t.UnionEnum(TOPIC_ICONS);
 

@@ -78,6 +78,13 @@
       "when": 1798022554875,
       "tag": "0010_add-card-mastery",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1798035387426,
+      "tag": "0011_add-study-plan",
+      "breakpoints": true
     }
   ]
 }
